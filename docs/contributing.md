@@ -13,7 +13,9 @@ Everyone is welcome. You don't need to write code: players, organizers, platform
 
 ## Backend
 
-[openpickleball/backend](https://github.com/openpickleball/backend): read its [contributing guide](https://github.com/openpickleball/backend/blob/main/CONTRIBUTING.md) and [README](https://github.com/openpickleball/backend/blob/main/README.md). You need uv and Docker. The quick start runs Postgres and Valkey with `docker compose up -d --wait`, then `uv run pytest`. Check the [architecture decision records](https://github.com/openpickleball/backend/tree/main/docs/adr) and [`CONTEXT.md`](https://github.com/openpickleball/backend/blob/main/CONTEXT.md) before changing a decision or naming a model.
+[openpickleball/backend](https://github.com/openpickleball/backend): read its [contributing guide](https://github.com/openpickleball/backend/blob/main/CONTRIBUTING.md) and [README](https://github.com/openpickleball/backend/blob/main/README.md). You need uv and Docker. The quick start copies the environment file with `cp .env.example .env`, installs dependencies with `uv sync`, starts Postgres and Valkey with `docker compose up -d --wait`, runs migrations with `uv run python manage.py migrate`, then runs the tests with `uv run pytest`.
+
+Check the [architecture decision records](https://github.com/openpickleball/backend/tree/main/docs/adr) and [`CONTEXT.md`](https://github.com/openpickleball/backend/blob/main/CONTEXT.md) before changing a decision or naming a model.
 
 ## Engine
 
