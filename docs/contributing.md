@@ -13,11 +13,11 @@ Everyone is welcome. You don't need to write code: players, organizers, platform
 
 ## Backend
 
-[openpickleball/backend](https://github.com/openpickleball/backend): read its [contributing guide](https://github.com/openpickleball/backend/blob/main/CONTRIBUTING.md) and [README](https://github.com/openpickleball/backend/blob/main/README.md). You need uv and Docker. The quick start runs Postgres and Valkey with `docker compose up -d --wait`, then `uv run pytest`. Check the [architecture decision records](https://github.com/openpickleball/backend/tree/main/docs/adr) and [`CONTEXT.md`](https://github.com/openpickleball/backend/blob/main/CONTEXT.md) before changing a decision or naming a model.
+[openpickleball/backend](https://github.com/openpickleball/backend): read its [contributing guide](https://github.com/openpickleball/backend/blob/main/CONTRIBUTING.md) and [README](https://github.com/openpickleball/backend/blob/main/README.md). You need uv and Docker. The README's [quick start](https://github.com/openpickleball/backend/blob/main/README.md#quick-start) copies the settings with `cp .env.example .env`, installs the dependencies with `uv sync`, starts Postgres and Valkey with `docker compose up -d --wait`, applies the migrations with `uv run python manage.py migrate`, then runs `uv run pytest`. Skip the `.env` copy and the commands have no settings. Check the [architecture decision records](https://github.com/openpickleball/backend/tree/main/docs/adr) and [`CONTEXT.md`](https://github.com/openpickleball/backend/blob/main/CONTEXT.md) before changing a decision or naming a model.
 
 ## Engine
 
-[openpickleball/engine](https://github.com/openpickleball/engine): read its [README](https://github.com/openpickleball/engine/blob/main/README.md). It has no guide of its own, so the organization guide applies. Install it from a checkout with `pip install -e ".[dev]"`, then run `pytest`, `ruff check .`, and `mypy src`.
+[openpickleball/engine](https://github.com/openpickleball/engine): read its [README](https://github.com/openpickleball/engine/blob/main/README.md). It has no guide of its own, so the organization guide applies. Its [setup and tests](https://github.com/openpickleball/engine/blob/main/README.md#setup-and-tests) install it from a checkout into a virtual environment: `python -m venv .venv`, `source .venv/bin/activate`, then `pip install -e ".[dev]"`. Then run `pytest`, `ruff check .`, `ruff format .`, and `mypy src`.
 
 ## Frontend
 
