@@ -44,6 +44,7 @@ The issue's items sit in paragraphs that are wrong in other ways. Fixing only th
 - `docs/index.md`, `docs/architecture.md`, `docs/stack.md`, `docs/match-to-rating.md`, `docs/glossary.md`
 - `diagrams/architecture.svg`, `diagrams/match-to-rating.svg`
 - `tests/test_diagram_partner_arrows.py`
+- `CLAUDE.md` and `CONTRIBUTING.md`: both said a merge deploys the site to GitHub Pages at dev.openpb.org. `.github/workflows/pages.yml` still deploys there and is left alone, since changing it is outside this issue.
 
 Below, `ADR:` is `https://github.com/openpickleball/backend/blob/main/docs/adr/`. Write links out in full, with the text `ADR NNNN`.
 

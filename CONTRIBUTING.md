@@ -42,4 +42,4 @@ Every commit needs a [DCO](https://developercertificate.org/) sign-off: `git com
 
 ## Deploys
 
-Every pull request runs the tests, the check script, and the strict build. A merge to `main` builds the site and deploys it to GitHub Pages at [dev.openpb.org](https://dev.openpb.org).
+Every pull request runs the tests, the check script, and the strict build. OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app) on DigitalOcean App Platform builds `main` and serves it at [dev.openpb.org](https://dev.openpb.org). A merge to `main` does not update the live site: a maintainer's deploy of that app does. The workflow also deploys `main` to GitHub Pages, but `dev.openpb.org` does not point there.
