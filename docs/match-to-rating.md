@@ -55,7 +55,7 @@ One function, `validate_match()`, holds the match rules. In each game, the winne
 
 **Implemented** in the backend.
 
-Each match gets a fingerprint of its teams, date, and scores. An exact duplicate of a match that is not voided is refused with a 409, and so is a partner's repeated external id. A near duplicate (same teams and date, other scores) is saved but flagged, and the flag holds both matches from counting.
+Each match gets a fingerprint of its teams, date, and scores. An exact duplicate of a match that is not voided is refused with a 409, and so is a partner's repeated external id. There is one exception: an Event submission that repeats a player's pending match can confirm it instead (see [Confirmation and dispute](#5-confirmation-and-dispute)). A near duplicate (same teams and date, other scores) is saved but flagged, and the flag holds both matches from counting.
 
 The hold can end in these ways:
 
@@ -73,7 +73,7 @@ A match has four statuses: pending, confirmed, disputed, and voided. How it is c
 
 - **An Event match** is confirmed when it is created. The exception is a new Organizer's trial. Its matches then stay pending until a player on each team confirms them or a moderator releases them ([ADR 0064](https://github.com/openpickleball/backend/blob/main/docs/adr/0064-organizer-and-application-vetting.md)).
 - **A match an application sent with no Event** stays pending until a player on each team confirms it.
-- **A self-submission** stays pending until a player on each team confirms it. Sending it counts as the submitter's own confirmation. It is also confirmed when someone with authority over an Event, whose Organizer is not in its trial, submits the same match (same teams, date, and scores) as a single match, not in a CSV upload or a bulk request.
+- **A self-submission** stays pending until a player on each team confirms it. Sending it counts as the submitter's own confirmation. It is also confirmed when someone with authority over an Event, whose Organizer is not in its trial, submits the same match (same teams, date, and scores) as a single match, not in a CSV upload or a bulk request. It still stays self-reported, and it moves no rating until a player on each team has confirmed it. A player can add that confirmation later, and the next replay then rates the match ([ADR 0024](https://github.com/openpickleball/backend/blob/main/docs/adr/0024-engine-match-type-confirmers-and-rating-format.md)).
 
 A player may dispute a match once, and may withdraw the dispute. A disputed match stops counting until the dispute is settled:
 
@@ -88,7 +88,7 @@ Moderators do not settle disputes ([ADR 0034](https://github.com/openpickleball/
 
 **Implemented** in the backend.
 
-The ledger is the ordered record of every counted match, and it is the source of truth for ratings. A match is never deleted, and only its status ever changes. A wrong match is voided, and a correction is a new match that points to it, so the ledger keeps both. A match counts when it is confirmed and no open duplicate flag holds it. Every status change writes an Audit Event to an append-only audit log ([ADR 0007](https://github.com/openpickleball/backend/blob/main/docs/adr/0007-append-only-audit-log.md)). Some changes send a signal inside their transaction, for other parts of the backend to use. Confirming a match sends `match_confirmed`, even when a duplicate flag still holds it, so a receiver checks whether the match counts. Voiding, correcting, or disputing a counting match, or holding it with a new flag, sends `match_changed`, and so does a held match counting again because the match holding it was voided or both matches were vouched for. A correction of a counting match sends `match_changed` instead of `match_confirmed`. The ratings app listens to both: the first asks for a live update, and the second asks for a replay. Webhooks for partners are planned ([backend#85](https://github.com/openpickleball/backend/issues/85)).
+The ledger is the ordered record of every counted match, and it is the source of truth for ratings. A match is never deleted, and only its status ever changes. A wrong match is voided, and a correction is a new match that points to it, so the ledger keeps both. A match counts when it is confirmed and no open duplicate flag holds it. The backend sends every counted match to the engine, but the engine does not rate one that its own rules reject, such as a self-reported match that a player on each team has not confirmed. Every status change writes an Audit Event to an append-only audit log ([ADR 0007](https://github.com/openpickleball/backend/blob/main/docs/adr/0007-append-only-audit-log.md)). Some changes send a signal inside their transaction, for other parts of the backend to use. Confirming a match sends `match_confirmed`, even when a duplicate flag still holds it, so a receiver checks whether the match counts. Voiding, correcting, or disputing a counting match, or holding it with a new flag, sends `match_changed`, and so does a held match counting again because the match holding it was voided or both matches were vouched for. A correction of a counting match sends `match_changed` instead of `match_confirmed`. The ratings app listens to both: the first asks for a live update, and the second asks for a replay. Webhooks for partners are planned ([backend#85](https://github.com/openpickleball/backend/issues/85)).
 
 ## 7. Engine adapter
 
@@ -115,7 +115,7 @@ Every result reports the expected share, the actual share, the difference, the w
 
 **Implemented** in the engine and the backend.
 
-When a match is confirmed between replays, the backend queues a live update, and the engine updates the ratings at once ([ADR 0027](https://github.com/openpickleball/backend/blob/main/docs/adr/0027-live-rating-updates-and-engine-snapshot.md)). These live updates are provisional. Each rating carries a count of live updates since the last replay, so a reader can tell a provisional rating from an authoritative one. A match played before a player's latest one waits for a replay.
+When a match is confirmed between replays, the backend queues a live update, and the engine updates the ratings at once, if its rules accept the match ([ADR 0027](https://github.com/openpickleball/backend/blob/main/docs/adr/0027-live-rating-updates-and-engine-snapshot.md)). These live updates are provisional. Each rating carries a count of live updates since the last replay, so a reader can tell a provisional rating from an authoritative one. A match played before a player's latest one waits for a replay.
 
 ## 10. Replay with provenance
 
@@ -167,7 +167,7 @@ So the engine reports network connectivity with every player summary: whether th
 
 Each guard below is marked like the steps above. None of them costs a player anything or needs a paid verification. The guards are not complete: see [Known limitations](#known-limitations) below.
 
-**Self-reported matches.** **Implemented** in the engine and the backend. A self-reported match counts only when a player on each team confirms it, or when an Organizer out of its trial, or an application acting for it, submits the same match (see [Confirmation and dispute](#5-confirmation-and-dispute)). It weighs 0.40 against a tournament match's 1.00. Under the defaults and `v1`, each earlier self-reported match between the same two teams in the last 90 days halves its weight, and a fifth one in that window is rejected.
+**Self-reported matches.** **Implemented** in the engine and the backend. A self-reported match moves a rating only when a player on each team confirms it (see [Confirmation and dispute](#5-confirmation-and-dispute)). It weighs 0.40 against a tournament match's 1.00. Under the defaults and `v1`, each earlier self-reported match between the same two teams in the last 90 days halves its weight, and a fifth one in that window is rejected.
 
 **Losing on purpose to enter a lower division.** **Planned** in the backend.
 
