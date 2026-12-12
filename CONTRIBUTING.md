@@ -35,6 +35,7 @@ The strict build fails on a link to a missing page or a missing anchor. The chec
 
 - No real player data, anywhere. Use made-up names and OPEN Codes, such as `P-7K3M-QX9H`.
 - Never name another rating system. Say "standard external rating system".
+- Publish how OPEN works, but no secrets, internal hosts, or exact limits of an abuse defense. The [publishing rule](https://github.com/openpickleball/backend/issues/579) has the full list. `tests/test_public_pages.py` fails on private-looking hosts, addresses, and codes, but it cannot spot a limit or a name, so check those yourself.
 
 ## Sign off your commits
 
