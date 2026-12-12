@@ -18,7 +18,7 @@ Each repository picks its own tools. This page lists them and gives the reason, 
 | Email | django-anymail with Resend | Sent from an outbox on the `email` queue, so a slow provider never slows a request. [ADR 0016](https://github.com/openpickleball/backend/blob/main/docs/adr/0016-email-outbox.md) |
 | Serving | gunicorn, WhiteNoise, django-cors-headers | gunicorn runs the app, WhiteNoise serves static files, and CORS covers the API and account paths only. |
 | Tooling | uv, pytest, factory_boy, ruff, mypy (strict), pre-commit | One lockfile, tests against real Postgres, and strict types. |
-| Hosting | DigitalOcean App Platform | Planned. |
+| Hosting | DigitalOcean App Platform | Runs the API, the workers, and the web app. Each release tag deploys after a maintainer approves it. See [Releases and deploys](https://github.com/openpickleball/backend/blob/main/README.md#releases-and-deploys). |
 
 ## Engine
 
@@ -29,7 +29,7 @@ Each repository picks its own tools. This page lists them and gives the reason, 
 | Language | Python 3.11 or later | The backend imports it in-process ([ADR 0001](https://github.com/openpickleball/backend/blob/main/docs/adr/0001-django.md)). |
 | Dependencies | None at runtime | Plain Python, built with hatchling. |
 | Tooling | pytest, ruff, mypy | Tests, lint, and types. |
-| Releases | On PyPI as `openpickleball-engine`, version 1.0.0 | Each tagged release publishes to TestPyPI, then to PyPI after approval. Install with `pip install openpickleball-engine`. The backend will pin a release tag ([backend issue #1, decision Q4](https://github.com/openpickleball/backend/issues/1)). See [releasing](https://github.com/openpickleball/engine/blob/main/docs/releasing.md). |
+| Releases | On PyPI as `openpickleball-engine`, version 1.0.0 | Each tagged release publishes to TestPyPI, then to PyPI after approval. Install with `pip install openpickleball-engine`. The backend pins one exact version from PyPI ([ADR 0095](https://github.com/openpickleball/backend/blob/main/docs/adr/0095-install-the-engine-from-pypi.md)). See [releasing](https://github.com/openpickleball/engine/blob/main/docs/releasing.md). |
 
 ## Frontend
 
@@ -42,7 +42,7 @@ Each repository picks its own tools. This page lists them and gives the reason, 
 | API client | openapi-typescript and openapi-fetch | Types are generated from the backend's OpenAPI documents. |
 | Tests | Vitest, Playwright | Unit and component tests, and end-to-end tests in a browser. |
 | Package manager | pnpm, Node 26 | One lockfile per project (`site/` and `app/`). |
-| Hosting | GitHub Pages for `site/` | The web app's hosting is not decided yet. |
+| Hosting | DigitalOcean App Platform | `site/` is in OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app), which holds only static sites. `app/` is in the backend's app. The web app shares a host with the API, so sign-in works on one origin. [ADR 0061](https://github.com/openpickleball/backend/blob/main/docs/adr/0061-pwa-and-subdomain-layout.md) |
 
 ## Rating spec
 
@@ -50,4 +50,4 @@ Each repository picks its own tools. This page lists them and gives the reason, 
 
 ## This site
 
-[openpickleball/developers](https://github.com/openpickleball/developers). Zensical with its classic theme, pinned with uv, built and deployed to GitHub Pages by a workflow. It loads no fonts, scripts, or images from another host.
+[openpickleball/developers](https://github.com/openpickleball/developers). Zensical with its classic theme, pinned with uv. DigitalOcean App Platform builds and serves it from OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app). A change goes live with a deploy of that app, not on merge. It loads no fonts, scripts, or images from another host.

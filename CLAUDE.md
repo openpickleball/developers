@@ -4,7 +4,7 @@ This file gives Claude Code guidance for working in this repository.
 
 ## What this repository is
 
-The developer site for OPEN, the Open Pickleball Evaluation Network, served at [dev.openpb.org](https://dev.openpb.org). It explains how OPEN works for a technical audience: the architecture, the tech stack, and how a match becomes a rating. It is a static site built with [Zensical](https://zensical.org), using its `classic` theme variant, and deployed to GitHub Pages. It holds no application code.
+The developer site for OPEN, the Open Pickleball Evaluation Network, served at [dev.openpb.org](https://dev.openpb.org). It explains how OPEN works for a technical audience: the architecture, the tech stack, and how a match becomes a rating. It is a static site built with [Zensical](https://zensical.org), using its `classic` theme variant, and served by OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app) on DigitalOcean App Platform. A merge to `main` does not update the live site: a deploy of that app does. It holds no application code.
 
 - `docs/`: the site's pages. Every page is listed in `nav` in `mkdocs.yml`.
 - `diagrams/`: the site's diagrams as SVG files. A page inlines one with a `--8<-- "<name>.svg"` line (`pymdownx.snippets`) inside a figure. Inlining, rather than an `<img>`, lets it follow the theme. Copy the figure in `docs/architecture.md` and change its `aria-label`. Their colors come from the theme's CSS variables in `docs/stylesheets/diagrams.css`. Solid parts are implemented and dashed parts are planned. `zensical serve` does not watch `diagrams/`: after editing an SVG, change the page that includes it to see the edit.
@@ -12,7 +12,7 @@ The developer site for OPEN, the Open Pickleball Evaluation Network, served at [
 - `mkdocs.yml`: site configuration, which Zensical reads. Its `validation` block restates Zensical's defaults, under which `--strict` fails on links to missing pages and missing anchors.
 - `scripts/check_docs.py`: fails on a page missing from `nav`, a `nav` entry that is not a file in `docs/`, an absolute link, a link to a directory, or a relative link to a missing file. CI runs it before the build. Its tests are in `tests/`.
 - `plans/`: plans recorded for issues before their work lands, named `YYYY-MM-DD-issue-<N>-<slug>.md`. They live outside `docs/` so the site does not publish them.
-- `.github/workflows/pages.yml`: the tests, the check script, and the strict build on every pull request, and the deploy to Pages on a push to `main`.
+- `.github/workflows/pages.yml`: the tests, the check script, and the strict build on every pull request, and a deploy to GitHub Pages on a push to `main`. `dev.openpb.org` does not point at GitHub Pages.
 - `.github/workflows/dco.yml`: the `sign-off` check on pull requests.
 - `.github/workflows/scorecard.yml`: OpenSSF Scorecard.
 

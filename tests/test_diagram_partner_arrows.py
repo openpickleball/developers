@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Partner integrations reach the backend by two arrows, one per status.
+"""Partner integrations reach the backend by two implemented arrows.
 
-The OAuth2 token endpoints at /oauth/ exist, but no API operation at
-/api/v1/ accepts a partner token yet. So the /oauth/ arrow is solid and the
-/api/v1/ arrow is dashed, and no single arrow carries both labels.
+A partner gets a token at /oauth/ and uses it at /api/v1/. Both work, so both
+arrows are solid. They stay two arrows with one label each, and no single
+arrow carries both labels.
 """
 
 import xml.etree.ElementTree as ET
@@ -66,14 +66,14 @@ def label(root: ET.Element, text: str) -> ET.Element:
     return found[0]
 
 
-def test_partner_arrows_are_split_by_status(root: ET.Element) -> None:
+def test_partner_arrows_are_separate_and_implemented(root: ET.Element) -> None:
     labels = [t.text for t in root.iter(f"{SVG_NS}text")]
     assert "/oauth/ and /api/v1/" not in labels
     box = partner_box(root)
     box_bottom = float(box.get("y", 0)) + float(box.get("height", 0))
     left = float(box.get("x", 0))
     right = left + float(box.get("width", 0))
-    for text, planned in [("/oauth/", False), ("/api/v1/", True)]:
+    for text, planned in [("/oauth/", False), ("/api/v1/", False)]:
         arrow = arrow_beside(root, label(root, text))
         assert left <= float(arrow.get("x1", 0)) <= right, text
         assert float(arrow.get("y1", 0)) == box_bottom, text
