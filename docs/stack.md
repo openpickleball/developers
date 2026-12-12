@@ -42,7 +42,7 @@ Each repository picks its own tools. This page lists them and gives the reason, 
 | API client | openapi-typescript and openapi-fetch | Types are generated from the backend's OpenAPI documents. |
 | Tests | Vitest, Playwright | Unit and component tests, and end-to-end tests in a browser. |
 | Package manager | pnpm, Node 26 | One lockfile per project (`site/` and `app/`). |
-| Hosting | GitHub Pages for `site/`, DigitalOcean App Platform for `app/` | The web app shares a host with the API, so sign-in works on one origin. [ADR 0061](https://github.com/openpickleball/backend/blob/main/docs/adr/0061-pwa-and-subdomain-layout.md) |
+| Hosting | DigitalOcean App Platform | `site/` is in OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app), which holds only static sites. `app/` is in the backend's app. The web app shares a host with the API, so sign-in works on one origin. [ADR 0061](https://github.com/openpickleball/backend/blob/main/docs/adr/0061-pwa-and-subdomain-layout.md) |
 
 ## Rating spec
 
@@ -50,4 +50,4 @@ Each repository picks its own tools. This page lists them and gives the reason, 
 
 ## This site
 
-[openpickleball/developers](https://github.com/openpickleball/developers). Zensical with its classic theme, pinned with uv, built and deployed to GitHub Pages by a workflow. It loads no fonts, scripts, or images from another host.
+[openpickleball/developers](https://github.com/openpickleball/developers). Zensical with its classic theme, pinned with uv. DigitalOcean App Platform builds and serves it from OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app). A change goes live with a deploy of that app, not on merge. It loads no fonts, scripts, or images from another host.

@@ -27,7 +27,7 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 
 - **Match**: one completed contest between two teams, with one or more game scores.
 - **Game**: one scored unit inside a Match, such as 11-8. A Match has 1 to 5 Games.
-- **Game Format**: how each game is scored: side-out or rally, and points to win (11, 15, or 21).
+- **Game Format**: how each game is scored: side-out or rally, points to win (11, 15, or 21), the margin to win by (1 or 2), and an optional score cap.
 - **Match Type**: where the result came from: tournament, league, verified rec play, or self-reported.
 - **Confirmation**: agreement that a reported score is correct. Only a confirmed Match can count.
 - **Dispute**: a participant's statement that a score is wrong. The Match stops counting until the players or the Event's Organizer settle it. If nobody does in time, the Match is voided.

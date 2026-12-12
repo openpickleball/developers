@@ -12,7 +12,7 @@ OPEN is split into a few repositories, each with one job. The backend stores the
 
 Repository: [openpickleball/frontend](https://github.com/openpickleball/frontend).
 
-- `site/` is a static teaser served at [openpb.org](https://openpb.org) by GitHub Pages. It is live.
+- `site/` is a static teaser live at [openpb.org](https://openpb.org). DigitalOcean App Platform serves it from OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app), which holds only static sites and is separate from the backend's app.
 - `app/` is the full web app, a SvelteKit single-page app built as an installable PWA. It is live at [app.openpb.org](https://app.openpb.org), as a static site in the backend's App Platform app. OPEN is not open to players yet. The app talks to the backend's API at `/api/v1/` and to the account endpoints at `/_allauth/`, and generates its API types from their OpenAPI documents.
 
 ## Backend
@@ -43,7 +43,7 @@ Webhooks for partners are planned ([backend#85](https://github.com/openpicklebal
 
 Repository: [openpickleball/engine](https://github.com/openpickleball/engine).
 
-The reference rating engine, a Python package (`openpickleball-engine`, imported as `open_engine`) with no runtime dependencies. It records matches live and rebuilds ratings with a deterministic replay of the ledger. The backend imports it in-process, so the API, scheduled replays, and backtests all run the same code ([ADR 0001](https://github.com/openpickleball/backend/blob/main/docs/adr/0001-django.md)). The backend pins one exact version from PyPI, now 1.0.0 ([ADR 0095](https://github.com/openpickleball/backend/blob/main/docs/adr/0095-install-the-engine-from-pypi.md)). The engine is the reference implementation of the OPEN rating method, and its outputs are not OPEN ratings.
+The reference rating engine, a Python package (`openpickleball-engine`, imported as `open_engine`) with no runtime dependencies. It records matches live and rebuilds ratings with a deterministic replay of the ledger. The backend imports it in-process, so live updates and replays run the same code ([ADR 0001](https://github.com/openpickleball/backend/blob/main/docs/adr/0001-django.md)). The backend pins one exact version from PyPI, now 1.0.0 ([ADR 0095](https://github.com/openpickleball/backend/blob/main/docs/adr/0095-install-the-engine-from-pypi.md)), and loads the engine's published parameter set `v1`. The engine is the reference implementation of the OPEN rating method, and its outputs are not OPEN ratings.
 
 ## Rating spec
 
@@ -57,4 +57,4 @@ The status page is at [status.openpb.org](https://status.openpb.org). It is buil
 
 ## This site
 
-[openpickleball/developers](https://github.com/openpickleball/developers) is a static site built with Zensical and served on GitHub Pages. It calls no OPEN service and loads nothing from another host, so it stays up when the backend is down.
+[openpickleball/developers](https://github.com/openpickleball/developers) is a static site built with Zensical. DigitalOcean App Platform serves it from the same [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app) as openpb.org. It calls no OPEN service and loads nothing from another host, so it does not depend on the backend.
