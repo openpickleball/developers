@@ -40,7 +40,7 @@ Players must be 13 or older ([ADR 0017](https://github.com/openpickleball/backen
 
 ## What partners see
 
-No partner application sends results yet, and the Privacy Policy says that OPEN shares no player data with partners today. The policy has to change before that does. This is what the code on `main` returns to an approved application:
+No partner application sends results yet, and the Privacy Policy says that OPEN shares no player data with partners today. The policy has to change before any sharing starts. This is what the code on `main` returns to an approved application:
 
 - a player's OPEN Code and profile link
 - their singles and doubles demonstration ratings, and the history of those ratings ([ADR 0086](https://github.com/openpickleball/backend/blob/main/docs/adr/0086-partner-rating-reads.md))

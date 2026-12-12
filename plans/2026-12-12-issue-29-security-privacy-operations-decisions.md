@@ -29,6 +29,7 @@ Domain skills:
 - `mkdocs.yml`: a nav section "Trust and operations", after "How a match becomes a rating", with the five pages in the order above.
 - `docs/index.md`: five lines under Pages, and the pilot wording.
 - `docs/architecture.md`: the pilot wording in Frontend and Status page. Link the new pages from the audit log, Hosting, and Status page text where it helps.
+- `diagrams/`: the architecture diagram calls the status page "a preview". Remove that label, which the pilot made wrong.
 - `tests/test_public_pages.py`: new. It carries the SPDX line.
 - `CLAUDE.md`, `CONTRIBUTING.md`: Phase 8 only, if this change makes a line wrong or a future editor needs the publishing rule.
 
@@ -95,7 +96,7 @@ Do not list real internal names in the test: that would publish them here.
 ### `docs/decisions.md`
 
 - What an ADR is, that the backend's index is the source, and the date this list was checked.
-- All 126 records, grouped under short headings (Platform and API, Accounts and security, Players and privacy, Matches and the ledger, Ratings, Organizers and clubs, Partners, Operations). Each entry: `[ADR NNNN](url): one plain sentence.` There is no 0079 or 0122 on `main`.
+- All 126 records, grouped under short headings (Platform and API, Accounts and security, Players and privacy, Matches and the ledger, Ratings, Organizers and clubs, Partners, Email and notices, Operations). Each entry: `[ADR NNNN](url): one plain sentence.` There is no 0079 or 0122 on `main`.
 - Say that 0111 was replaced by 0120. For a record whose decision a later one changed, such as 0070 (by 0119) and 0071 (settled by 0107), the line gives today's answer and names the later record.
 - Do not show a status. Most files still say "Proposed" after merging, which would mislead.
 - No limits, periods, or thresholds in any line.
@@ -114,7 +115,7 @@ Do not list real internal names in the test: that would publish them here.
 - Naming a gap. The second backup copy is not running. backend#67 says so in public, it gives an attacker nothing, and leaving it out would mislead a reader.
 - Drift. The Decisions page goes stale when the backend adds a record. It links the backend's index and gives its check date.
 
-Not done: the numbers already in `docs/match-to-rating.md` (hold and dispute periods, and how repeated self-reported matches count). They are in the live Privacy Policy or the engine's published model. No diagram, no automated check against the backend, and no change to another repository.
+Not done: the numbers already in `docs/match-to-rating.md` (hold and dispute periods, and how repeated self-reported matches count). They are in the live Privacy Policy or the engine's published model. No new diagram, no automated check against the backend, and no change to another repository.
 
 ## Proof
 
