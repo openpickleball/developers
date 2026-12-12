@@ -7,18 +7,19 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Player**: a person who plays matches and has ratings. Every Player belongs to the one Account that created it.
 - **Account**: a registered OPEN login, keyed on email. It has at most one Player.
 - **Display Name**: the name a Player shows to others.
-- **Legal Name**: a Player's full legal name, private, used only for identity checks and organizer verification.
+- **First and Last Name**: the two names a Player gives at signup, private, used for identity checks and Organizer verification. OPEN keeps no separate legal name.
 - **Age Group**: a band derived from a Player's birth year and month. OPEN never stores the day.
 - **Privacy Setting**: a Player's choice of who sees one of their other profile details.
-- **Gender Division**: men's, women's, or none, used for divisions and gender-specific Rating Formats.
-- **Organizer**: a person or body that runs events and submits results. A verified Organizer's submissions count as confirmed.
+- **Gender Division**: men's or women's, chosen at signup, used for divisions and gender-specific Rating Formats.
+- **Organizer**: a person or body that runs events and submits results. A verified Organizer's submissions count as confirmed once its trial has ended.
 - **Organizer Member**: an Account that acts for an Organizer, as admin or match manager.
 - **Club**: a place or group where players play.
-- **Club Role**: an Account's role at a Club, admin or match manager.
+- **Club Role**: an Account's role at a Club. The only one is admin, and it gives no right to submit matches.
 - **Event**: a tournament, league, or verified rec play that an Organizer runs.
 - **Partner**: an app, league platform, club, or tournament that integrates with OPEN through the APIs, for free.
 - **Partner Application**: the OAuth client a Partner registers. It starts unapproved.
-- **Club Application Grant**: a Club's permission for one Partner Application to submit its matches.
+- **Organizer Application Grant**: an Organizer's permission for one Partner Application to submit matches for its Events.
+- **Club Organizer Grant**: a Club's consent for one Organizer to name it on Events and matches.
 - **External ID**: a Player's identifier in another system, used only for identity matching.
 - **OPEN Code**: the public identifier for a Player, Club, Event, Organizer, or Match, such as `P-7K3M-QX9H` (made up). It never changes.
 
@@ -29,16 +30,16 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Game Format**: how each game is scored: side-out or rally, and points to win (11, 15, or 21).
 - **Match Type**: where the result came from: tournament, league, verified rec play, or self-reported.
 - **Confirmation**: agreement that a reported score is correct. Only a confirmed Match can count.
-- **Dispute**: a participant's statement that a score is wrong. The Match stops counting until a moderator resolves it.
+- **Dispute**: a participant's statement that a score is wrong. The Match stops counting until the players or the Event's Organizer settle it. If nobody does in time, the Match is voided.
 - **Correction**: the new Match that replaces a wrong one. The wrong one is voided, never edited.
 - **Submission**: a request to add a Match. It becomes part of the Ledger only after permission, validation, duplicate checks, and Confirmation.
-- **Flagged Match**: a Match held from counting for moderator review, for example as a possible duplicate.
+- **Flagged Match**: a Match marked as a possible duplicate, which holds it from counting, or as an unusual submission, which does not.
 - **Ledger**: the append-only, ordered record of every counted Match, and the source of truth for ratings.
 
 ## Ratings
 
 - **Rating**: a number on the 2.0 to 8.0 scale for one Player in one Rating Format.
-- **Rating Format**: singles, doubles, mixed doubles, men's doubles, or women's doubles.
+- **Rating Format**: singles, doubles, mixed doubles, men's doubles, or women's doubles. Singles and doubles are the official rating formats. The other three are category stats.
 - **RD (rating deviation)**: how uncertain a Rating is. It grows with inactivity and shrinks with play.
 - **Reliability**: a 0 to 100% score shown with every Rating, earned through OPEN matches.
 - **Established**: a Rating with Reliability of at least 60 and at least 3 counted verified matches. A label only.

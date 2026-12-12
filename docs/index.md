@@ -10,9 +10,9 @@ OPEN, the Open Pickleball Evaluation Network, is a free, open-source, community-
 
 What exists today:
 
-- The **backend** stores accounts, players, clubs, organizers, events, and matches. It validates match submissions, detects duplicates, and runs the confirmation and dispute workflow. It does not call the engine yet, and it serves no ratings.
+- The **backend** stores accounts, players, clubs, organizers, events, and matches. It validates match submissions, detects duplicates, and runs the confirmation and dispute workflow. It calls the engine to update and replay ratings, and serves the results as demonstration ratings to signed-in players and approved partner applications. They are not OPEN ratings.
 - The **engine** computes and replays ratings as a Python package. Version 1.0.0 is on PyPI: install it with `pip install openpickleball-engine`, and load the published parameter set `v1` with `Config.published("v1")`. `v1` is not shown to predict better than the `Config()` defaults, which remain placeholders. Its outputs are still not OPEN ratings.
-- The **frontend** serves a static teaser at [openpb.org](https://openpb.org). The full web app is in development and not deployed.
+- The **frontend** is two sites: a static teaser at [openpb.org](https://openpb.org) and the web app at [app.openpb.org](https://app.openpb.org). OPEN is not open to players yet.
 
 Testing the engine on real match results in shadow mode, so that no one relies on its ratings yet, is a current priority on the roadmap. The [roadmap](https://github.com/openpickleball/.github/blob/main/ROADMAP.md) lists what must happen before ratings go live, including a seated governing board and published validation results.
 
@@ -23,7 +23,7 @@ The [mission charter](https://github.com/openpickleball/.github/blob/main/CHARTE
 ## Who this site is for
 
 - **Developers** who want to contribute to the backend, engine, or frontend.
-- **Partners** (apps, league platforms, clubs, and tournaments) who want to know how OPEN will take results and serve ratings. Integration docs for partners are planned separately.
+- **Partners** (apps, league platforms, clubs, and tournaments) who want to know how OPEN takes results and serves demonstration ratings. The integration docs are at [partner.openpb.org](https://partner.openpb.org).
 - **Researchers and rating enthusiasts** who want to review the methods.
 
 ## Pages

@@ -27,6 +27,7 @@ The issue's items sit in paragraphs that are wrong in other ways. Fixing only th
 - Step 3: a game is won by 1 or 2, with an optional score cap, and the date must fall within the Event's dates.
 - Steps 4 and 5: moderators do not review duplicate flags or resolve disputes (ADR 0034). The issue says only that moderator screens exist (#40). They cover Organizers and applications, not single matches.
 - Step 5: a new Organizer's matches wait for the players during a trial (ADR 0064).
+- Step 5: a player's own submission counts as their team's confirmation (ADR 0013, backend#197). The page said it does not.
 - "Verified matches come from Events an Organizer runs": a direct match also carries a verified match type (ADR 0128). This affects the Established, multiple accounts, and known limitations text.
 - backend#174 is still planned, but it now publishes a peak rating for organizers to use. It adds no Event setting. The issue lists this one as correct: its marker is, its text is not.
 - Evaluation: the pre-registered test was withdrawn on 2026-12-05. A draft method for matches submitted through OPEN replaces it.
@@ -50,6 +51,7 @@ Below, `ADR:` is `https://github.com/openpickleball/backend/blob/main/docs/adr/`
 | 0036 | `0036-csv-results-files.md` |
 | 0049 | `0049-flag-unusual-submissions.md` |
 | 0060 | `0060-scheduled-replays-for-reliability-decay.md` |
+| 0061 | `0061-pwa-and-subdomain-layout.md` |
 | 0064 | `0064-organizer-and-application-vetting.md` |
 | 0085 | `0085-partner-match-submission-and-reads.md` |
 | 0086 | `0086-partner-rating-reads.md` |
@@ -92,16 +94,16 @@ Below, `ADR:` is `https://github.com/openpickleball/backend/blob/main/docs/adr/`
 
 - Backend hosting row: "Runs the API, the workers, and the web app. Each release tag deploys after a maintainer approves it." Confirm against the backend README, "Releases and deploys".
 - Engine releases row: replace the release tag sentence with "The backend pins one exact version from PyPI (ADR 0095)."
-- Frontend hosting row: "GitHub Pages for `site/`, DigitalOcean App Platform for `app/`". Why: "The web app shares a host with the API, so sign-in works on one origin."
+- Frontend hosting row: "GitHub Pages for `site/`, DigitalOcean App Platform for `app/`". Why: "The web app shares a host with the API, so sign-in works on one origin." (ADR 0061)
 
 ### `docs/match-to-rating.md`
 
 - Line 8: the backend takes, checks, and confirms matches, keeps them in an append-only ledger, and runs the engine on them. It serves the results as demonstration ratings. No OPEN rating is published.
-- Step 1: **Implemented**, for players, organizers, and partners. Players use `POST /api/v1/matches/` (keep the example). Organizers enter one match or upload a CSV file for an Event (ADR 0036). Approved partner applications send one match or up to 100 at `/api/v1/partner/matches` (ADR 0085). Link the partner docs. Remove the planned line.
+- Step 1: **Implemented**, for players, organizers, and partners. Players use `POST /api/v1/matches/` (keep the example). Organizers enter one match or upload a CSV file for an Event (ADR 0036). Approved partner applications send one match to `/api/v1/partner/matches` (ADR 0085), or up to 100 to `/api/v1/partner/matches/bulk`. Link the partner docs. Remove the planned line.
 - Step 2: a match with an Event needs authority for that Event: a member of its verified Organizer, with two-factor authentication, or an approved application that Organizer owns or granted. A match that names a Club also needs that Club's grant to the Organizer. An approved application may send a match with no Event only after two moderators approve it for that (ADR 0128). Any other match with no Event is a self-submission, and only a player in it may send it. Keep the 403. Link ADR 0012 and ADR 0021.
 - Step 3: wins by 2 unless the match is set to win by 1, with an optional score cap, and a date that is not in the future or outside the Event's dates. Keep the rest.
-- Step 4: the flag holds both matches. It ends when both are vouched for: an Event match by its Organizer, any other by a player on each team. Voiding either match also ends it. After 14 days by default, the newer match is voided if the earlier one is confirmed. Moderators do not settle it (ADR 0011, ADR 0034).
-- Step 5: **Implemented**, with no planned part. Event matches are confirmed when created, except during a new Organizer's trial, when they wait for a player on each team or a moderator's release (ADR 0064). A match an application sends with no Event also waits for a player on each team. Keep the self-submission rule, limited to authority over an Event, outside a trial. The disputing player may withdraw. The players correct a self-reported match, and the Organizer settles an Event match. A dispute nobody settles in 30 days by default voids the match. Moderators do not settle disputes (ADR 0034). Keep the optional expiry task, ADR 0013, and ADR 0015.
+- Step 4: the flag holds both matches. It ends when both are vouched for: an Event match by its Organizer, any other, and a match recorded during the Organizer's trial, by a player on each team. Voiding either match also ends it. After 14 days by default, the newer match is voided if the earlier one is confirmed. Moderators do not settle it (ADR 0011, ADR 0034).
+- Step 5: **Implemented**, with no planned part. Event matches are confirmed when created, except during a new Organizer's trial, when they wait for a player on each team or a moderator's release (ADR 0064). A match an application sends with no Event also waits for a player on each team. Keep the self-submission rule, limited to authority over an Event, outside a trial. Correct its aside: the submission counts as the submitter's own confirmation. The disputing player may withdraw. The players correct a self-reported match, and the Organizer settles an Event match, outside its trial. On a trial match, or a match an application sent with no Event, only a withdrawal or expiry ends the dispute. A dispute nobody settles in 30 days by default voids the match. Moderators do not settle disputes (ADR 0034). Keep the optional expiry task, ADR 0013, and ADR 0015.
 - Step 6: `match_changed` is also sent when both matches of a hold are vouched for. Replace the last sentence: the ratings app listens to both signals, the first for live updates and the second for replays. Webhooks are planned (backend#85).
 - Step 7: **Implemented**. One exact engine version from PyPI (ADR 0095), one adapter module, link backend `docs/engine.md`. The match type comes from the Event's kind, or from the label of an approved application's match with no Event, or is self-reported. Keep "never computes ratings itself".
 - Step 9: **Implemented** in both. Confirming a match queues a live update (ADR 0027). A match played before a player's latest one waits for a replay.
@@ -124,7 +126,7 @@ Below, `ADR:` is `https://github.com/openpickleball/backend/blob/main/docs/adr/`
 - Replace Club Application Grant with "**Organizer Application Grant**: an Organizer's permission for one Partner Application to submit matches for its Events." Add "**Club Organizer Grant**: a Club's consent for one Organizer to name it on Events and matches."
 - Dispute: the match stops counting until the players or the Event's Organizer settle it, or it expires and the match is voided.
 - Flagged Match: marked as a possible duplicate, which holds it from counting, or as an unusual submission, which does not.
-- Rating Format: singles and doubles are the official ratings. Mixed, men's, and women's doubles are category stats.
+- Rating Format: singles and doubles are the official rating formats. Mixed, men's, and women's doubles are category stats.
 
 ## Risks
 
