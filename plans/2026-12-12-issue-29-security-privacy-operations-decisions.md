@@ -42,7 +42,7 @@ Domain skills:
 
 ### `tests/test_public_pages.py`
 
-Plain pytest functions over `docs/**/*.md`, `diagrams/*.svg`, and `overrides/**/*.html`. Each of those folders must yield files. Rules, each also run on a planted bad string so it cannot pass by matching nothing:
+Plain pytest functions over `docs/**/*.md`, `diagrams/**/*.svg`, and `overrides/**/*.html`. Each of those folders must yield files, and a test checks that subfolders are read. Rules, each also run on a planted bad string so it cannot pass by matching nothing:
 
 - The five pages exist and are in `nav`.
 - Every `openpb.org` host is one of `openpb.org`, `api`, `app`, `dev`, `partner`, or `status`.
@@ -89,7 +89,7 @@ Do not list real internal names in the test: that would publish them here.
 - How a change reaches production, as numbered steps: pull request and required checks; merge; CI builds and attests an image of that commit; a maintainer tags a release; the workflow verifies the image; a required reviewer approves; the deploy pins that exact image, runs migrations, and checks readiness (backend README "Releases and deploys"). Say that a merge deploys nothing, and that a rollback deploys an earlier release.
 - Be exact about review: the project is in its founding phase, admins may push to `main`, and a repository with one maintainer has no required second review. Link GOVERNANCE.md.
 - Backups, as policy only (ADR 0089): daily managed backups with point-in-time recovery, kept seven days. A restore goes to a new database, never over the live one. A drill on 2026-12-07 restored a copy and passed its checks (backend#67). A second, encrypted copy in a separate account is **planned**: it is designed but not running. After a restore, later account deletions are run again from the replaced database's audit log, which can be lost with that database (restore runbook). The drill did not test decrypting the encrypted fields, so the page names only what it checked.
-- Monitoring: health checks on the API only, a worker heartbeat, error reports scrubbed of personal data, checks on scheduled jobs, and platform alert rules (ADR 0042, 0076, 0088, 0112). Say which events have a rule, and do not say who receives an alert: ADR 0088 leaves delivery unconfirmed. No alert levels or timings.
+- Monitoring: health checks on the API only, a worker heartbeat, error reports scrubbed of personal data, checks on scheduled jobs, and platform alert rules (ADR 0042, 0076, 0088, 0112). Say which events have a rule, and that a stopped job shows as a failed check. Do not say that a person is told or who receives an alert: ADR 0088 leaves delivery unconfirmed. No alert levels or timings.
 - Incident response: contain, rotate, tell people, publish. Link the organization's plan and the backend's plan. Name no person.
 - Status page: what it checks, that it runs outside OPEN's hosting, and where incidents are posted.
 

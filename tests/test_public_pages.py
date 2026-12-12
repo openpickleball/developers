@@ -22,13 +22,19 @@ TRUST_PAGES = [
     "decisions.md",
     "network-health.md",
 ]
-PUBLIC_FILES = sorted(
-    [
-        *DOCS.rglob("*.md"),
-        *(REPO_ROOT / "diagrams").glob("*.svg"),
-        *(REPO_ROOT / "overrides").rglob("*.html"),
-    ]
-)
+PUBLIC_FOLDERS = {"docs": "*.md", "diagrams": "*.svg", "overrides": "*.html"}
+
+
+def public_files(root: Path) -> list[Path]:
+    """Every file the rules read, subfolders included."""
+    return sorted(
+        path
+        for folder, pattern in PUBLIC_FOLDERS.items()
+        for path in (root / folder).rglob(pattern)
+    )
+
+
+PUBLIC_FILES = public_files(REPO_ROOT)
 
 PUBLIC_HOSTS = {
     "openpb.org",
@@ -121,11 +127,19 @@ def test_trust_pages_are_in_nav_in_order() -> None:
     assert pages == TRUST_PAGES
 
 
-@pytest.mark.parametrize("pattern", ["docs/*.md", "diagrams/*.svg", "overrides/*.html"])
-def test_each_public_folder_is_scanned(pattern: str) -> None:
-    expected = set(REPO_ROOT.glob(pattern))
-    assert expected
-    assert expected <= set(PUBLIC_FILES)
+@pytest.mark.parametrize("folder", ["docs", "diagrams", "overrides"])
+def test_each_public_folder_is_scanned(folder: str) -> None:
+    assert any(path.is_relative_to(REPO_ROOT / folder) for path in PUBLIC_FILES)
+
+
+def test_scan_reads_subfolders(tmp_path: Path) -> None:
+    names = ["docs/a.md", "diagrams/a.svg", "overrides/a.html"]
+    names += ["docs/sub/b.md", "diagrams/sub/b.svg", "overrides/sub/b.html"]
+    for name in names:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+    assert public_files(tmp_path) == sorted(tmp_path / name for name in names)
 
 
 @pytest.mark.parametrize("path", PUBLIC_FILES, ids=lambda p: p.name)
