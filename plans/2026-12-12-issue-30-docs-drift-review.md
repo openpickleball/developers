@@ -94,7 +94,7 @@ Below, `ADR:` is `https://github.com/openpickleball/backend/blob/main/docs/adr/`
 - Line 22: "A Django project that holds every record and serves demonstration ratings, which are not OPEN ratings."
 - Partners bullet: OAuth2 clients, tokens from `/oauth/`. An approved application submits and reads matches (ADR 0085) and reads ratings (ADR 0086) under `/api/v1/partner/`. Keep ADR 0010. Link partner.openpb.org.
 - Hosting bullet: DigitalOcean App Platform, deployed from a release tag. Link the backend README.
-- Line 32, what the API serves: health checks; the signed-in account; a player's profile, matches, confirmations, and disputes; demonstration ratings, rating history, stats, and rankings; organizer tools, including events, match entry, and CSV results upload; partner match and rating operations; and a public rating status. Webhooks for partners are planned (backend#85).
+- Line 32, what the API on the backend's `main` serves: health checks; the signed-in account; a player's profile, matches, confirmations, and disputes; demonstration ratings, rating history, stats, and rankings; organizer tools, including events, match entry, and CSV results upload; partner match and rating operations; and a public rating status. Webhooks for partners are planned (backend#85). Say that the live API can be a release behind, and link its OpenAPI document.
 - Engine: "The backend imports it in-process" (ADR 0001) and "The backend pins one exact version from PyPI, now 1.0.0 (ADR 0095)". Remove "does not depend on it yet" and the release tag sentence.
 - Status page: at status.openpb.org, built with Upptime from openpickleball/status, on GitHub, outside OPEN's hosting. It checks the API, rating updates, the web app, the partner docs, and this site (ADR 0112). It is a preview, marked "not yet launched" until OPEN opens to players.
 
@@ -106,6 +106,7 @@ Below, `ADR:` is `https://github.com/openpickleball/backend/blob/main/docs/adr/`
 
 ### `docs/match-to-rating.md`
 
+- Line 5, Implemented: add that the code may not be released yet, so the live API can lag `main`. Link the live OpenAPI document.
 - Line 8: the backend takes, checks, and confirms matches, keeps them in an append-only ledger, and runs the engine on them. It serves the results as demonstration ratings. No OPEN rating is published.
 - Step 1: **Implemented**, for players, organizers, and partners. Players use `POST /api/v1/matches/` (keep the example). Organizers enter one match or upload a CSV file for an Event (ADR 0036). Approved partner applications send one match to `/api/v1/partner/matches` (ADR 0085), or up to 100 to `/api/v1/partner/matches/bulk`. Link the partner docs. Remove the planned line.
 - Step 2: a match with an Event needs authority for that Event: a member of its verified Organizer, with two-factor authentication, or an approved application that Organizer owns or granted. A match that names a Club also needs that Club's grant to the Organizer. An approved application may send a match with no Event only after two moderators approve it for that (ADR 0128). Any other match with no Event is a self-submission, and only a player in it may send it. Keep the 403. Link ADR 0012 and ADR 0021.
@@ -139,7 +140,7 @@ Below, `ADR:` is `https://github.com/openpickleball/backend/blob/main/docs/adr/`
 ## Risks
 
 - Overclaiming. "Serves ratings" can read as "ratings are live". Every such sentence says "demonstration ratings", and each page keeps its "not OPEN ratings" line.
-- `main` is ahead of production: the backend's latest release is v0.1.2, and direct submission landed after it. The site defines Implemented as on `main`, so this is right by its own rule.
+- `main` is ahead of production: the backend's latest release is v0.1.2, and direct submission landed after it. The site defines Implemented as on `main`, so this is right by its own rule. On 2026-12-12 the live API had no organizer match entry, and its partner submission still required an Event. Both pages say that the live API can lag `main`.
 - Anchors. `#4-duplicate-detection`, `#5-confirmation-and-dispute`, `#10-replay-with-provenance`, `#closed-groups`, and `#known-limitations` are linked. No heading changes.
 - The text will drift again. Prefer a link to the decision over a restated number.
 

@@ -29,13 +29,15 @@ A Django project that holds every record and serves demonstration ratings, which
 - **Background work** runs in Celery on four queues: `default`, `ratings`, `email`, and `webhooks` ([ADR 0006](https://github.com/openpickleball/backend/blob/main/docs/adr/0006-celery-queues-and-broker.md)). Email goes through an outbox and the `email` queue ([ADR 0016](https://github.com/openpickleball/backend/blob/main/docs/adr/0016-email-outbox.md)).
 - **Hosting** is on DigitalOcean App Platform, deployed from a release tag. See the backend README's [Releases and deploys](https://github.com/openpickleball/backend/blob/main/README.md#releases-and-deploys).
 
-What the API serves today:
+What the API on the backend's `main` serves:
 
 - Health checks and a public rating status, which says whether rating updates are on time.
 - The signed-in account, and a player's profile, matches, confirmations, and disputes.
 - Demonstration ratings, rating history, stats, and rankings.
 - Organizer tools, including events, match entry, and CSV results upload.
 - Partner match and rating operations.
+
+The live API can be a release behind `main`. Its [OpenAPI document](https://api.openpb.org/api/v1/openapi.json) lists what it serves now.
 
 Webhooks for partners are planned ([backend#85](https://github.com/openpickleball/backend/issues/85)).
 

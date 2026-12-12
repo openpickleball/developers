@@ -2,7 +2,7 @@
 
 A match passes through several steps before it can move a rating. Each step below is marked:
 
-- **Implemented**: the code is on `main` in the named repository.
+- **Implemented**: the code is on `main` in the named repository. It may not be released yet, so the live API can lag `main`. The [live OpenAPI document](https://api.openpb.org/api/v1/openapi.json) shows what the API serves now.
 - **Planned**: tracked in an issue, not built yet.
 
 The short version: the backend takes, checks, and confirms matches, and keeps them in an append-only ledger. It runs the engine on that ledger and serves the results as demonstration ratings. They are not OPEN ratings. No OPEN rating is published.
