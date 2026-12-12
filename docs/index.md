@@ -10,7 +10,7 @@ OPEN, the Open Pickleball Evaluation Network, is a free, open-source, community-
 
 What exists today:
 
-- The **backend** stores accounts, players, clubs, organizers, events, and matches. It validates match submissions, detects duplicates, and runs the confirmation and dispute workflow. It calls the engine to update and replay ratings, and serves the results as demonstration ratings to signed-in players and approved partner applications. They are not OPEN ratings, and OPEN is not open to players yet.
+- The **backend** stores accounts, players, clubs, organizers, events, and matches. It validates match submissions, detects duplicates, and runs the confirmation and dispute workflow. It calls the engine to update and replay ratings, and serves the results as demonstration ratings to signed-in players and approved partner applications. They are not OPEN ratings. OPEN is in a pilot, and every rating in it is a demonstration rating.
 - The **engine** computes and replays ratings as a Python package. Version 1.0.0 is on PyPI: install it with `pip install openpickleball-engine`, and load the published parameter set `v1` with `Config.published("v1")`. `v1` is not shown to predict better than the `Config()` defaults, which remain placeholders. Its outputs are still not OPEN ratings.
 - The **frontend** is two sites: a static teaser at [openpb.org](https://openpb.org) and the web app at [app.openpb.org](https://app.openpb.org).
 
@@ -31,6 +31,11 @@ The [mission charter](https://github.com/openpickleball/.github/blob/main/CHARTE
 - [Architecture](architecture.md): the repositories and services, and how they fit together.
 - [Tech stack](stack.md): what each repository is built with, and why.
 - [How a match becomes a rating](match-to-rating.md): each step from submission to rating, marked as implemented or planned.
+- [Security](security.md): how OPEN protects accounts, data, and ratings, and how to report a problem.
+- [Privacy and data](privacy.md): what OPEN collects and why, who can see it, and how it is exported and deleted.
+- [Operations](operations.md): how a change reaches production, backups, monitoring, and incidents.
+- [Decisions](decisions.md): every decision record in the backend, one line each.
+- [Network health](network-health.md): the status page, the public rating status, and the planned network stats.
 - [Contributing](contributing.md): how to contribute to each repository.
 - [Glossary](glossary.md): the domain terms, one line each.
 

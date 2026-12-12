@@ -10,7 +10,7 @@ The developer site for OPEN, the Open Pickleball Evaluation Network, served at [
 - `diagrams/`: the site's diagrams as SVG files. A page inlines one with a `--8<-- "<name>.svg"` line (`pymdownx.snippets`) inside a figure. Inlining, rather than an `<img>`, lets it follow the theme. Copy the figure in `docs/architecture.md` and change its `aria-label`. Their colors come from the theme's CSS variables in `docs/stylesheets/diagrams.css`. Solid parts are implemented and dashed parts are planned. `zensical serve` does not watch `diagrams/`: after editing an SVG, change the page that includes it to see the edit.
 - `overrides/main.html`: the theme override that shows the site-wide status notice.
 - `mkdocs.yml`: site configuration, which Zensical reads. Its `validation` block restates Zensical's defaults, under which `--strict` fails on links to missing pages and missing anchors.
-- `scripts/check_docs.py`: fails on a page missing from `nav`, a `nav` entry that is not a file in `docs/`, an absolute link, a link to a directory, or a relative link to a missing file. CI runs it before the build. Its tests are in `tests/`.
+- `scripts/check_docs.py`: fails on a page missing from `nav`, a `nav` entry that is not a file in `docs/`, an absolute link, a link to a directory, or a relative link to a missing file. CI runs it before the build. Its tests are in `tests/`, with the tests for the diagrams and for what the public pages may hold.
 - `plans/`: plans recorded for issues before their work lands, named `YYYY-MM-DD-issue-<N>-<slug>.md`. They live outside `docs/` so the site does not publish them.
 - `.github/workflows/pages.yml`: the tests, the check script, and the strict build on every pull request, and a deploy to GitHub Pages on a push to `main`. `dev.openpb.org` does not point at GitHub Pages.
 - `.github/workflows/dco.yml`: the `sign-off` check on pull requests.
@@ -21,7 +21,7 @@ The developer site for OPEN, the Open Pickleball Evaluation Network, served at [
 ```bash
 uv sync
 uv run zensical serve                # preview at http://localhost:8000
-uv run pytest                        # tests for the check script
+uv run pytest                        # tests for the check script, the diagrams, and the public pages
 uv run python scripts/check_docs.py  # nav coverage and link targets
 uv run zensical build --strict       # the same build CI runs
 ```

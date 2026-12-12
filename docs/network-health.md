@@ -1,0 +1,26 @@
+# Network health
+
+Two public sources show how OPEN is doing right now. Neither needs an account.
+
+## Status page
+
+[status.openpb.org](https://status.openpb.org) shows whether each public part of OPEN is up, degraded, or down: the API, rating updates, the web app, the partner docs, and this site. It also shows response times, past uptime, incidents, and planned maintenance ([ADR 0112](https://github.com/openpickleball/backend/blob/main/docs/adr/0112-public-status-page-and-internal-monitoring.md)).
+
+The page runs outside OPEN's hosting. [Operations](operations.md#status-page) says more about how it works.
+
+## Rating status
+
+The API reports on rating updates at [`/api/v1/status/ratings`](https://api.openpb.org/api/v1/status/ratings) ([ADR 0069](https://github.com/openpickleball/backend/blob/main/docs/adr/0069-public-rating-status.md), [ADR 0096](https://github.com/openpickleball/backend/blob/main/docs/adr/0096-engine-version-in-the-rating-status.md)). The answer says:
+
+- whether updates are on time or delayed
+- when ratings last changed, and how long the oldest waiting match or replay has waited
+- which versions of the rating spec and the engine the backend uses
+- the date and the config version of the last replay
+
+A value is empty (`null`) when there is nothing to report, such as before the first replay.
+
+Every rating behind this status is a demonstration rating. No OPEN rating is live.
+
+## Network stats
+
+**Planned** in [backend#580](https://github.com/openpickleball/backend/issues/580). OPEN will publish totals for the whole network: matches, rated players, active organizers, and partners. The totals will be rounded, and a small count will be hidden so that no number points at one person.
