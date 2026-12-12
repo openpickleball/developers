@@ -22,7 +22,9 @@ OPEN collects a field only when a feature needs it ([ADR 0009](https://github.co
 | Demonstration ratings and their history | Showing how the rating method works | Every signed-in player, for singles and doubles |
 | Sign-in sessions, with IP address and browser | Letting a player see and end their sessions | The player |
 
-OPEN never asks for a full birthdate. A player's profile, matches, and ratings are never shown to someone who is not signed in. An organizer's name is public only if one of its adult admins turns that on ([ADR 0124](https://github.com/openpickleball/backend/blob/main/docs/adr/0124-public-organizer-listing.md)), which is on `main` and not released. Profile pictures are built but turned off ([ADR 0107](https://github.com/openpickleball/backend/blob/main/docs/adr/0107-profile-pictures-behind-a-setting.md)).
+OPEN never asks for a full birthdate. A player's profile, matches, and ratings are never shown to someone who is not signed in. An organizer's name is public only if one of its adult admins turns that on ([ADR 0124](https://github.com/openpickleball/backend/blob/main/docs/adr/0124-public-organizer-listing.md)), which is on `main` and not released.
+
+Profile pictures are behind a setting ([ADR 0107](https://github.com/openpickleball/backend/blob/main/docs/adr/0107-profile-pictures-behind-a-setting.md)). The production settings on `main` turn it on, but the Privacy Policy in effect says that pictures are not turned on yet, and the policy is what applies.
 
 The [personal data inventory](https://github.com/openpickleball/backend/blob/main/docs/privacy/personal-data-inventory.md) lists every field, with its purpose, who can see it, how long it is kept, and whether it is encrypted. A backend test fails when a model or a field is missing from it.
 
@@ -43,7 +45,7 @@ Players must be 13 or older ([ADR 0017](https://github.com/openpickleball/backen
 No partner application sends results yet, and the Privacy Policy says that OPEN shares no player data with partners today. The policy has to change before any sharing starts. This is what the code on `main` returns to an approved application:
 
 - a player's OPEN Code and profile link
-- their singles and doubles demonstration ratings, and the history of those ratings ([ADR 0086](https://github.com/openpickleball/backend/blob/main/docs/adr/0086-partner-rating-reads.md))
+- their singles and doubles demonstration ratings, and the history of those ratings, with details such as reliability and matches played ([ADR 0086](https://github.com/openpickleball/backend/blob/main/docs/adr/0086-partner-rating-reads.md))
 - the platform's own ID for that player, once it is linked
 - the matches the application itself sent ([ADR 0085](https://github.com/openpickleball/backend/blob/main/docs/adr/0085-partner-match-submission-and-reads.md))
 
@@ -59,6 +61,7 @@ OPEN keeps personal data while the account exists, and does not delete accounts 
 
 - Server logs and error reports are kept at most 30 days, and are built to hold no personal data.
 - The email provider keeps a copy of each message for up to 30 days.
+- A results file that an organizer uploads holds players' names and OPEN Codes. Nobody can open the raw file through OPEN. It is emptied when processing ends, or after about three days if processing never finishes.
 - Deleted data ages out of backups within 30 days.
 
 Audit events are kept for good. They never hold a player's name, email address, or age.

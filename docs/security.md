@@ -15,7 +15,7 @@ Players sign in with an email address and a password, and must verify the addres
 - ends a session after a set time, or sooner if it is not used
 - emails the player when someone signs in from a new device
 
-If the breach check's outside service is down, the password is accepted without that check. Only the first five characters of the password's SHA-1 hash ever leave OPEN.
+The breach check sends an outside service only the first five characters of the password's SHA-1 hash, never the password.
 
 Players can add two-factor authentication with an authenticator app and recovery codes ([ADR 0043](https://github.com/openpickleball/backend/blob/main/docs/adr/0043-mfa-totp-and-recovery-codes.md)), or use a passkey ([ADR 0056](https://github.com/openpickleball/backend/blob/main/docs/adr/0056-passkeys.md)). Two-factor authentication is required for:
 
@@ -28,7 +28,7 @@ A change to who may act for an organizer or club also needs a recent two-factor 
 
 ## Partner access
 
-Partner applications use OAuth 2.0. An application gets a token with client credentials only after moderators approve it for production ([ADR 0010](https://github.com/openpickleball/backend/blob/main/docs/adr/0010-partner-application-model.md), [ADR 0064](https://github.com/openpickleball/backend/blob/main/docs/adr/0064-organizer-and-application-vetting.md)). Tokens are short-lived, carry only the scopes the application was approved for, and are stored hashed, as client secrets are ([ADR 0068](https://github.com/openpickleball/backend/blob/main/docs/adr/0068-client-credentials-scopes-and-token-lifetime.md)). A partner can rotate its own secret ([ADR 0113](https://github.com/openpickleball/backend/blob/main/docs/adr/0113-partner-client-secret-rotation.md)).
+Partner applications use OAuth 2.0. An application gets a token with client credentials only after moderators approve it for production ([ADR 0010](https://github.com/openpickleball/backend/blob/main/docs/adr/0010-partner-application-model.md), [ADR 0064](https://github.com/openpickleball/backend/blob/main/docs/adr/0064-organizer-and-application-vetting.md)). Every partner operation checks the token, the application's approval, and the scopes ([ADR 0067](https://github.com/openpickleball/backend/blob/main/docs/adr/0067-partner-bearer-authentication.md)). Tokens are short-lived, carry only the scopes the application was approved for, and are stored hashed, as client secrets are ([ADR 0068](https://github.com/openpickleball/backend/blob/main/docs/adr/0068-client-credentials-scopes-and-token-lifetime.md)). A partner can rotate its own secret ([ADR 0113](https://github.com/openpickleball/backend/blob/main/docs/adr/0113-partner-client-secret-rotation.md)).
 
 With Log in with OPEN, a player links their OPEN profile to an app. The app uses the authorization code flow with PKCE, and the player signs in to OPEN and agrees to what the app may read ([ADR 0115](https://github.com/openpickleball/backend/blob/main/docs/adr/0115-log-in-with-open.md)). The player can remove the app later, which ends its access ([ADR 0117](https://github.com/openpickleball/backend/blob/main/docs/adr/0117-player-removes-a-linked-app.md)).
 
@@ -57,7 +57,13 @@ The trigger has a limit. Someone who controls the database as its owner or as a 
 
 ## Browser and network defenses
 
-The backend sends a Content Security Policy that allows content only from its own origin. It allows no inline script, and no other site can put a page in a frame. Session cookies use the `__Host-` prefix, so the browser sends them only to the host that set them ([ADR 0040](https://github.com/openpickleball/backend/blob/main/docs/adr/0040-security-headers-and-cookies.md)). The web app is a separate static site with its own policy.
+These protections cover the backend's own responses ([ADR 0040](https://github.com/openpickleball/backend/blob/main/docs/adr/0040-security-headers-and-cookies.md)):
+
+- A Content Security Policy limits scripts, styles, and connections to the backend's own origin, and allows no inline script.
+- No other site can put a backend page in a frame.
+- Session cookies use the `__Host-` prefix, so the browser sends them only to the host that set them.
+
+The web app is a separate static site with its own policy.
 
 When the backend calls a web address that a partner or an organizer gave it, the request goes through one client. That client accepts only HTTPS and refuses private and internal addresses ([ADR 0065](https://github.com/openpickleball/backend/blob/main/docs/adr/0065-outbound-http-client.md)).
 
@@ -70,8 +76,9 @@ The backend's checks are listed in its [contributing guide](https://github.com/o
 - pip-audit checks every locked package for known vulnerabilities, on each pull request and every week.
 - gitleaks scans the whole git history for secrets.
 - Dependabot proposes updates every week.
-- OpenSSF Scorecard reviews the repository's security practices.
-- Each release carries its OpenAPI document and changelog with a signed GitHub attestation, so anyone can check that the release workflow built them ([ADR 0120](https://github.com/openpickleball/backend/blob/main/docs/adr/0120-github-attestations-for-release-assets.md)).
+- The release workflow signs a GitHub attestation for the OpenAPI document it attaches to a release, so anyone can check where it was built ([ADR 0120](https://github.com/openpickleball/backend/blob/main/docs/adr/0120-github-attestations-for-release-assets.md)).
+
+OpenSSF Scorecard also reviews the repository's security practices every week, in [its own workflow](https://github.com/openpickleball/backend/blob/main/.github/workflows/scorecard.yml).
 
 ## Security-sensitive areas
 

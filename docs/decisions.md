@@ -12,7 +12,7 @@ This list matched the backend's `main` on December 12, 2026. The backend's [own 
 - [ADR 0004](https://github.com/openpickleball/backend/blob/main/docs/adr/0004-settings-from-the-environment.md): Settings come from the environment, and the app refuses to start when a required one is missing or malformed.
 - [ADR 0005](https://github.com/openpickleball/backend/blob/main/docs/adr/0005-api-versioning-and-error-format.md): There is one API at `/api/v1/`, with an OpenAPI document and one error format.
 - [ADR 0006](https://github.com/openpickleball/backend/blob/main/docs/adr/0006-celery-queues-and-broker.md): Background work runs on separate queues for ratings, email, webhooks, and everything else.
-- [ADR 0008](https://github.com/openpickleball/backend/blob/main/docs/adr/0008-public-identifiers.md): The API names each record by an OPEN Code and never shows a database row id.
+- [ADR 0008](https://github.com/openpickleball/backend/blob/main/docs/adr/0008-public-identifiers.md): The API names each player, club, event, organizer, and match by an OPEN Code, and never shows a database row id.
 - [ADR 0030](https://github.com/openpickleball/backend/blob/main/docs/adr/0030-api-throttling.md): The API limits how many requests one account, partner application, or client IP address can make.
 - [ADR 0038](https://github.com/openpickleball/backend/blob/main/docs/adr/0038-postgres-connection-pool.md): The app reaches Postgres through a connection pool, and migrations connect directly.
 - [ADR 0061](https://github.com/openpickleball/backend/blob/main/docs/adr/0061-pwa-and-subdomain-layout.md): The first app is an installable web app, and each OPEN site has its own `openpb.org` subdomain.
@@ -25,7 +25,7 @@ This list matched the backend's `main` on December 12, 2026. The backend's [own 
 - [ADR 0003](https://github.com/openpickleball/backend/blob/main/docs/adr/0003-email-identity-for-accounts.md): An account is identified by its email address, with no username.
 - [ADR 0007](https://github.com/openpickleball/backend/blob/main/docs/adr/0007-append-only-audit-log.md): The audit log is append-only, and the database refuses to change or delete its rows.
 - [ADR 0014](https://github.com/openpickleball/backend/blob/main/docs/adr/0014-headless-account-authentication.md): Accounts sign in by email through a headless API, and only after the address is verified.
-- [ADR 0033](https://github.com/openpickleball/backend/blob/main/docs/adr/0033-audit-access-changes-from-the-admin.md): Each change to who may act for an organizer or club is audited with the person who made it.
+- [ADR 0033](https://github.com/openpickleball/backend/blob/main/docs/adr/0033-audit-access-changes-from-the-admin.md): When staff or the app changes who may act for an organizer or club, the audit log records the change and, in most cases, who made it.
 - [ADR 0040](https://github.com/openpickleball/backend/blob/main/docs/adr/0040-security-headers-and-cookies.md): Backend responses carry a strict Content Security Policy, and session cookies stay on one host.
 - [ADR 0043](https://github.com/openpickleball/backend/blob/main/docs/adr/0043-mfa-totp-and-recovery-codes.md): Players can add two-factor authentication with an authenticator app and recovery codes, and some roles must.
 - [ADR 0045](https://github.com/openpickleball/backend/blob/main/docs/adr/0045-harden-the-admin.md): The staff admin needs two-factor authentication, and every change in it is audited.
@@ -34,7 +34,7 @@ This list matched the backend's `main` on December 12, 2026. The backend's [own 
 - [ADR 0056](https://github.com/openpickleball/backend/blob/main/docs/adr/0056-passkeys.md): Players can sign in with a passkey, which also counts as two-factor authentication.
 - [ADR 0065](https://github.com/openpickleball/backend/blob/main/docs/adr/0065-outbound-http-client.md): Every request to a web address that a partner or organizer gives goes through one client that refuses private addresses.
 - [ADR 0081](https://github.com/openpickleball/backend/blob/main/docs/adr/0081-tell-the-old-address-when-the-login-email-changes.md): When a login email changes, OPEN tells the old address.
-- [ADR 0084](https://github.com/openpickleball/backend/blob/main/docs/adr/0084-reauthentication-before-changing-the-login-email.md): Changing the login email needs a recent check that it is really the player.
+- [ADR 0084](https://github.com/openpickleball/backend/blob/main/docs/adr/0084-reauthentication-before-changing-the-login-email.md): Changing the login email needs a recent check that it is really the player, and ADR 0105 makes that check two-factor for an account that has it.
 - [ADR 0105](https://github.com/openpickleball/backend/blob/main/docs/adr/0105-two-factor-reauthentication-before-adding-a-login-email.md): An account with two-factor authentication must use it again before it changes its login email or its two-factor methods.
 
 ## Players and privacy
@@ -43,7 +43,7 @@ This list matched the backend's `main` on December 12, 2026. The backend's [own 
 - [ADR 0009](https://github.com/openpickleball/backend/blob/main/docs/adr/0009-personal-data.md): OPEN collects personal data only for a stated need, and lists every field with its purpose, its audience, and how long it is kept.
 - [ADR 0017](https://github.com/openpickleball/backend/blob/main/docs/adr/0017-signup-age-screen.md): Players must be 13 or older, and signup refuses anyone younger.
 - [ADR 0018](https://github.com/openpickleball/backend/blob/main/docs/adr/0018-player-search-by-display-name.md): Signed-in players can search for others by display name, and a player can leave search.
-- [ADR 0019](https://github.com/openpickleball/backend/blob/main/docs/adr/0019-gender-division-required-at-signup.md): Every new player gives a gender division, men's or women's, which the doubles formats need.
+- [ADR 0019](https://github.com/openpickleball/backend/blob/main/docs/adr/0019-gender-division-required-at-signup.md): Every new player gives a gender division, men's or women's, which the men's, women's, and mixed doubles stats use.
 - [ADR 0020](https://github.com/openpickleball/backend/blob/main/docs/adr/0020-signup-age-check.md): The app checks a person's age before it asks for a name or a place.
 - [ADR 0022](https://github.com/openpickleball/backend/blob/main/docs/adr/0022-name-and-place-at-signup.md): Signup asks for a first and last name, and a city and region are optional.
 - [ADR 0023](https://github.com/openpickleball/backend/blob/main/docs/adr/0023-birth-and-division-set-once.md): A player cannot change their birth year and month or gender division after the profile is created.
@@ -57,10 +57,10 @@ This list matched the backend's `main` on December 12, 2026. The backend's [own 
 - [ADR 0071](https://github.com/openpickleball/backend/blob/main/docs/adr/0071-player-profile-pictures.md): This record set out the options for profile pictures, and ADR 0107 settled them.
 - [ADR 0080](https://github.com/openpickleball/backend/blob/main/docs/adr/0080-profile-age-group-and-gender-division.md): A profile can show an age group and a gender division, each behind its own privacy setting.
 - [ADR 0082](https://github.com/openpickleball/backend/blob/main/docs/adr/0082-holding-an-account-until-it-accepts-new-agreement-versions.md): An account must accept new versions of the legal agreements to go on, but it can always export its data or leave.
-- [ADR 0094](https://github.com/openpickleball/backend/blob/main/docs/adr/0094-keep-signup-details-until-the-player-exists.md): Signup details are kept until the player profile exists, so nobody has to enter them twice, and are deleted if it is never made.
+- [ADR 0094](https://github.com/openpickleball/backend/blob/main/docs/adr/0094-keep-signup-details-until-the-player-exists.md): Signup details are kept until the player profile is made, and are deleted after a set time if it never is.
 - [ADR 0097](https://github.com/openpickleball/backend/blob/main/docs/adr/0097-match-and-rating-history-visible-to-signed-in-players.md): Signed-in players can see the confirmed matches, rating history, and current singles and doubles ratings of every active player.
 - [ADR 0098](https://github.com/openpickleball/backend/blob/main/docs/adr/0098-preview-own-profile-as-signed-in-players-see-it.md): A player can preview their own profile as other signed-in players see it.
-- [ADR 0107](https://github.com/openpickleball/backend/blob/main/docs/adr/0107-profile-pictures-behind-a-setting.md): Adults can add a profile picture once the feature is turned on, and it is off today.
+- [ADR 0107](https://github.com/openpickleball/backend/blob/main/docs/adr/0107-profile-pictures-behind-a-setting.md): Adults can add a profile picture when the setting for pictures is on.
 - [ADR 0119](https://github.com/openpickleball/backend/blob/main/docs/adr/0119-no-derived-legal-name.md): OPEN stores a first and last name, and no separate legal name.
 
 ## Matches and the ledger
@@ -74,7 +74,7 @@ This list matched the backend's `main` on December 12, 2026. The backend's [own 
 - [ADR 0034](https://github.com/openpickleball/backend/blob/main/docs/adr/0034-lowest-level-resolution.md): Players or the event's organizer settle disputes and possible duplicates, and time ends the rest without counting a contested result.
 - [ADR 0035](https://github.com/openpickleball/backend/blob/main/docs/adr/0035-stored-match-type-and-event-changes.md): Each match stores its own match type, so a later change to its event does not alter it.
 - [ADR 0036](https://github.com/openpickleball/backend/blob/main/docs/adr/0036-csv-results-files.md): A CSV results file records every valid row and reports the rest.
-- [ADR 0049](https://github.com/openpickleball/backend/blob/main/docs/adr/0049-flag-unusual-submissions.md): Unusual submissions from trusted submitters are flagged for moderators.
+- [ADR 0049](https://github.com/openpickleball/backend/blob/main/docs/adr/0049-flag-unusual-submissions.md): Unusual submissions from trusted submitters get a flag that holds nothing, and moderators see only counts of them when they review an organizer.
 - [ADR 0052](https://github.com/openpickleball/backend/blob/main/docs/adr/0052-plausibility-checks-event-dates-and-player-daily-matches.md): A match must be dated within its event, and implausible activity is flagged.
 - [ADR 0053](https://github.com/openpickleball/backend/blob/main/docs/adr/0053-match-shows-event-organizer-and-club.md): A match shows its event and club, and shows its organizer only by OPEN Code.
 - [ADR 0072](https://github.com/openpickleball/backend/blob/main/docs/adr/0072-my-matches-state-filter.md): Players can filter their own matches by state, and since ADR 0100 each match has exactly one.
@@ -108,7 +108,7 @@ This list matched the backend's `main` on December 12, 2026. The backend's [own 
 
 ## Organizers and clubs
 
-- [ADR 0021](https://github.com/openpickleball/backend/blob/main/docs/adr/0021-organizers-are-the-trusted-submitters.md): An organizer's results are trusted once a moderator verifies it, and ADR 0128 adds approved apps as a second trusted submitter.
+- [ADR 0021](https://github.com/openpickleball/backend/blob/main/docs/adr/0021-organizers-are-the-trusted-submitters.md): An organizer's results are trusted once a moderator verifies it and it finishes the trial in ADR 0064, and ADR 0128 adds approved apps as a second trusted submitter.
 - [ADR 0037](https://github.com/openpickleball/backend/blob/main/docs/adr/0037-organizer-reports.md): Players can report a verified organizer to moderators by picking a fixed reason.
 - [ADR 0050](https://github.com/openpickleball/backend/blob/main/docs/adr/0050-own-organizer-memberships.md): A signed-in player can list the organizers they act for.
 - [ADR 0054](https://github.com/openpickleball/backend/blob/main/docs/adr/0054-organizer-self-service.md): Players can create an organizer, invite members, and ask for verification without staff help.
@@ -153,7 +153,7 @@ This list matched the backend's `main` on December 12, 2026. The backend's [own 
 - [ADR 0066](https://github.com/openpickleball/backend/blob/main/docs/adr/0066-staff-operations-page.md): Staff have a read-only page that shows whether background work is running.
 - [ADR 0076](https://github.com/openpickleball/backend/blob/main/docs/adr/0076-structured-logs-and-worker-heartbeat.md): Logs are structured and scrubbed of emails, tokens, and IP addresses, and a heartbeat shows that the workers run.
 - [ADR 0087](https://github.com/openpickleball/backend/blob/main/docs/adr/0087-database-users-and-data-store-tls.md): The app connects to its database with limited rights, and connections to the data stores use TLS.
-- [ADR 0088](https://github.com/openpickleball/backend/blob/main/docs/adr/0088-readiness-query-bound-and-app-platform-alerts.md): The readiness check cannot wait forever on a slow database query, and maintainers get alerts from the hosting platform.
+- [ADR 0088](https://github.com/openpickleball/backend/blob/main/docs/adr/0088-readiness-query-bound-and-app-platform-alerts.md): The readiness check cannot wait forever on a slow database query, and alert rules on the hosting platform watch for failed deploys, restarts, and high load.
 - [ADR 0089](https://github.com/openpickleball/backend/blob/main/docs/adr/0089-off-platform-backups-pull-model.md): A second, encrypted backup is designed to run from an account that production cannot reach, and it is not running yet.
 - [ADR 0111](https://github.com/openpickleball/backend/blob/main/docs/adr/0111-slsa-provenance-for-release-assets.md): This record chose a separate generator to sign release files, and ADR 0120 replaced it.
 - [ADR 0112](https://github.com/openpickleball/backend/blob/main/docs/adr/0112-public-status-page-and-internal-monitoring.md): The public status page shows how each public service is doing, and detailed monitoring is for maintainers only.

@@ -35,10 +35,10 @@ A backup can hold an account that was deleted after it was made. If a restored d
 
 ## Monitoring
 
-- Health checks tell the hosting platform whether each part of the backend is running ([ADR 0042](https://github.com/openpickleball/backend/blob/main/docs/adr/0042-health-probes-from-the-platform.md)).
+- Health checks tell the hosting platform whether the API is running and ready ([ADR 0042](https://github.com/openpickleball/backend/blob/main/docs/adr/0042-health-probes-from-the-platform.md)).
 - Error reports go to an error tracker, with personal data scrubbed first. Logs are scrubbed too ([ADR 0076](https://github.com/openpickleball/backend/blob/main/docs/adr/0076-structured-logs-and-worker-heartbeat.md)).
-- Scheduled jobs check in when they run, so a job that stops is noticed.
-- The hosting platform alerts maintainers when a deploy fails, a part restarts, or a server or database runs short of resources ([ADR 0088](https://github.com/openpickleball/backend/blob/main/docs/adr/0088-readiness-query-bound-and-app-platform-alerts.md)).
+- A regular heartbeat shows that the background workers still run ([ADR 0076](https://github.com/openpickleball/backend/blob/main/docs/adr/0076-structured-logs-and-worker-heartbeat.md)). Scheduled jobs also check in when they run, so a job that stops is noticed.
+- Alert rules on the hosting platform cover a failed deploy, a restarted component, and a component that runs short of processor or memory ([ADR 0088](https://github.com/openpickleball/backend/blob/main/docs/adr/0088-readiness-query-bound-and-app-platform-alerts.md)).
 
 The detailed view is for maintainers only. The public view is the status page ([ADR 0112](https://github.com/openpickleball/backend/blob/main/docs/adr/0112-public-status-page-and-internal-monitoring.md)).
 

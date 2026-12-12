@@ -42,11 +42,11 @@ Domain skills:
 
 ### `tests/test_public_pages.py`
 
-Plain pytest functions over `docs/**/*.md` and `diagrams/*.svg`. Rules, each also run on a planted bad string so it cannot pass by matching nothing:
+Plain pytest functions over `docs/**/*.md`, `diagrams/*.svg`, and `overrides/**/*.html`. Each of those folders must yield files. Rules, each also run on a planted bad string so it cannot pass by matching nothing:
 
 - The five pages exist and are in `nav`.
 - Every `openpb.org` host is one of `openpb.org`, `api`, `app`, `dev`, `partner`, or `status`.
-- No IPv4 literal, no `postgres://`, `postgresql://`, `redis://`, or `rediss://` string, and no `ondigitalocean` or `digitaloceanspaces` host.
+- No IPv4 literal, no `postgres://`, `postgresql://`, `redis://`, `rediss://`, `valkey://`, or `valkeys://` string, and no `ondigitalocean` or `digitaloceanspaces` host.
 - The only email address is `security@openpb.org`.
 - Every OPEN Code is one of the four made-up codes the site already uses.
 - In `docs/decisions.md`, each entry's number matches the number in its URL, entries are in ascending order within each group, and no number repeats.
@@ -67,7 +67,7 @@ Do not list real internal names in the test: that would publish them here.
 - Staff access: the admin needs two-factor and a recent step before a change, and is audited (ADR 0045). Do not mention its path or that the path is private.
 - Encrypted fields: first and last name, birth year and month, gender division, the data export, push subscription endpoints and keys, and two-factor secrets (ADR 0046, 0051, 0075). Say what is not encrypted and why: the email, which login looks up, and the display name, city, and region, which other players may see. Connections to the data stores use TLS (ADR 0087).
 - Audit log: append-only in the app and by a database trigger (ADR 0007). It names a changed personal field, never its value. State the limit the ADR states: a database owner or superuser could turn the trigger off.
-- Browser defenses: the CSP allows only the site's own origin, with no inline script, no framing, and `__Host-` cookies (ADR 0040). Outbound requests to partner and organizer URLs go through one client that refuses private addresses (ADR 0065).
+- Browser defenses, for the backend's own responses only: the CSP limits scripts, styles, and connections to its own origin, with no inline script, no framing, and `__Host-` cookies (ADR 0040). The web app has its own policy. Outbound requests to partner and organizer URLs go through one client that refuses private addresses (ADR 0065).
 - Supply chain: lock file installs, actions pinned to a commit, pip-audit, gitleaks over the whole history, Dependabot, OpenSSF Scorecard, and release files with GitHub attestations (ADR 0120, which replaced 0111). Link the backend's `CONTRIBUTING.md#supply-chain-checks`.
 - Security-sensitive areas: a table of area, what it defends against, and the decision, for score confirmation, organizer verification, duplicate detection, identity linking, and changing another player's rating. Say that a bypass is treated as a security bug, and that exact limits are left out on purpose.
 - Known gaps: link the threat model, which lists them.
@@ -75,7 +75,7 @@ Do not list real internal names in the test: that would publish them here.
 ### `docs/privacy.md`
 
 - Say that the Privacy Policy at `https://openpb.org/privacy/` is what applies to players, and that this page explains the design.
-- What OPEN collects: a table of data, why, and who can see it, for email, password hash, first and last name, display name, birth year and month, gender division, city and region, home club, matches, ratings, and sign-in sessions. Never a full birthdate. Profile pictures are built but off (ADR 0107).
+- What OPEN collects: a table of data, why, and who can see it, for email, password hash, first and last name, display name, birth year and month, gender division, city and region, home club, matches, ratings, and sign-in sessions. Never a full birthdate. Profile pictures are behind a setting (ADR 0107). `main`'s production settings turn it on, and the Privacy Policy in effect says that pictures are not on yet. The page says both, and that the policy applies.
 - What it does not collect (ADR 0009): payment data, street address or exact location, the day of birth, raw gender identity, phone number.
 - Link the personal data inventory, and say that a backend test fails when a model or field is missing from it.
 - Ages: 13 and older only. Players aged 13 to 17 start with tighter settings, some locked until 18.
@@ -89,7 +89,7 @@ Do not list real internal names in the test: that would publish them here.
 - How a change reaches production, as numbered steps: pull request and required checks; merge; CI builds and attests an image of that commit; a maintainer tags a release; the workflow verifies the image; a required reviewer approves; the deploy pins that exact image, runs migrations, and checks readiness (backend README "Releases and deploys"). Say that a merge deploys nothing, and that a rollback deploys an earlier release.
 - Be exact about review: the project is in its founding phase, admins may push to `main`, and a repository with one maintainer has no required second review. Link GOVERNANCE.md.
 - Backups, as policy only (ADR 0089): daily managed backups with point-in-time recovery, kept seven days. A restore goes to a new database, never over the live one. A drill on 2026-12-07 restored a copy and passed its checks (backend#67). A second, encrypted copy in a separate account is **planned**: it is designed but not running. After a restore, later account deletions are run again from the replaced database's audit log, which can be lost with that database (restore runbook). The drill did not test decrypting the encrypted fields, so the page names only what it checked.
-- Monitoring: health checks, error reports scrubbed of personal data, checks on scheduled jobs, and platform alerts (ADR 0076, 0088, 0112). No alert levels or timings.
+- Monitoring: health checks on the API only, a worker heartbeat, error reports scrubbed of personal data, checks on scheduled jobs, and platform alert rules (ADR 0042, 0076, 0088, 0112). Say which events have a rule, and do not say who receives an alert: ADR 0088 leaves delivery unconfirmed. No alert levels or timings.
 - Incident response: contain, rotate, tell people, publish. Link the organization's plan and the backend's plan. Name no person.
 - Status page: what it checks, that it runs outside OPEN's hosting, and where incidents are posted.
 

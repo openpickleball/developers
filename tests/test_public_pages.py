@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Tests that the public pages and diagrams hold nothing that must stay private.
+"""Tests that the public pages, diagrams, and theme overrides hold nothing that must stay private.
 
 Each rule also runs on a planted bad string, so it cannot pass by matching
 nothing. Never list a real internal name here: that would publish it.
@@ -22,7 +22,13 @@ TRUST_PAGES = [
     "decisions.md",
     "network-health.md",
 ]
-PUBLIC_FILES = sorted([*DOCS.rglob("*.md"), *(REPO_ROOT / "diagrams").glob("*.svg")])
+PUBLIC_FILES = sorted(
+    [
+        *DOCS.rglob("*.md"),
+        *(REPO_ROOT / "diagrams").glob("*.svg"),
+        *(REPO_ROOT / "overrides").rglob("*.html"),
+    ]
+)
 
 PUBLIC_HOSTS = {
     "openpb.org",
@@ -35,9 +41,9 @@ PUBLIC_HOSTS = {
 PUBLIC_EMAIL = "security@openpb.org"
 MADE_UP_CODES = {"P-7K3M-QX9H", "P-4TNW-2R8N", "P-2ZC8-VJ5M", "P-9HDQ-6MA2"}
 
-OPEN_HOST = re.compile(r"(?:[\w-]+\.)*openpb\.org\b", re.IGNORECASE)
+OPEN_HOST = re.compile(r"[\w.-]*openpb\.org[\w-]*(?:\.[\w-]+)*", re.IGNORECASE)
 IPV4 = re.compile(r"(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d.]*\d)")
-DATA_STORE_URL = re.compile(r"\b(?:postgres(?:ql)?|rediss?)://", re.IGNORECASE)
+DATA_STORE_URL = re.compile(r"\b(?:postgres(?:ql)?|rediss?|valkeys?)://", re.IGNORECASE)
 HOSTING_HOST = re.compile(r"\bondigitalocean\b|\bdigitaloceanspaces\b", re.IGNORECASE)
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 OPEN_CODE = re.compile(r"\b[A-Z]-[0-9A-Z]{4}(?:-[0-9A-Z]{4})+\b")
@@ -115,6 +121,13 @@ def test_trust_pages_are_in_nav_in_order() -> None:
     assert pages == TRUST_PAGES
 
 
+@pytest.mark.parametrize("pattern", ["docs/*.md", "diagrams/*.svg", "overrides/*.html"])
+def test_each_public_folder_is_scanned(pattern: str) -> None:
+    expected = set(REPO_ROOT.glob(pattern))
+    assert expected
+    assert expected <= set(PUBLIC_FILES)
+
+
 @pytest.mark.parametrize("path", PUBLIC_FILES, ids=lambda p: p.name)
 @pytest.mark.parametrize(
     "rule", [private_hosts, private_addresses, private_emails, unknown_codes]
@@ -130,11 +143,16 @@ def test_public_file_holds_nothing_private(
     [
         (private_hosts, "https://made-up.openpb.org/path"),
         (private_hosts, "deep.api.openpb.org"),
+        (private_hosts, "https://xopenpb.org"),
+        (private_hosts, "made_up.openpb.org"),
+        (private_hosts, "app.openpb.org.example.com"),
         (private_addresses, "at 192.0.2.10."),
         (private_addresses, "postgres://made-up"),
         (private_addresses, "postgresql://made-up"),
         (private_addresses, "redis://made-up"),
         (private_addresses, "rediss://made-up"),
+        (private_addresses, "valkey://made-up"),
+        (private_addresses, "valkeys://made-up"),
         (private_addresses, "https://made-up.ondigitalocean.app"),
         (private_addresses, "https://made-up.digitaloceanspaces.com"),
         (private_emails, "[write](mailto:made-up@example.com)"),
