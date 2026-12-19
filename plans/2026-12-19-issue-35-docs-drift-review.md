@@ -10,7 +10,7 @@ Sources, all read on 2026-12-19: backend `origin/main` `d4ce25b9` and tag `v0.1.
 
 1. Every unchecked item in issue #35 is fixed, or is listed under "Where this plan departs from the issue" with evidence.
 2. Webhooks are described as implemented on `main`, in no release yet, with a link to the backend's `docs/partners/webhooks.md`. No page calls them planned.
-3. What is on `main` but not in `v0.1.3` says "on `main`, in no release yet": webhooks, the rating card, void disputes, the 30-day limit, the age and eligibility changes (ADR 0132), the "Deleted player" label, and club application grants. What is in `v0.1.3` is not called unreleased: ADR 0123 and ADR 0124.
+3. What is on `main` but not in `v0.1.3` says "on `main`, in no release yet": webhooks, the rating card, void disputes, the 30-day limit, the age and eligibility changes (ADR 0132), the "Deleted player" label, club application grants, and everything that depends on an application's own trial (backend#557 and #558, merged after the release). What is in `v0.1.3` is not called unreleased: ADR 0123 and ADR 0124.
 4. Every sentence about the Privacy Policy matches version 20.
 5. `docs/decisions.md` lists ADR 0129 to 0141, has a Webhooks group, and gives December 19, 2026 as its date.
 6. The replay provenance names the parameter set version and the parameter fingerprint as well as the config version and config fingerprint.
@@ -29,7 +29,8 @@ Sources, all read on 2026-12-19: backend `origin/main` `d4ce25b9` and tag `v0.1.
 ## Drift the issue does not list
 
 - `v0.1.3` shipped after the last review. It holds ADR 0123 and ADR 0124, which `privacy.md` calls not released.
-- Direct matches (ADR 0128, backend#556 to #558): an application out of its trial has its matches confirmed when recorded, may vouch for them, and may end a dispute by a void or a correction. A club must grant the application before a direct match names it. Steps 2, 4, and 5 and Known limitations say otherwise.
+- Direct matches (ADR 0128, backend#556 to #558): an application out of its trial has its matches confirmed when recorded, may vouch for them, and may end a dispute by a void or a correction. A club must grant the application before a direct match names it. Steps 2, 4, and 5 and Known limitations say otherwise. `v0.1.3` has direct submission but not the application trial, so there a direct match always waits for its players. The page gives both.
+- backend#647 (ADR 0024) rates a confirmed self-reported match as soon as the last team confirms it, not at the next replay. Step 5 now says only that OPEN then rates it, which is true of the release too.
 - ADR 0132 replaced the age bands with an age in years and one group, `50+`. The glossary and `privacy.md` still describe bands.
 - ADR 0139 replaced "Private player" with "Deleted player" or "Inactive player".
 - Webhook URLs and signing secrets are encrypted (ADR 0134). `security.md` lists encrypted fields without them.
@@ -78,12 +79,12 @@ Line 9: replace "It was evaluated on one club's closed pool, and a forthcoming r
 
 - Step 2, application bullet: such a match may name a Club only if that Club granted the application.
 - Step 3: a match played more than 30 days before OPEN receives it is refused with the code `too_old` (ADR 0133). A correction may keep the old date. On `main`, in no release yet.
-- Step 4, vouching: an application out of its trial also vouches for a match it sent with no Event, unless the match was recorded in the trial.
+- Step 4, vouching: an application out of its trial also vouches for a match it sent with no Event, unless the match had to wait for its players. On `main`, in no release yet.
 - Step 5:
-  - A match an application sent with no Event is confirmed when recorded once the application is out of its trial. During the trial it stays pending until a player on each team confirms it or a moderator releases it. After the trial, one that repeats an earlier trial or disputed match also waits for the players (ADR 0128).
-  - Self-submission: an application out of its trial can confirm one too, by sending the same match on its own with no Event. The match stays self-reported, as before.
-  - Disputes: out of its trial, the application can end a dispute on its own match by a void or a correction, never by confirming it. During the trial, or on a trial match, only withdrawal or expiry ends it.
-  - Add: a player can dispute an Organizer's void for 30 days. The match stays voided until the Organizer settles it. Bringing the result back makes a new match. If nobody settles it, the void stands (ADR 0131). On `main`, in no release yet.
+  - A match an application sent with no Event is confirmed when recorded once the application is out of its trial. During the trial it stays pending until a player on each team confirms it or a moderator releases it. After the trial, one that repeats an earlier trial or disputed match also waits for the players (ADR 0128). On `main`, in no release yet: in `v0.1.3` the match always waits for the players.
+  - Self-submission: an application out of its trial can confirm one too, by sending the same match on its own with no Event. The match stays self-reported, as before. On `main`, in no release yet.
+  - Disputes: out of its trial, the application can end a dispute on its own match by a void or a correction, never by confirming it. During the trial, only withdrawal or expiry ends it. After the trial this covers its trial matches too (`settles_direct_dispute`, and the backend's `docs/partners/match-payload.md`). On `main`, in no release yet.
+  - Add: a player can dispute an Organizer's void for 30 days, unless the void settled an earlier dispute. The match stays voided until the Organizer settles it. Bringing the result back makes a new match. If nobody settles it, the void stands (ADR 0131). On `main`, in no release yet.
 - Step 6: replace the last sentence. Two more signals, `match_corrected` and `match_voided`, are sent whether or not the match counted (ADR 0135). An approved application can register webhook endpoints, and OPEN sends it signed events about rating and match changes. On `main`, in no release yet. Link the webhooks guide.
 - Step 10: the provenance is the as-of date, the config version and fingerprint, the parameter set version and parameter fingerprint, and match counts. A published rating is identified by the engine version, the parameter set version, and the parameter fingerprint: link `https://github.com/openpickleball/engine/blob/main/docs/parameters.md#identity`. The spec sentence stays.
 - Step 11: an adult can turn on a public rating card that shows their demonstration ratings to anyone (ADR 0140). On `main`, in no release yet.
