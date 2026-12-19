@@ -23,7 +23,7 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Club Application Grant**: a Club's consent for one Partner Application to name it on matches the application sends with no Event. It is on `main`, in no release yet.
 - **Webhook Endpoint**: a web address that a Partner Application registers to hear from OPEN about rating and match changes. It is on `main`, in no release yet.
 - **External ID**: a Player's identifier in another system, used only for identity matching.
-- **OPEN Code**: the public identifier for a Player, Club, Event, Organizer, Match, Results File, or Webhook Endpoint, such as `P-7K3M-QX9H` (made up). It never changes.
+- **OPEN Code**: the public identifier for a Player, Club, Event, Organizer, Match, or Results File, such as `P-7K3M-QX9H` (made up). On `main`, in no release yet, a Webhook Endpoint has one too. It never changes.
 
 ## Matches and results
 
@@ -33,7 +33,7 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Match Type**: where the result came from: tournament, league, verified rec play, or self-reported.
 - **Confirmation**: agreement that a reported score is correct. Only a confirmed Match can count.
 - **Dispute**: a participant's statement that a score is wrong. The Match stops counting until the players or the Event's Organizer settle it. On `main`, in no release yet, a Partner Application that has finished its trial can also end a dispute on a Match it sent with no Event. If nobody settles it in time, the Match is voided.
-- **Void Dispute**: a participant's statement that the Event's Organizer was wrong to void their Match. The Match stays voided, and only a new Match can bring the result back. It is on `main`, in no release yet.
+- **Void Dispute**: a participant's statement that a member of the Event's Organizer was wrong to void their Match. The Match stays voided, and only a new Match can bring the result back. It is on `main`, in no release yet.
 - **Correction**: the new Match that replaces a wrong one. The wrong one is voided, never edited.
 - **Submission**: a request to add a Match. It becomes part of the Ledger only after permission, validation, duplicate checks, and Confirmation.
 - **Flagged Match**: a Match marked as a possible duplicate, which holds it from counting, or as an unusual submission, which does not.

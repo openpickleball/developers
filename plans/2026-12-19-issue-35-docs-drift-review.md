@@ -92,7 +92,7 @@ Line 9: replace "It was evaluated on one club's closed pool, and a forthcoming r
   - A match an application sent with no Event is confirmed when recorded once the application is out of its trial. During the trial it stays pending until a player on each team confirms it or a moderator releases it. After the trial, one that repeats an earlier trial or disputed match also waits for the players (ADR 0128). On `main`, in no release yet: in `v0.1.3` the match always waits for the players.
   - Self-submission: an application out of its trial can confirm one too, by sending the same match on its own with no Event. The match stays self-reported, as before. On `main`, in no release yet.
   - Disputes: out of its trial, the application can end a dispute on its own match by a void or a correction, never by confirming it. During the trial, only withdrawal or expiry ends it. After the trial this covers its trial matches too (`settles_direct_dispute`, and the backend's `docs/partners/match-payload.md`). On `main`, in no release yet.
-  - Add: a player can dispute an Organizer's void for 30 days, unless the void settled an earlier dispute. The voided match stays voided. The Organizer upholds the void or brings the result back as a new match. If nobody settles it, the void stands (ADR 0131). On `main`, in no release yet.
+  - Add: a player can dispute a void made by a member of the Event's Organizer for 30 days, unless the void settled an earlier dispute. The voided match stays voided. The Organizer upholds the void or brings the result back as a new match. If nobody settles it, the void stands (ADR 0131). On `main`, in no release yet.
 - Step 6: replace the last sentence. Two more signals, `match_corrected` and `match_voided`, are sent whether or not the match counted (ADR 0135). A third, `match_teams_confirmed`, is sent when a player's confirmation completes both teams on a self-reported match that was already confirmed, and asks for a live update (backend#647). An approved application can register webhook endpoints, and OPEN sends it signed events about rating and match changes. On `main`, in no release yet. Link the webhooks guide.
 - Step 10: the provenance is the as-of date, the config version and fingerprint, the parameter set version and parameter fingerprint, and match counts. A published rating is identified by the engine version, the parameter set version, and the parameter fingerprint: link `https://github.com/openpickleball/engine/blob/main/docs/parameters.md#identity`. The spec sentence stays.
 - Step 11: an adult can turn on a public rating card that shows their demonstration ratings to anyone (ADR 0140). On `main`, in no release yet.
@@ -101,7 +101,7 @@ Line 9: replace "It was evaluated on one club's closed pool, and a forthcoming r
 ### `docs/privacy.md`
 
 - Line 5: replace the second sentence with "Where something is on `main` and in no release yet, the page says so."
-- Birth year and month row: others see at most an age or an age group. An app the player allows can read the age, never the year or month, on `main`, in no release yet (ADR 0132).
+- Birth year and month row: others see at most an age group, never the year or month. On `main`, in no release yet, others and an app the player allows can see at most the age in years (ADR 0132).
 - Gender division row: the why adds checking which events a player can enter. Who can see it adds an app the player allows, on `main`, in no release yet (ADR 0132).
 - Line 25: never shown to someone who is not signed in, with one exception on `main`, in no release yet. An adult can turn on a public rating card (ADR 0140). It shows anyone their OPEN Code and demonstration ratings, never a name. It is off by default. The Privacy Policy in effect does not mention the card, and says that ratings show to signed-in players. The organizer sentence: the API for it is released, and the Privacy Policy says the listing on openpb.org is not built yet.
 - Line 27: the production settings turn pictures on, and the Privacy Policy says who can add and see one.
@@ -131,9 +131,9 @@ Line 9: replace "It was evaluated on one club's closed pool, and a forthcoming r
 
 - Age Group: `50+`, for a Player aged 50 or older. It is the only one. OPEN stores the birth year and month, never the day.
 - Dispute: an application out of its trial can also end one on a match it sent with no Event. On `main`, in no release yet.
-- OPEN Code: for a Player, Club, Event, Organizer, Match, Results File, or Webhook Endpoint.
+- OPEN Code: for a Player, Club, Event, Organizer, Match, or Results File. On `main`, in no release yet, a Webhook Endpoint has one too.
 - Replay Info: add the parameter set version and parameter fingerprint.
-- Add Club Application Grant, Void Dispute, Webhook Endpoint, and Rating Card, one line each, from `CONTEXT.md`.
+- Add Club Application Grant, Void Dispute (of a void made by a member of the Event's Organizer), Webhook Endpoint, and Rating Card, one line each, from `CONTEXT.md`.
 
 ### `plans/2026-11-25-issue-15-update-match-to-rating-for-engine-1-0-0.md`
 
