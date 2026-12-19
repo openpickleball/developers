@@ -6,7 +6,7 @@ OPEN, the Open Pickleball Evaluation Network, is a free, open-source, community-
 
 !!! warning "No OPEN rating is live"
 
-    OPEN publishes no ratings yet. The [rating engine](https://github.com/openpickleball/engine) is the reference implementation of the OPEN rating method. Its outputs are not OPEN ratings, and it must not be used to rate real players. It was evaluated on one club's closed pool, and a forthcoming report describes that evaluation. Ratings from pools that share no players are not comparable, and the engine's parameters are retuned on a published schedule. No official version of the [rating spec](https://github.com/openpickleball/rating-spec) exists yet.
+    OPEN publishes no ratings yet. The [rating engine](https://github.com/openpickleball/engine) is the reference implementation of the OPEN rating method. Its outputs are not OPEN ratings, and it must not be used to rate real players. It was evaluated on one club's closed pool, and the [published evaluation](https://github.com/openpickleball/evaluation) describes it. Ratings from pools that share no players are not comparable, and the engine's parameters are retuned on a published schedule. No official version of the [rating spec](https://github.com/openpickleball/rating-spec) exists yet.
 
 What exists today:
 
