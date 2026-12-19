@@ -61,7 +61,7 @@ The trigger has a limit. Someone who controls the database as its owner or as a 
 These protections cover the backend's own responses ([ADR 0040](https://github.com/openpickleball/backend/blob/main/docs/adr/0040-security-headers-and-cookies.md)):
 
 - A Content Security Policy limits scripts, styles, and connections to the backend's own origin, and allows no inline script.
-- No other site can put a backend page in a frame, except the public rating card, which any site may frame ([ADR 0140](https://github.com/openpickleball/backend/blob/main/docs/adr/0140-public-rating-card.md)). The card has no form, script, or sign-in to misuse. It is on `main`, in no release yet.
+- No other site can put a backend page in a frame, except the public rating card, which any site may frame ([ADR 0140](https://github.com/openpickleball/backend/blob/main/docs/adr/0140-public-rating-card.md)). The card shows demonstration ratings, and has no form, script, or sign-in to misuse. It is on `main`, in no release yet.
 - Session cookies use the `__Host-` prefix, so the browser sends them only to the host that set them.
 
 The web app is a separate static site with its own policy.

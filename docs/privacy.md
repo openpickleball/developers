@@ -14,8 +14,8 @@ OPEN collects a field only when a feature needs it ([ADR 0009](https://github.co
 | Password | Signing in | Nobody. Only a salted hash is stored. |
 | First and last name | Identity checks, organizer verification, and building the display name | The player, and staff through an audited reveal |
 | Display name | Telling players apart | Every signed-in player |
-| Birth year and month | The age rule, age groups, and age divisions | The player, and staff through an audited reveal. Others see at most an age or an age group. |
-| Gender division (men's or women's) | The doubles formats | The player, staff through an audited reveal, and signed-in players if the player's setting allows it |
+| Birth year and month | The age rule, age groups, and age divisions | The player, and staff through an audited reveal. Others see at most an age or an age group. On `main`, in no release yet, an app the player allows can read the age, never the year or month ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)). |
+| Gender division (men's or women's) | The doubles formats, and checking which events a player can enter | The player, staff through an audited reveal, and signed-in players if the player's setting allows it. On `main`, in no release yet, also an app the player allows ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)). |
 | City and region (optional) | Telling apart players with the same name, and finding players nearby | The player, staff, moderators, and signed-in players if the player's setting allows it |
 | Home club (optional) | Showing where a player plays | The player, and signed-in players if the player's setting allows it |
 | Matches | The ledger that ratings come from | Every signed-in player, once a match is confirmed. Before that, its players and the people who can settle it. |
@@ -57,7 +57,7 @@ It never returns a name, email address, birth year or month, city, or picture. I
 
 An age and a gender division have one path. With Log in with OPEN, a player can let an app read both, to check which events the player can enter ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)). The app needs that player's own permission, and then reads both whatever the player's privacy settings say. This covers players aged 13 to 17 too. It is on `main`, in no release yet, and the Privacy Policy describes it.
 
-The public rating card is open to anyone, partners included, when an adult has turned it on. It is also on `main`, in no release yet.
+The public rating card shows an adult's demonstration ratings to anyone, partners included, when that player has turned it on. It is also on `main`, in no release yet.
 
 !!! warning "Players aged 13 to 17"
 

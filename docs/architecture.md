@@ -43,7 +43,7 @@ The backend also serves a public rating card at `/embed/v1/players/{code}/card`,
 
 The live API can be a release behind `main`. Its [OpenAPI document](https://api.openpb.org/api/v1/openapi.json) lists what it serves now.
 
-Webhooks, disputes of an organizer's void, club grants to partner applications, and the rating card are on `main`, in no release yet. The backend's [webhooks guide](https://github.com/openpickleball/backend/blob/main/docs/partners/webhooks.md) explains how to register an endpoint and check an event's signature.
+Webhooks, disputes of an organizer's void, club grants to partner applications, and the card of demonstration ratings are on `main`, in no release yet. The backend's [webhooks guide](https://github.com/openpickleball/backend/blob/main/docs/partners/webhooks.md) explains how to register an endpoint and check an event's signature.
 
 ## Engine
 
