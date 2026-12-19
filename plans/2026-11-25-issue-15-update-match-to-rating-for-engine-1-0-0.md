@@ -17,7 +17,7 @@ Domain skills: none applicable. The change is plain Markdown; no framework, UI, 
 
 1. The Evaluation section links `https://github.com/openpickleball/evaluation`, says it holds the methodology and results of an initial evaluation on one club's play, says it was not pre-registered so no result is confirmatory, and says a pre-registered test on later play is still pending (planned). It no longer says the evaluation "is not published yet", and no longer cites engine#49.
 2. `docs/index.md` and `overrides/main.html` are unchanged (they keep "forthcoming report" until engine#172 changes the engine's wording).
-3. No page under `docs/` and no line of `overrides/` names another rating system: `grep -rniE '\belo\b|glicko|trueskill|dupr|\butr\b' docs overrides` prints nothing.
+3. No page under `docs/` and no line of `overrides/` names another rating system: a case-insensitive search of `docs` and `overrides` for the names of other rating systems prints nothing.
 4. The "Guarding against gamed ratings" section gains a "Known limitations" part that summarizes, in one or two sentences each, the four limitations from the engine README (regular partners share one rating; losing on purpose is not detected; made-up league matches between colluding accounts count without limit, with only Organizer verification in the way; a closed group can be labeled established), says reliability flags none of them, and links the README's Known limitations anchor. The section intro no longer implies the guards are complete.
 5. Step 8 says that the published parameter set `v1` declares a scale of 1.0 (against 2.9) and changes K, that it showed no measurable gain over the defaults so `Config()` is unchanged, and that the evaluation's simulations found `v1` makes gaming pay more. It links `https://github.com/openpickleball/engine/blob/main/PARAMETERS.md`.
 6. Planned links, each marked **Planned**:
@@ -73,6 +73,6 @@ All edits are in `docs/match-to-rating.md`. Use these wordings or close equivale
 
 - Criteria 1, 4, 5, 6, 7: read the diff, and the grep of the built page in step 8.
 - Criterion 2: `git diff --stat origin/main` lists only the page and this plan.
-- Criterion 3: the grep in criterion 3. Measured on `origin/main` (79cc6e0): `grep -rniE 'elo\b|glicko|trueskill|dupr|utr\b' docs/ overrides/` printed nothing, exit 1.
+- Criterion 3: the search in criterion 3. Measured on `origin/main` (79cc6e0): a case-insensitive search of `docs` and `overrides` for the names of other rating systems printed nothing, exit 1.
 - Criterion 9: gate output.
 - Live drive: the build plus the grep of the rendered HTML in step 8.

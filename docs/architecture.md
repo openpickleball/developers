@@ -23,7 +23,7 @@ A Django project that holds every record and serves demonstration ratings, which
 
 - **One API** at `/api/v1/`, with an OpenAPI document and one error format ([ADR 0005](https://github.com/openpickleball/backend/blob/main/docs/adr/0005-api-versioning-and-error-format.md)). Records are named by OPEN Codes, never row ids ([ADR 0008](https://github.com/openpickleball/backend/blob/main/docs/adr/0008-public-identifiers.md)).
 - **Accounts** use headless sign-up, login, email verification, and password reset at `/_allauth/` ([ADR 0014](https://github.com/openpickleball/backend/blob/main/docs/adr/0014-headless-account-authentication.md)). Players must be 13 or older ([ADR 0017](https://github.com/openpickleball/backend/blob/main/docs/adr/0017-signup-age-screen.md)).
-- **Partners** get OAuth2 clients. They get tokens at `/oauth/` ([ADR 0010](https://github.com/openpickleball/backend/blob/main/docs/adr/0010-partner-application-model.md)). Under `/api/v1/partner/`, an approved application submits and reads matches ([ADR 0085](https://github.com/openpickleball/backend/blob/main/docs/adr/0085-partner-match-submission-and-reads.md)) and reads demonstration ratings ([ADR 0086](https://github.com/openpickleball/backend/blob/main/docs/adr/0086-partner-rating-reads.md)). The integration docs are at [partner.openpb.org](https://partner.openpb.org).
+- **Partners** get OAuth2 clients. They get tokens at `/oauth/` ([ADR 0010](https://github.com/openpickleball/backend/blob/main/docs/adr/0010-partner-application-model.md)). Under `/api/v1/partner/`, an approved application submits and reads matches ([ADR 0085](https://github.com/openpickleball/backend/blob/main/docs/adr/0085-partner-match-submission-and-reads.md)) and reads demonstration ratings ([ADR 0086](https://github.com/openpickleball/backend/blob/main/docs/adr/0086-partner-rating-reads.md)). It can also register webhook endpoints to hear about rating and match changes ([ADR 0134](https://github.com/openpickleball/backend/blob/main/docs/adr/0134-webhook-endpoint-registration.md)), which is on `main`, in no release yet. The integration docs are at [partner.openpb.org](https://partner.openpb.org).
 - **The match ledger** is append-only. See [How a match becomes a rating](match-to-rating.md).
 - **The audit log** records every sensitive action, and the database refuses to change or delete its rows ([ADR 0007](https://github.com/openpickleball/backend/blob/main/docs/adr/0007-append-only-audit-log.md)). See [Security](security.md#audit-log).
 - **Background work** runs in Celery on four queues: `default`, `ratings`, `email`, and `webhooks` ([ADR 0006](https://github.com/openpickleball/backend/blob/main/docs/adr/0006-celery-queues-and-broker.md)). Email goes through an outbox and the `email` queue ([ADR 0016](https://github.com/openpickleball/backend/blob/main/docs/adr/0016-email-outbox.md)).
@@ -32,14 +32,18 @@ A Django project that holds every record and serves demonstration ratings, which
 What the API on the backend's `main` serves:
 
 - Health checks and a public rating status, which says whether rating updates are on time.
-- The signed-in account, and a player's profile, matches, confirmations, and disputes.
+- The signed-in account, and a player's profile, matches, and confirmations.
+- A player's disputes, of a score or of an organizer's void.
 - Demonstration ratings, rating history, stats, and rankings.
 - Organizer tools, including events, match entry, and CSV results upload.
-- Partner match and rating operations.
+- Club tools, including the grants that let an organizer or a partner application name the club.
+- Partner match, rating, and webhook operations.
+
+The backend also serves a public rating card at `/embed/v1/players/{code}/card`, outside `/api/v1/`. It shows an adult's demonstration ratings to anyone, but only if that player turned it on ([ADR 0140](https://github.com/openpickleball/backend/blob/main/docs/adr/0140-public-rating-card.md)).
 
 The live API can be a release behind `main`. Its [OpenAPI document](https://api.openpb.org/api/v1/openapi.json) lists what it serves now.
 
-Webhooks for partners are planned ([backend#85](https://github.com/openpickleball/backend/issues/85)).
+Webhooks, disputes of an organizer's void, club grants to partner applications, and the card of demonstration ratings are on `main`, in no release yet. The backend's [webhooks guide](https://github.com/openpickleball/backend/blob/main/docs/partners/webhooks.md) explains how to register an endpoint and check an event's signature.
 
 ## Engine
 
