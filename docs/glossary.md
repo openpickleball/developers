@@ -32,7 +32,7 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Game Format**: how each game is scored: side-out or rally, points to win (11, 15, or 21), the margin to win by (1 or 2), and an optional score cap.
 - **Match Type**: where the result came from: tournament, league, verified rec play, or self-reported.
 - **Confirmation**: agreement that a reported score is correct. Only a confirmed Match can count.
-- **Dispute**: a participant's statement that a score is wrong. The Match stops counting until the players or the Event's Organizer settle it. On `main`, in no release yet, a Partner Application that has finished its trial can also end a dispute on a Match it sent with no Event. If nobody does in time, the Match is voided.
+- **Dispute**: a participant's statement that a score is wrong. The Match stops counting until the players or the Event's Organizer settle it. On `main`, in no release yet, a Partner Application that has finished its trial can also end a dispute on a Match it sent with no Event. If nobody settles it in time, the Match is voided.
 - **Void Dispute**: a participant's statement that the Event's Organizer was wrong to void their Match. The Match stays voided, and only a new Match can bring the result back. It is on `main`, in no release yet.
 - **Correction**: the new Match that replaces a wrong one. The wrong one is voided, never edited.
 - **Submission**: a request to add a Match. It becomes part of the Ledger only after permission, validation, duplicate checks, and Confirmation.
