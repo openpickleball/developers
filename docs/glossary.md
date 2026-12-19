@@ -8,7 +8,7 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Account**: a registered OPEN login, keyed on email. It has at most one Player.
 - **Display Name**: the name a Player shows to others.
 - **First and Last Name**: the two names a Player gives at signup, private, used for identity checks and Organizer verification. OPEN keeps no separate legal name.
-- **Age Group**: a band derived from a Player's birth year and month. OPEN never stores the day.
+- **Age Group**: `50+`, for a Player aged 50 or older. It is the only age group on `main`, in no release yet: the latest release still has others. OPEN stores the birth year and month, never the day.
 - **Privacy Setting**: a Player's choice of who sees one of their other profile details.
 - **Gender Division**: men's or women's, chosen at signup, used for divisions and gender-specific Rating Formats.
 - **Organizer**: a person or body that runs events and submits results. A verified Organizer's submissions count as confirmed once its trial has ended.
@@ -20,8 +20,10 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Partner Application**: the OAuth client a Partner registers. It starts unapproved.
 - **Organizer Application Grant**: an Organizer's permission for one Partner Application to submit matches for its Events.
 - **Club Organizer Grant**: a Club's consent for one Organizer to name it on Events and matches.
+- **Club Application Grant**: a Club's consent for one Partner Application to name it on matches the application sends with no Event. It is on `main`, in no release yet.
+- **Webhook Endpoint**: a web address that a Partner Application registers to hear from OPEN about rating and match changes. It is on `main`, in no release yet.
 - **External ID**: a Player's identifier in another system, used only for identity matching.
-- **OPEN Code**: the public identifier for a Player, Club, Event, Organizer, or Match, such as `P-7K3M-QX9H` (made up). It never changes.
+- **OPEN Code**: the public identifier for a Player, Club, Event, Organizer, Match, Results File, or Webhook Endpoint, such as `P-7K3M-QX9H` (made up). It never changes.
 
 ## Matches and results
 
@@ -31,6 +33,7 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Match Type**: where the result came from: tournament, league, verified rec play, or self-reported.
 - **Confirmation**: agreement that a reported score is correct. Only a confirmed Match can count.
 - **Dispute**: a participant's statement that a score is wrong. The Match stops counting until the players or the Event's Organizer settle it. If nobody does in time, the Match is voided.
+- **Void Dispute**: a participant's statement that the Event's Organizer was wrong to void their Match. The Match stays voided, and only a new Match can bring the result back. It is on `main`, in no release yet.
 - **Correction**: the new Match that replaces a wrong one. The wrong one is voided, never edited.
 - **Submission**: a request to add a Match. It becomes part of the Ledger only after permission, validation, duplicate checks, and Confirmation.
 - **Flagged Match**: a Match marked as a possible duplicate, which holds it from counting, or as an unusual submission, which does not.
@@ -44,11 +47,12 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Reliability**: a 0 to 100% score shown with every Rating, earned through OPEN matches.
 - **Established**: a Rating with Reliability of at least 60 and at least 3 counted verified matches. A label only.
 - **Network Connectivity**: whether a Player's group of partners and opponents connects to the wider network of players, so their Rating sits on the shared scale.
+- **Rating Card**: a small page that OPEN hosts and any website can frame, with one adult Player's demonstration ratings. Anyone can see it, but only if that Player turned it on. It is on `main`, in no release yet.
 - **Seed**: a Player's starting Rating before any OPEN matches.
 - **External Rating Snapshot**: a verified rating from a standard external rating system, used only as a Seed.
 - **Imported Reliability**: the external system's reliability, shown separately from OPEN-earned Reliability.
 - **Replay**: rebuilding all Ratings from Seeds and the full Ledger as of a date. It gives the authoritative Ratings.
-- **Replay Info**: the provenance stored with every Replay: as-of date, config version, config fingerprint, and match counts.
+- **Replay Info**: the provenance stored with every Replay: as-of date, config version and config fingerprint, parameter set version and parameter fingerprint, and match counts.
 - **Live Update**: a provisional rating change applied when a Match arrives, between Replays.
 - **Frozen**: a player whose rating is used in a Match but does not move, because the Match is dated on or before their imported baseline.
 - **Clamped**: a player whose change was cut short by the rating floor or ceiling.
