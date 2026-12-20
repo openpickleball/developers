@@ -11,7 +11,7 @@ OPEN, the Open Pickleball Evaluation Network, is a free, open-source, community-
 What exists today:
 
 - The **backend** stores accounts, players, clubs, organizers, events, and matches. It validates match submissions, detects duplicates, and runs the confirmation and dispute workflow. It calls the engine to update and replay ratings, and serves the results as demonstration ratings to signed-in players and approved partner applications. They are not OPEN ratings. OPEN is in a pilot, and every rating in it is a demonstration rating.
-- The **engine** computes and replays ratings as a Python package. Version 1.0.0 is on PyPI: install it with `pip install openpickleball-engine`, and load the published parameter set `v1` with `Config.published("v1")`. `v1` is not shown to predict better than the `Config()` defaults, which remain placeholders. Its outputs are still not OPEN ratings.
+- The **engine** computes and replays ratings as a Python package. Version 1.0.0 is [on PyPI](https://pypi.org/project/openpickleball-engine/): install it with `pip install openpickleball-engine`, and load the published parameter set `v1` with `Config.published("v1")`. `v1` is not shown to predict better than the `Config()` defaults, which remain placeholders. Its outputs are still not OPEN ratings.
 - The **frontend** is two sites: a static teaser at [openpb.org](https://openpb.org) and the web app at [app.openpb.org](https://app.openpb.org).
 
 Testing the engine on real match results in shadow mode, so that no one relies on its ratings yet, is a current priority on the roadmap. The [roadmap](https://github.com/openpickleball/.github/blob/main/ROADMAP.md) lists what must happen before ratings go live, including a seated governing board and published validation results.
