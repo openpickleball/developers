@@ -48,13 +48,10 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Established**: a Rating with Reliability of at least 60 and at least 3 counted verified matches. A label only.
 - **Network Connectivity**: whether a Player's group of partners and opponents connects to the wider network of players, so their Rating sits on the shared scale.
 - **Rating Card**: a small page that OPEN hosts and any website can frame, with one adult Player's demonstration ratings. Anyone can see it, but only if that Player turned it on. It is on `main`, in no release yet.
-- **Seed**: a Player's starting Rating before any OPEN matches.
-- **External Rating Snapshot**: a verified rating from a standard external rating system, used only as a Seed.
-- **Imported Reliability**: the external system's reliability, shown separately from OPEN-earned Reliability.
+- **Seed**: a Player's starting Rating before any OPEN matches. It is the engine's default in singles and doubles: OPEN takes no rating from another system.
 - **Replay**: rebuilding all Ratings from Seeds and the full Ledger as of a date. It gives the authoritative Ratings.
 - **Replay Info**: the provenance stored with every Replay: as-of date, config version and config fingerprint, parameter set version and parameter fingerprint, and match counts.
 - **Live Update**: a provisional rating change applied when a Match arrives, between Replays.
-- **Frozen**: a player whose rating is used in a Match but does not move, because the Match is dated on or before their imported baseline.
 - **Clamped**: a player whose change was cut short by the rating floor or ceiling.
 - **Shadow Mode**: running the engine on real results without publishing or relying on its Ratings.
 

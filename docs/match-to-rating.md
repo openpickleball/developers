@@ -144,15 +144,15 @@ The engine is the reference implementation of the OPEN rating method, and its ou
 
 ## Starting ratings
 
-**Implemented** in the engine. **Planned** in the backend ([backend#122](https://github.com/openpickleball/backend/issues/122)).
+**Implemented** in the engine and the backend.
 
-A player starts from a seed. A seed can come from a verified rating in a standard external rating system, with its source, date, and evidence. An imported rating is only a starting point: it never overwrites a rating earned from OPEN matches, and its reliability is shown apart from OPEN-earned reliability.
+Every player starts at the engine's default rating, 3.5, in singles and doubles, with a high RD, so their first matches move it most. OPEN takes no rating from another system, typed by the player or verified ([backend#746](https://github.com/openpickleball/backend/issues/746)). The engine package can start a player from an external rating, but the backend never uses that.
 
 ## Reliability and established ratings
 
 **Implemented** in the engine and the backend, which serves both with each demonstration rating.
 
-Reliability is a score from 0 to 100, earned only from OPEN matches. It combines the player's RD with the variety of their partners and opponents over the last year. An imported reliability never counts toward it.
+Reliability is a score from 0 to 100, earned only from OPEN matches. It combines the player's RD with the variety of their partners and opponents over the last year.
 
 A rating is **established** when its reliability is at least 60 and the player has at least 3 counted verified matches: tournament, league, or recreational verified. Those come from an Event an Organizer runs, or from an application that two moderators approved to submit directly. Self-reported matches can raise reliability, but they never count toward that minimum. The engine reports whether a rating is established with every player summary, so a rating that is not established can be labeled as such. Both thresholds are labels: they change no rating. See [Established](https://github.com/openpickleball/engine/blob/main/docs/behavior.md#established).
 
@@ -182,7 +182,6 @@ Each guard below is marked like the steps above. None of them costs a player any
 
 - OPEN will publish a player's highest authoritative rating over a recent window, such as 6 or 12 months. An organizer can then base division eligibility on it instead of the current rating, so lowering a rating before an event stops paying off. Using it is the organizer's choice ([backend#174](https://github.com/openpickleball/backend/issues/174)).
 - A player whose results run far above expectation in self-reported or recreational play and far below it in tournament or league play will be flagged for organizers, in their flag feed. The expectations come from the engine's out-of-sample predictions, and the flag rules will be published. A flag never changes a rating by itself ([backend#175](https://github.com/openpickleball/backend/issues/175)).
-- A player whose results run far from their seed will be flagged for review too ([backend#51](https://github.com/openpickleball/backend/issues/51)).
 
 The engine does not cap how far one match can move a rating, beyond the 2.0 to 8.0 range. **Planned**: a cap on the rating a team can lose to one lopsided match, off by default until it is backtested ([engine#163](https://github.com/openpickleball/engine/issues/163)).
 
