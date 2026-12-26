@@ -172,7 +172,7 @@ Not done: the backend's or the frontend's own docs, `docs/contributing.md` (no d
 ## Proof
 
 - Criteria 1 to 5 and 7 to 10: review against the sources above.
-- Criterion 2: `git grep -n 'in no release yet' docs` lists only the card, peaks, network stats, ADR 0148, predictions, simulations, performance stats, insights, Sign in with Google, and others working out a gender division from the rating changes on a match (ADR 0156).
+- Criterion 2: `git grep -n 'in no release yet' docs` lists only the card, peaks, network stats, ADR 0148, predictions, simulations, performance stats, insights, Sign in with Google, and the rating change on a match (ADR 0156), which makes a hidden gender division easier to work out. Others can sometimes work one out in `v0.2.0` too (ADR 0073, Consequences), so that sentence has no marker.
 - Criterion 3: `git grep -n '1\.0\.0' docs` lists only sentences about the latest backend release.
 - Criterion 6: the set of ADR numbers on the page equals the set of files in the backend's `docs/adr/`. `tests/test_public_pages.py` checks links, order, and repeats.
 - Criterion 7: `gh issue view` on each issue a page links as Planned says OPEN.
