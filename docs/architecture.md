@@ -1,6 +1,6 @@
 # Architecture
 
-OPEN is split into a few repositories, each with one job. The backend stores the match ledger and serves demonstration ratings. The engine holds the rating math. The rating spec defines that math in words. The frontend is the public app.
+OPEN is split into a few repositories, each with one job. The backend stores the match ledger and serves pilot ratings. The engine holds the rating math. The rating spec defines that math in words. The frontend is the public app.
 
 ## How the pieces fit together
 
@@ -12,18 +12,18 @@ OPEN is split into a few repositories, each with one job. The backend stores the
 
 Repository: [openpickleball/frontend](https://github.com/openpickleball/frontend).
 
-- `site/` is a static teaser live at [openpb.org](https://openpb.org). DigitalOcean App Platform serves it from OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app), which holds only static sites and is separate from the backend's app.
-- `app/` is the full web app, a SvelteKit single-page app built as an installable PWA. It is live at [app.openpb.org](https://app.openpb.org), as a static site in the backend's App Platform app. OPEN is in a pilot, and every rating the app shows is a demonstration rating. The app talks to the backend's API at `/api/v1/` and to the account endpoints at `/_allauth/`, and generates its API types from their OpenAPI documents.
+- `site/` is the static public site, live at [openpb.org](https://openpb.org), with a home page, the Terms of Service, the Privacy Policy, and a [list of organizers](https://openpb.org/organizers). DigitalOcean App Platform serves it from OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app), which holds only static sites and is separate from the backend's app.
+- `app/` is the full web app, a SvelteKit single-page app built as an installable PWA. It is live at [app.openpb.org](https://app.openpb.org), as a static site in the backend's App Platform app. OPEN's pilot has not opened yet, and every rating the app shows is a pilot rating, not an OPEN rating. The app talks to the backend's API at `/api/v1/` and to the account endpoints at `/_allauth/`, and generates its API types from their OpenAPI documents.
 
 ## Backend
 
 Repository: [openpickleball/backend](https://github.com/openpickleball/backend).
 
-A Django project that holds every record and serves demonstration ratings, which are not OPEN ratings.
+A Django project that holds every record and serves pilot ratings, which are not OPEN ratings.
 
 - **One API** at `/api/v1/`, with an OpenAPI document and one error format ([ADR 0005](https://github.com/openpickleball/backend/blob/main/docs/adr/0005-api-versioning-and-error-format.md)). Records are named by OPEN Codes, never row ids ([ADR 0008](https://github.com/openpickleball/backend/blob/main/docs/adr/0008-public-identifiers.md)).
 - **Accounts** use headless sign-up, login, email verification, and password reset at `/_allauth/` ([ADR 0014](https://github.com/openpickleball/backend/blob/main/docs/adr/0014-headless-account-authentication.md)). Players must be 13 or older ([ADR 0017](https://github.com/openpickleball/backend/blob/main/docs/adr/0017-signup-age-screen.md)).
-- **Partners** get OAuth2 clients. They get tokens at `/oauth/` ([ADR 0010](https://github.com/openpickleball/backend/blob/main/docs/adr/0010-partner-application-model.md)). Under `/api/v1/partner/`, an approved application submits and reads matches ([ADR 0085](https://github.com/openpickleball/backend/blob/main/docs/adr/0085-partner-match-submission-and-reads.md)) and reads demonstration ratings ([ADR 0086](https://github.com/openpickleball/backend/blob/main/docs/adr/0086-partner-rating-reads.md)). It can also register webhook endpoints to hear about rating and match changes ([ADR 0134](https://github.com/openpickleball/backend/blob/main/docs/adr/0134-webhook-endpoint-registration.md)), which is on `main`, in no release yet. The integration docs are at [partner.openpb.org](https://partner.openpb.org).
+- **Partners** get OAuth2 clients. They get tokens at `/oauth/` ([ADR 0010](https://github.com/openpickleball/backend/blob/main/docs/adr/0010-partner-application-model.md)). Under `/api/v1/partner/`, an approved application submits and reads matches ([ADR 0085](https://github.com/openpickleball/backend/blob/main/docs/adr/0085-partner-match-submission-and-reads.md)) and reads pilot ratings ([ADR 0086](https://github.com/openpickleball/backend/blob/main/docs/adr/0086-partner-rating-reads.md)). It can also register webhook endpoints to hear about rating and match changes ([ADR 0134](https://github.com/openpickleball/backend/blob/main/docs/adr/0134-webhook-endpoint-registration.md)). The integration docs are at [partner.openpb.org](https://partner.openpb.org).
 - **The match ledger** is append-only. See [How a match becomes a rating](match-to-rating.md).
 - **The audit log** records every sensitive action, and the database refuses to change or delete its rows ([ADR 0007](https://github.com/openpickleball/backend/blob/main/docs/adr/0007-append-only-audit-log.md)). See [Security](security.md#audit-log).
 - **Background work** runs in Celery on four queues: `default`, `ratings`, `email`, and `webhooks` ([ADR 0006](https://github.com/openpickleball/backend/blob/main/docs/adr/0006-celery-queues-and-broker.md)). Email goes through an outbox and the `email` queue ([ADR 0016](https://github.com/openpickleball/backend/blob/main/docs/adr/0016-email-outbox.md)).
@@ -32,34 +32,41 @@ A Django project that holds every record and serves demonstration ratings, which
 What the API on the backend's `main` serves:
 
 - Health checks and a public rating status, which says whether rating updates are on time.
+- Public network stats ([ADR 0143](https://github.com/openpickleball/backend/blob/main/docs/adr/0143-public-network-stats.md)).
 - The signed-in account, and a player's profile, matches, and confirmations.
 - A player's disputes, of a score or of an organizer's void.
-- Demonstration ratings, rating history, stats, and rankings.
+- Pilot ratings, rating history, stats, and rankings.
+- Peak pilot ratings ([ADR 0079](https://github.com/openpickleball/backend/blob/main/docs/adr/0079-peak-ratings.md)).
+- A player's own insights, such as streaks, milestones, and recaps.
 - Organizer tools, including events, match entry, and CSV results upload.
 - Club tools, including the grants that let an organizer or a partner application name the club.
 - Partner match, rating, and webhook operations.
 
-The backend also serves a public rating card at `/embed/v1/players/{code}/card`, outside `/api/v1/`. It shows an adult's demonstration ratings to anyone, but only if that player turned it on ([ADR 0140](https://github.com/openpickleball/backend/blob/main/docs/adr/0140-public-rating-card.md)).
+The backend also serves a rating card of pilot ratings at `/embed/v2/cards/{token}`, outside `/api/v1/` ([ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md)). An application's server asks OPEN for a signed address. The card shows a player's ratings only while that player has linked the application and lets it read ratings, and browsers show it only on the websites the application registered. Players aged 13 to 17 are included. The card is on `main`, in no release yet, and off until a setting turns it on.
+
+The latest release still has an older card at `/embed/v1/players/{code}/card` ([ADR 0140](https://github.com/openpickleball/backend/blob/main/docs/adr/0140-public-rating-card.md)). It shows an adult's pilot ratings to anyone, but only if that player turned it on. On `main`, that address shows no rating.
 
 The live API can be a release behind `main`. Its [OpenAPI document](https://api.openpb.org/api/v1/openapi.json) lists what it serves now.
 
-Webhooks, disputes of an organizer's void, club grants to partner applications, and the card of demonstration ratings are on `main`, in no release yet. The backend's [webhooks guide](https://github.com/openpickleball/backend/blob/main/docs/partners/webhooks.md) explains how to register an endpoint and check an event's signature.
+The linked-app rating card, peak ratings, network stats, and a player's own insights are on `main`, in no release yet.
+
+The backend's [webhooks guide](https://github.com/openpickleball/backend/blob/main/docs/partners/webhooks.md) explains how to register an endpoint and check an event's signature.
 
 ## Engine
 
 Repository: [openpickleball/engine](https://github.com/openpickleball/engine).
 
-The reference rating engine, a Python package (`openpickleball-engine`, imported as `open_engine`) with no runtime dependencies. It records matches live and rebuilds ratings with a deterministic replay of the ledger. The backend imports it in-process, so live updates and replays run the same code ([ADR 0001](https://github.com/openpickleball/backend/blob/main/docs/adr/0001-django.md)). The backend pins one exact version from PyPI, now 1.0.0 ([ADR 0095](https://github.com/openpickleball/backend/blob/main/docs/adr/0095-install-the-engine-from-pypi.md)), and loads the engine's published parameter set `v1`. The engine is the reference implementation of the OPEN rating method, and its outputs are not OPEN ratings.
+The reference rating engine, a Python package (`openpickleball-engine`, imported as `open_engine`) with no runtime dependencies. It records matches live and rebuilds ratings with a deterministic replay of the ledger. The backend imports it in-process, so live updates and replays run the same code ([ADR 0001](https://github.com/openpickleball/backend/blob/main/docs/adr/0001-django.md)). The backend pins one exact version from PyPI ([ADR 0095](https://github.com/openpickleball/backend/blob/main/docs/adr/0095-install-the-engine-from-pypi.md)) and loads the engine's published parameter set `v1`. The backend's `main` pins 1.1.0 ([ADR 0161](https://github.com/openpickleball/backend/blob/main/docs/adr/0161-adopt-engine-1-1-0.md)), and the latest release runs 1.0.0. The engine is the reference implementation of the OPEN rating method, and its outputs are not OPEN ratings.
 
 ## Rating spec
 
 Repository: [openpickleball/rating-spec](https://github.com/openpickleball/rating-spec).
 
-The official definition of how an OPEN rating is calculated: the inputs, the math, the parameters, and how reliability is reported. Changes go through a public proposal (an RFC), and only the governing board changes the official version. Each published version records the config version and config fingerprint that implement it, so a published rating can be reproduced from the ledger. No version is published yet.
+The official definition of how an OPEN rating is calculated: the inputs, the math, the parameters, and how reliability is reported. Changes go through a public proposal (an RFC), and only the governing board changes the official version. Each published version records the config version and config fingerprint that implement it, so a published rating can be reproduced from the ledger. No version is published yet. A draft proposal for the first one, [RFC 0012](https://github.com/openpickleball/rating-spec/blob/main/rfcs/0012-spec-1-0-0.md), waits for the governing board, which is not seated.
 
 ## Status page
 
-The status page is at [status.openpb.org](https://status.openpb.org). It is built with Upptime from [openpickleball/status](https://github.com/openpickleball/status) and runs on GitHub, outside OPEN's own hosting, so it stays up when the backend is down. It checks the API, rating updates, the web app, the partner docs, and this site ([ADR 0112](https://github.com/openpickleball/backend/blob/main/docs/adr/0112-public-status-page-and-internal-monitoring.md)). It says that OPEN is in a pilot and that every rating is a demonstration rating. See [Network health](network-health.md) for what else is public.
+The status page is at [status.openpb.org](https://status.openpb.org). It is built with Upptime from [openpickleball/status](https://github.com/openpickleball/status) and runs on GitHub, outside OPEN's own hosting, so it stays up when the backend is down. It checks the API, rating updates, email, webhooks, the web app, the partner docs, and this site ([ADR 0112](https://github.com/openpickleball/backend/blob/main/docs/adr/0112-public-status-page-and-internal-monitoring.md)). It says that the pilot has not opened yet. See [Network health](network-health.md) for what else is public.
 
 ## This site
 

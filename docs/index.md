@@ -6,15 +6,15 @@ OPEN, the Open Pickleball Evaluation Network, is a free, open-source, community-
 
 !!! warning "No OPEN rating is live"
 
-    OPEN publishes no ratings yet. The [rating engine](https://github.com/openpickleball/engine) is the reference implementation of the OPEN rating method. Its outputs are not OPEN ratings, and it must not be used to rate real players. It was evaluated on one club's closed pool, and the [published evaluation](https://github.com/openpickleball/evaluation) describes it. Ratings from pools that share no players are not comparable, and the engine's parameters are retuned on a published schedule. No official version of the [rating spec](https://github.com/openpickleball/rating-spec) exists yet.
+    OPEN publishes no ratings yet. The [rating engine](https://github.com/openpickleball/engine) is the reference implementation of the OPEN rating method. Its outputs are not OPEN ratings. An app may show them to players only as provisional ratings: never called OPEN ratings, with reliability beside each one, and rebuilt by a full replay when the parameters are retuned. The engine was evaluated on one club's closed pool, and the [published evaluation](https://github.com/openpickleball/evaluation) describes it. Ratings from pools that share no players are not comparable, and the engine's parameters are retuned on a published schedule. No official version of the [rating spec](https://github.com/openpickleball/rating-spec) exists yet. A draft proposal for the first one, [RFC 0012](https://github.com/openpickleball/rating-spec/blob/main/rfcs/0012-spec-1-0-0.md), waits for the governing board, which is not seated.
 
 What exists today:
 
-- The **backend** stores accounts, players, clubs, organizers, events, and matches. It validates match submissions, detects duplicates, and runs the confirmation and dispute workflow. It calls the engine to update and replay ratings, and serves the results as demonstration ratings to signed-in players and approved partner applications. They are not OPEN ratings. OPEN is in a pilot, and every rating in it is a demonstration rating.
-- The **engine** computes and replays ratings as a Python package. Version 1.0.0 is [on PyPI](https://pypi.org/project/openpickleball-engine/): install it with `pip install openpickleball-engine`, and load the published parameter set `v1` with `Config.published("v1")`. `v1` is not shown to predict better than the `Config()` defaults, which remain placeholders. Its outputs are still not OPEN ratings.
-- The **frontend** is two sites: a static teaser at [openpb.org](https://openpb.org) and the web app at [app.openpb.org](https://app.openpb.org).
+- The **backend** stores accounts, players, clubs, organizers, events, and matches. It validates match submissions, detects duplicates, and runs the confirmation and dispute workflow. It calls the engine to update and replay ratings, and serves the results as pilot ratings, the ratings OPEN shows before any OPEN rating is live, to signed-in players and approved partner applications. They are not OPEN ratings, and they can change. Every rating is a pilot rating today, though OPEN's pilot has not opened yet.
+- The **engine** computes and replays ratings as a Python package. Version 1.1.0 is [on PyPI](https://pypi.org/project/openpickleball-engine/): install it with `pip install openpickleball-engine`, and load the published parameter set `v1` with `Config.published("v1")`. `v1` is not shown to predict better than the `Config()` defaults, which remain placeholders. Its outputs are still not OPEN ratings.
+- The **frontend** is two sites: the public site at [openpb.org](https://openpb.org), with a home page, the Terms of Service, the Privacy Policy, and a [list of organizers](https://openpb.org/organizers), and the web app at [app.openpb.org](https://app.openpb.org).
 
-Testing the engine on real match results in shadow mode, so that no one relies on its ratings yet, is a current priority on the roadmap. The [roadmap](https://github.com/openpickleball/.github/blob/main/ROADMAP.md) lists what must happen before ratings go live, including a seated governing board and published validation results.
+OPEN plans a small pilot, in which a few real leagues and partner platforms will send in real match results. OPEN will use them to test and improve the engine. The [pilot notice](https://github.com/openpickleball/.github/blob/main/PILOT.md) explains it. The [roadmap](https://github.com/openpickleball/.github/blob/main/ROADMAP.md) lists what must happen before ratings go live, including a seated governing board and published validation results.
 
 ## Players never pay
 
@@ -23,19 +23,19 @@ The [mission charter](https://github.com/openpickleball/.github/blob/main/CHARTE
 ## Who this site is for
 
 - **Developers** who want to contribute to the backend, engine, or frontend.
-- **Partners** (apps, league platforms, clubs, and tournaments) who want to know how OPEN takes results and serves demonstration ratings. The integration docs are at [partner.openpb.org](https://partner.openpb.org).
+- **Partners** (apps, league platforms, clubs, and tournaments) who want to know how OPEN takes results and serves pilot ratings. The integration docs are at [partner.openpb.org](https://partner.openpb.org).
 - **Researchers and rating enthusiasts** who want to review the methods.
 
 ## Pages
 
 - [Architecture](architecture.md): the repositories and services, and how they fit together.
 - [Tech stack](stack.md): what each repository is built with, and why.
-- [How a match becomes a rating](match-to-rating.md): each step from submission to rating, marked as implemented or planned.
+- [How a match becomes a rating](match-to-rating.md): each step from submission to rating, marked as implemented, planned, or deferred.
 - [Security](security.md): how OPEN protects accounts, data, and ratings, and how to report a problem.
 - [Privacy and data](privacy.md): what OPEN collects and why, who can see it, and how it is exported and deleted.
 - [Operations](operations.md): how a change reaches production, backups, monitoring, and incidents.
 - [Decisions](decisions.md): every decision record in the backend, one line each.
-- [Network health](network-health.md): the status page, the public rating status, and the planned network stats.
+- [Network health](network-health.md): the status page, the public rating status, and the network stats.
 - [Contributing](contributing.md): how to contribute to each repository.
 - [Glossary](glossary.md): the domain terms, one line each.
 

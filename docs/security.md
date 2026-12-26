@@ -17,6 +17,8 @@ Players sign in with an email address and a password, and must verify the addres
 
 The breach check sends an outside service only the first five characters of the password's SHA-1 hash, never the password.
 
+On `main`, in no release yet, a player can also sign up or sign in with Google ([ADR 0151](https://github.com/openpickleball/backend/blob/main/docs/adr/0151-social-login-shared-setup.md)). This is off by default in the code, and the production settings on `main` turn it on. Signing in with Google opens only the OPEN account that the Google account is connected to. OPEN never picks an account because its email address matches.
+
 Players can add two-factor authentication with an authenticator app and recovery codes ([ADR 0043](https://github.com/openpickleball/backend/blob/main/docs/adr/0043-mfa-totp-and-recovery-codes.md)), or use a passkey ([ADR 0056](https://github.com/openpickleball/backend/blob/main/docs/adr/0056-passkeys.md)). Two-factor authentication is required for:
 
 - staff and moderators
@@ -44,7 +46,7 @@ The database stores these encrypted, with keys kept outside it:
 - the authenticator app secret and the seed for recovery codes ([ADR 0046](https://github.com/openpickleball/backend/blob/main/docs/adr/0046-encrypt-personal-data-fields.md))
 - a player's data export, until it is downloaded or expires ([ADR 0051](https://github.com/openpickleball/backend/blob/main/docs/adr/0051-player-data-export.md))
 - the address and keys that a browser gives for push notifications ([ADR 0075](https://github.com/openpickleball/backend/blob/main/docs/adr/0075-in-app-notifications-and-web-push.md))
-- a partner's webhook address and signing secret ([ADR 0134](https://github.com/openpickleball/backend/blob/main/docs/adr/0134-webhook-endpoint-registration.md)), on `main`, in no release yet
+- a partner's webhook address and signing secret ([ADR 0134](https://github.com/openpickleball/backend/blob/main/docs/adr/0134-webhook-endpoint-registration.md))
 
 Some fields are not encrypted one by one. Login has to look up the email address. The display name, city, and region are details that other players may see. The copies of signup details or a new authenticator secret that a session holds for a while are not encrypted either.
 
@@ -61,12 +63,12 @@ The trigger has a limit. Someone who controls the database as its owner or as a 
 These protections cover the backend's own responses ([ADR 0040](https://github.com/openpickleball/backend/blob/main/docs/adr/0040-security-headers-and-cookies.md)):
 
 - A Content Security Policy limits scripts, styles, and connections to the backend's own origin, and allows no inline script.
-- No other site can put a backend page in a frame, except the public rating card, which any site may frame ([ADR 0140](https://github.com/openpickleball/backend/blob/main/docs/adr/0140-public-rating-card.md)). The card shows demonstration ratings, and has no form, script, or sign-in to misuse. It is on `main`, in no release yet.
+- No other site can put a backend page in a frame, except the rating card. On `main`, in no release yet, only the websites that the card's application registered may frame it ([ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md)). Any site may frame the older card ([ADR 0140](https://github.com/openpickleball/backend/blob/main/docs/adr/0140-public-rating-card.md)). It shows pilot ratings in the latest release, and no rating on `main`. Neither card has a form, script, or sign-in to misuse.
 - Session cookies use the `__Host-` prefix, so the browser sends them only to the host that set them.
 
 The web app is a separate static site with its own policy.
 
-When the backend calls a web address that a partner or an organizer gave it, the request goes through one client. That client accepts only HTTPS and refuses private and internal addresses ([ADR 0065](https://github.com/openpickleball/backend/blob/main/docs/adr/0065-outbound-http-client.md)). There is one exception, on `main`, in no release yet. In the partner sandbox, which runs on the partner's own computer, a webhook may reach that computer over plain HTTP ([ADR 0138](https://github.com/openpickleball/backend/blob/main/docs/adr/0138-webhook-test-events-in-the-sandbox.md)).
+When the backend calls a web address that a partner or an organizer gave it, the request goes through one client. That client accepts only HTTPS and refuses private and internal addresses ([ADR 0065](https://github.com/openpickleball/backend/blob/main/docs/adr/0065-outbound-http-client.md)). There is one exception. In the partner sandbox, which runs on the partner's own computer, a webhook may reach that computer over plain HTTP ([ADR 0138](https://github.com/openpickleball/backend/blob/main/docs/adr/0138-webhook-test-events-in-the-sandbox.md)).
 
 ## Supply chain
 
@@ -97,4 +99,4 @@ The exact limits behind these defenses are left out of this page on purpose.
 
 ## Known gaps
 
-The [threat model](https://github.com/openpickleball/.github/blob/main/docs/security/threat-model.md) lists what OPEN protects, the attacks we expect, the controls in place, and the gaps we know about. Parts of it were written before the pilot and are out of date.
+The [threat model](https://github.com/openpickleball/.github/blob/main/docs/security/threat-model.md) lists what OPEN protects, the attacks we expect, the controls in place, and the gaps we know about.

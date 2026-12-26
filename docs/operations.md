@@ -58,4 +58,4 @@ The organization's [incident response plan](https://github.com/openpickleball/.g
 
 ## Status page
 
-[status.openpb.org](https://status.openpb.org) checks the API, rating updates, the web app, the partner docs, and this site. It runs on GitHub, outside OPEN's hosting, so it stays up when OPEN is down. Incidents and planned maintenance are posted in the [status repository](https://github.com/openpickleball/status/issues). See [Network health](network-health.md).
+[status.openpb.org](https://status.openpb.org) checks the API, rating updates, email, webhooks, the web app, the partner docs, and this site. It runs on GitHub, outside OPEN's hosting, so it stays up when OPEN is down. Incidents and planned maintenance are posted in the [status repository](https://github.com/openpickleball/status/issues). See [Network health](network-health.md).
