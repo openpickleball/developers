@@ -10,7 +10,7 @@ OPEN, the Open Pickleball Evaluation Network, is a free, open-source, community-
 
 What exists today:
 
-- The **backend** stores accounts, players, clubs, organizers, events, and matches. It validates match submissions, detects duplicates, and runs the confirmation and dispute workflow. It calls the engine to update and replay ratings, and serves the results as demonstration ratings to signed-in players and approved partner applications. They are not OPEN ratings. OPEN's pilot has not opened yet, and every rating is a demonstration rating.
+- The **backend** stores accounts, players, clubs, organizers, events, and matches. It validates match submissions, detects duplicates, and runs the confirmation and dispute workflow. It calls the engine to update and replay ratings, and serves the results as pilot ratings, the ratings OPEN shows before any OPEN rating is live, to signed-in players and approved partner applications. They are not OPEN ratings, and they can change. Every rating is a pilot rating today, though OPEN's pilot has not opened yet.
 - The **engine** computes and replays ratings as a Python package. Version 1.1.0 is [on PyPI](https://pypi.org/project/openpickleball-engine/): install it with `pip install openpickleball-engine`, and load the published parameter set `v1` with `Config.published("v1")`. `v1` is not shown to predict better than the `Config()` defaults, which remain placeholders. Its outputs are still not OPEN ratings.
 - The **frontend** is two sites: the public site at [openpb.org](https://openpb.org), with a home page, the Terms of Service, the Privacy Policy, and a [list of organizers](https://openpb.org/organizers), and the web app at [app.openpb.org](https://app.openpb.org).
 
@@ -23,7 +23,7 @@ The [mission charter](https://github.com/openpickleball/.github/blob/main/CHARTE
 ## Who this site is for
 
 - **Developers** who want to contribute to the backend, engine, or frontend.
-- **Partners** (apps, league platforms, clubs, and tournaments) who want to know how OPEN takes results and serves demonstration ratings. The integration docs are at [partner.openpb.org](https://partner.openpb.org).
+- **Partners** (apps, league platforms, clubs, and tournaments) who want to know how OPEN takes results and serves pilot ratings. The integration docs are at [partner.openpb.org](https://partner.openpb.org).
 - **Researchers and rating enthusiasts** who want to review the methods.
 
 ## Pages

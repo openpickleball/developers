@@ -18,7 +18,7 @@ Local checkouts are in `/home/bradstricherz/PycharmProjects/OPEN-backend` and it
 6. `docs/decisions.md` lists every record in the backend's `docs/adr/`, gives December 26, 2026 as its date, and names 0122 and 0164 as the numbers not in use.
 7. No page calls an item Planned when its issue is closed. Work the maintainers put off is marked Deferred.
 8. No page says that OPEN is in a pilot. The pilot has not opened.
-9. No page says or implies that a rating is live, validated, or official. Every mention of a card, a peak, a prediction, or a simulation makes clear that the ratings are demonstration ratings.
+9. No page says or implies that a rating is live, validated, or official. Every mention of a card, a peak, a prediction, or a simulation makes clear that the ratings are pilot ratings.
 10. No competing rating system is named, no exact limit of an abuse defense is given beyond what the pages already state, no emojis, no em dashes, nothing loaded from another host, no real player data.
 11. `uv run pytest`, `uv run python scripts/check_docs.py`, and `uv run zensical build --strict` pass, and every external link added returns 200.
 
@@ -59,7 +59,7 @@ Local checkouts are in `/home/bradstricherz/PycharmProjects/OPEN-backend` and it
 
 - Status box: replace "and it must not be used to rate real players" with the 1.1.0 rule: an app may show its outputs to players only as provisional ratings, never called OPEN ratings, with reliability beside each one, and rebuilt by a full replay when parameters are retuned.
 - Status box, last sentence: no official version of the rating spec exists yet. A draft proposal for the first, [RFC 0012](https://github.com/openpickleball/rating-spec/blob/main/rfcs/0012-spec-1-0-0.md), waits for the governing board, which is not seated.
-- Backend bullet: replace "OPEN is in a pilot, and every rating in it is a demonstration rating." with "OPEN's pilot has not opened yet, and every rating is a demonstration rating."
+- Backend bullet: replace "OPEN is in a pilot, and every rating in it is a demonstration rating." with text that says that the pilot has not opened yet, what a pilot rating is, and that every rating is one today.
 - Engine bullet: version 1.1.0.
 - Frontend bullet: the public site at openpb.org, with a home page, the Terms of Service, the Privacy Policy, and a list of organizers, and the web app at app.openpb.org.
 - Pages list: network health is the status page, the public rating status, and the network stats.
@@ -70,11 +70,11 @@ Local checkouts are in `/home/bradstricherz/PycharmProjects/OPEN-backend` and it
 - `app/`: replace "OPEN is in a pilot" as on Home.
 - Partners bullet: drop the webhook marker.
 - API list: add peak ratings, public network stats, and a player's own insights, as on `main`.
-- Rating card paragraph: rewrite to ADR 0149. The backend serves a card of demonstration ratings at `/embed/v2/cards/{token}`, outside `/api/v1/`. An application's server asks for a signed address. The card shows a player's ratings only while that player has linked the application and lets it read ratings, and browsers show it only on the sites the application registered. It covers players aged 13 to 17. It is on `main`, in no release yet, and off until a setting turns it on. The latest release still has the older card (ADR 0140), which shows an adult's ratings only if that player turned it on. On `main` that address shows no rating.
+- Rating card paragraph: rewrite to ADR 0149. The backend serves a card of pilot ratings at `/embed/v2/cards/{token}`, outside `/api/v1/`. An application's server asks for a signed address. The card shows a player's ratings only while that player has linked the application and lets it read ratings, and browsers show it only on the sites the application registered. It covers players aged 13 to 17. It is on `main`, in no release yet, and off until a setting turns it on. The latest release still has the older card (ADR 0140), which shows an adult's ratings only if that player turned it on. On `main` that address shows no rating.
 - Marker paragraph: replace it. On `main`, in no release yet: the card above, peak ratings, network stats, and the new insights. Keep the sentence that links the webhooks guide.
 - Engine: the backend's `main` pins 1.1.0, and the latest release runs 1.0.0.
 - Rating spec: add RFC 0012, as on Home. "No version is published yet" stays.
-- Status page: it checks the API, rating updates, email, webhooks, the web app, the partner docs, and this site. It says that the pilot has not opened yet and that every rating is a demonstration rating.
+- Status page: it checks the API, rating updates, email, webhooks, the web app, the partner docs, and this site. It says that the pilot has not opened yet.
 
 ### `docs/stack.md`
 
@@ -84,7 +84,7 @@ Local checkouts are in `/home/bradstricherz/PycharmProjects/OPEN-backend` and it
 
 - Status page list: the seven components, as above.
 - Rating status: every sentence holds against `v0.2.0` and `main`. No change.
-- Network stats: replace Planned with Implemented, on `main`, in no release yet. `/api/v1/status/network` gives totals for all of OPEN, without sign-in (ADR 0143): matches that count, and those played in the last 30 days, players with a singles and a doubles rating, events and organizers active in the last 30 days, and approved partner applications. Each count is rounded down to the nearest 10. A count under 10, zero included, is hidden (`null`), so that no number points at one person. The answer also names the last replay and says that the ratings are demonstration ratings. Do not link the live path: it is 404 until the next release.
+- Network stats: replace Planned with Implemented, on `main`, in no release yet. `/api/v1/status/network` gives totals for all of OPEN, without sign-in (ADR 0143): matches that count, and those played in the last 30 days, players with a singles and a doubles rating, events and organizers active in the last 30 days, and approved partner applications. Each count is rounded down to the nearest 10. A count under 10, zero included, is hidden (`null`), so that no number points at one person. The answer also names the last replay, and its `demonstration` field is true while the ratings are pilot ratings. Do not link the live path: it is 404 until the next release.
 
 ### `docs/operations.md`
 
@@ -98,13 +98,13 @@ Local checkouts are in `/home/bradstricherz/PycharmProjects/OPEN-backend` and it
   - One sender can say that two matches of the same teams on one day are two: an application by two external ids, an organizer by its results file, a player by naming the earlier report. A player cannot say it about a match from an organizer or application, and nobody can while one of them is disputed. (Corrected: a player may name another player's report.)
   - A player's report that is not confirmed no longer stops a match from an organizer or application. That match is recorded beside the report and counts. If the report is confirmed later with the same scores, only that match counts. With other scores, both are held. (Corrected: ADR 0148 names cases where one sender can count a match twice, and three where the report still stops the match, so the page says "usually".)
 - Step 5, self-submission: the same contrast. In the latest release an application out of its trial can confirm a player's report. On `main` its match is recorded as its own, beside the report (ADR 0148). An Organizer's single match with no external id still confirms one.
-- Step 8, predictions: replace the last sentence. The API can give a signed-in player a prediction for a match they would play in (ADR 0146), and show how a score would move their demonstration rating (ADR 0160). Both are on `main`, in no release yet, and off by default.
+- Step 8, predictions: replace the last sentence. The API can give a signed-in player a prediction for a match they would play in (ADR 0146), and show how a score would move their pilot rating (ADR 0160). Both are on `main`, in no release yet, and off by default.
 - Step 11: rewrite the card sentence to ADR 0149, one or two sentences, marked. Replace the backend#55 sentence: a player can see their own results against what their rating predicted (ADR 0162), on `main`, in no release yet.
 - Reliability: the cap ships in engine 1.1.0. A player without the minimum verified matches stays below 60. The backend's `main` runs 1.1.0 (ADR 0161). The latest release runs 1.0.0, where a player with only self-reported matches can show 60 or more but is never established. A value stored before the change can still show the older number.
 - Closed groups: engine#86 was closed without the change, so the cap stays off. Do not say that an issue tracks it.
 - Self-reported matches: with 1.1.0 the same two teams share one count across all doubles formats, whichever order their matches arrive in.
 - Losing on purpose: Partly implemented, partly deferred.
-  - Implemented, on `main`, in no release yet: OPEN publishes a player's peak demonstration ratings (ADR 0079): the highest from matches played in the last 12 months, and a lifetime high. Peaks come only from a replay, so a new match can take about a week to count. An organizer can use the recent peak for division rules once OPEN publishes ratings. OPEN itself never checks a division. Link the backend's `docs/peak-ratings.md`.
+  - Implemented, on `main`, in no release yet: OPEN publishes a player's peak pilot ratings (ADR 0079): the highest from matches played in the last 12 months, and a lifetime high. Peaks come only from a replay, so a new match can take about a week to count. An organizer can use the recent peak for division rules once OPEN publishes ratings. OPEN itself never checks a division. Link the backend's `docs/peak-ratings.md`.
   - Deferred: flagging results that differ by match type (backend#175). No sentence says that it "will" happen.
 - Lopsided matches: the engine has no cap on the rating lost in one match. engine#163 was closed because a cap discards evidence, and evaluation#16 tests another setting instead.
 - Multiple and colluding accounts: Partly implemented, partly deferred. engine#82 was closed without the change. backend#209 and backend#213 are deferred until ratings are used for something worth gaming. "Organizers will see the flags themselves" becomes: moderators see each Organizer's flag counts, and a feed for organizers is deferred.
@@ -113,7 +113,7 @@ Local checkouts are in `/home/bradstricherz/PycharmProjects/OPEN-backend` and it
 ### `docs/privacy.md`
 
 - Drop the markers for ages, eligibility, and the "Deleted player" label. A player who deleted their account shows as "Deleted player" to everyone.
-- Line 25 and the card paragraph under "What partners see": rewrite to ADR 0149. A profile and matches need sign-in. One exception, on `main`, in no release yet, and off until a setting turns it on: an app that a player has linked and allowed to read their ratings can show their rating card on the sites it registered. The app decides who sees it, and they need no OPEN sign-in. It shows the OPEN Code and singles and doubles demonstration ratings, never a name. Players aged 13 to 17 are included. There is no setting for the player: removing the app stops the card. The Privacy Policy describes it. The latest release still has the older card, which an adult turns on through the API and which the policy does not describe.
+- Line 25 and the card paragraph under "What partners see": rewrite to ADR 0149. A profile and matches need sign-in. One exception, on `main`, in no release yet, and off until a setting turns it on: an app that a player has linked and allowed to read their ratings can show their rating card on the sites it registered. The app decides who sees it, and they need no OPEN sign-in. It shows the OPEN Code and singles and doubles pilot ratings, never a name. Players aged 13 to 17 are included. There is no setting for the player: removing the app stops the card. The Privacy Policy describes it. The latest release still has the older card, which an adult turns on through the API and which the policy does not describe.
 - Organizer listing: the list is live at openpb.org/organizers. Drop "not built yet".
 - Check every other sentence that cites the policy against version 31, and fix only what is wrong. Version 31 is published and takes effect on January 30, 2027, so the page says that and drops "in effect". It also says that an audit event keeps a reason a person typed, so the sentence on audit events changes.
 - The list of what partners get on `main` gains the peak ratings (ADR 0079), which a partner can ask for.
@@ -147,6 +147,14 @@ Local checkouts are in `/home/bradstricherz/PycharmProjects/OPEN-backend` and it
 ### `diagrams/architecture.svg`
 
 - openpb.org note, both lines and the matching words in `<desc>`: the static public site from the frontend repository on DigitalOcean App Platform. Its organizer list reads the API. Keep each line within the box.
+
+## Pilot rating
+
+On 2026-12-26 the maintainer decided that this site says "pilot rating" where it said "demonstration rating". The term was decided in frontend#911. Every page and the match diagram follow it.
+
+- A pilot rating is not an OPEN rating, and no OPEN rating is live. The name does not mean that the pilot has opened, and no page says that a pilot rating is official, validated, or carries over.
+- The API field stays `demonstration`. The backend and the Privacy Policy keep the old term for now (backend#858, frontend#778). The glossary says so.
+- The status page still says "demonstration rating", so `docs/architecture.md` repeats only its statement that the pilot has not opened.
 
 ## Additions after review
 

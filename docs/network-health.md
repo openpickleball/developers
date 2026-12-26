@@ -19,7 +19,7 @@ The API reports on rating updates at [`/api/v1/status/ratings`](https://api.open
 
 A value is empty (`null`) when there is nothing to report, such as before the first replay.
 
-Every rating behind this status is a demonstration rating. No OPEN rating is live.
+Every rating behind this status is a pilot rating. No OPEN rating is live.
 
 ## Network stats
 
@@ -30,4 +30,4 @@ Every rating behind this status is a demonstration rating. No OPEN rating is liv
 - events and organizers active in the last 30 days
 - approved partner applications
 
-Each count is rounded down to the nearest 10. A count under 10, zero included, is hidden (`null`), so that no number points at one person. The answer also names the last replay and says that the ratings are demonstration ratings.
+Each count is rounded down to the nearest 10. A count under 10, zero included, is hidden (`null`), so that no number points at one person. The answer also names the last replay, and its `demonstration` field is true while the ratings are pilot ratings.

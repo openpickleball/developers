@@ -42,14 +42,15 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 ## Ratings
 
 - **Rating**: a number on the 2.0 to 8.0 scale for one Player in one Rating Format.
+- **Pilot Rating**: a Rating that OPEN shows before any OPEN rating is live. It is not an OPEN rating, and it can change. The backend's records and API and the Privacy Policy call it a demonstration rating (API field `demonstration`).
 - **Rating Format**: singles, doubles, mixed doubles, men's doubles, or women's doubles. Singles and doubles are the official rating formats. The other three are category stats.
 - **RD (rating deviation)**: how uncertain a Rating is. It grows with inactivity and shrinks with play.
 - **Reliability**: a 0 to 100% score shown with every Rating, earned through OPEN matches.
 - **Established**: a Rating with Reliability of at least 60 and at least 3 counted verified matches. A label only.
 - **Network Connectivity**: whether a Player's group of partners and opponents connects to the wider network of players, so their Rating sits on the shared scale.
-- **Rating Card**: a small page that OPEN hosts and a Partner's website can frame, with one Player's demonstration ratings. It shows them only while that Player has linked the Partner Application and lets it read ratings, and only on that application's Card Origins. The visitor needs no OPEN sign-in. It is on `main`, in no release yet, and off until a setting turns it on.
+- **Rating Card**: a small page that OPEN hosts and a Partner's website can frame, with one Player's pilot ratings. It shows them only while that Player has linked the Partner Application and lets it read ratings, and only on that application's Card Origins. The visitor needs no OPEN sign-in. It is on `main`, in no release yet, and off until a setting turns it on.
 - **Card Origin**: a website that a Partner Application lists as a place where its Rating Cards may show. It is on `main`, in no release yet.
-- **Peak Rating**: a Player's highest demonstration rating in one Rating Format right after a counted Match, from the last 12 months or from all time. Only a Replay sets it. It is on `main`, in no release yet.
+- **Peak Rating**: a Player's highest pilot rating in one Rating Format right after a counted Match, from the last 12 months or from all time. Only a Replay sets it. It is on `main`, in no release yet.
 - **Seed**: a Player's starting Rating before any OPEN matches. It is the engine's default in singles and doubles: OPEN takes no rating from another system.
 - **Replay**: rebuilding all Ratings from Seeds and the full Ledger as of a date. It gives the authoritative Ratings.
 - **Replay Info**: the provenance stored with every Replay: as-of date, config version and config fingerprint, parameter set version and parameter fingerprint, and match counts.
