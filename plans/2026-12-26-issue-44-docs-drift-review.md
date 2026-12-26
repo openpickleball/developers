@@ -142,7 +142,7 @@ Local checkouts are in `/home/bradstricherz/PycharmProjects/OPEN-backend` and it
   - Partners: 0159 (proposed, nothing built).
   - Email and notices: 0145.
   - Operations: 0143, 0144, 0152, 0157, 0165 (proposed, nothing built).
-- Read the "Amended by" lines of the records already listed, and change each sentence that is no longer today's answer. Known: 0011 and 0013 (0148), 0031 and 0040 (0149), 0099 (0161 ended it), 0101 and 0106 (0166), 0140 and 0141 (0149), 0032 and 0126 (0154), 0045 (0158).
+- Read the "Amended by" lines of the records already listed, and change each sentence that is no longer today's answer. Known: 0011 and 0013 (0148), 0031 and 0040 (0149), 0099 (0161 ended it), 0101 and 0106 (0166), 0140 and 0141 (0149), 0032 and 0126 (0154), 0045 (0158). Found while editing: 0014 (0151), 0125 (0154), and 0142, which is now Accepted and not a proposal, with nothing built.
 
 ### `diagrams/architecture.svg`
 
