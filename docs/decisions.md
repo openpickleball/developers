@@ -162,7 +162,7 @@ This list matched the backend's `main` on December 26, 2026. The backend's [own 
 - [ADR 0121](https://github.com/openpickleball/backend/blob/main/docs/adr/0121-partner-api-versioning-and-deprecation.md): From the first partner in production, a breaking change to the partner API needs notice, and every change goes in a changelog.
 - [ADR 0123](https://github.com/openpickleball/backend/blob/main/docs/adr/0123-players-aged-13-to-17-in-partner-sharing.md): Partners see players aged 13 to 17 like adults, and those players keep their stricter privacy settings inside OPEN.
 - [ADR 0128](https://github.com/openpickleball/backend/blob/main/docs/adr/0128-approved-apps-submit-matches-directly.md): An app that two moderators approve for it can send matches without an organizer, and its matches wait for the players or a moderator during a trial.
-- [ADR 0142](https://github.com/openpickleball/backend/blob/main/docs/adr/0142-generated-partner-clients.md): OPEN will publish generated Python and TypeScript clients for partners, and nothing in it is built yet.
+- [ADR 0142](https://github.com/openpickleball/backend/blob/main/docs/adr/0142-generated-partner-clients.md): OPEN publishes Python and TypeScript [clients](https://github.com/openpickleball/clients) for partners, generated from the signed API document of each backend release.
 - [ADR 0159](https://github.com/openpickleball/backend/blob/main/docs/adr/0159-mcp-server-access-home-and-license.md): This is a proposal for a read-only server that lets a player's AI assistant read OPEN as that player, and nothing in it is built yet.
 
 ## Webhooks

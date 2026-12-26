@@ -142,7 +142,7 @@ Local checkouts are in `/home/bradstricherz/PycharmProjects/OPEN-backend` and it
   - Partners: 0159 (proposed, nothing built).
   - Email and notices: 0145.
   - Operations: 0143, 0144, 0152, 0157, 0165 (proposed, nothing built).
-- Read the "Amended by" lines of the records already listed, and change each sentence that is no longer today's answer. Known: 0011 and 0013 (0148), 0031 and 0040 (0149), 0099 (0161 ended it), 0101 and 0106 (0166), 0140 and 0141 (0149), 0032 and 0126 (0154), 0045 (0158). Found while editing: 0014 (0151), 0125 (0154), and 0142, which is now Accepted and not a proposal, with nothing built.
+- Read the "Amended by" lines of the records already listed, and change each sentence that is no longer today's answer. Known: 0011 and 0013 (0148), 0031 and 0040 (0149), 0099 (0161 ended it), 0101 and 0106 (0166), 0140 and 0141 (0149), 0032 and 0126 (0154), 0045 (0158). Found while editing: 0014 (0151), 0125 (0154), and 0142, which is now Accepted and not a proposal, with both clients published.
 
 ### `diagrams/architecture.svg`
 
@@ -171,6 +171,7 @@ The plan did not name these. Each fixes a summary that dropped an exception its 
 - `docs/security.md`: any site can still frame the card's older address on `main`, where it shows no rating.
 - `docs/match-to-rating.md`: ADR 0148 also changes when the hold period starts, and rating history keeps reliability numbers from before engine 1.1.0 (ADR 0161).
 - `docs/match-to-rating.md`: the daily task that voids pending matches is not optional. It voids a match still pending after 30 days by default, and no value turns it off (ADR 0013, amended by backend#646). This is true in `v0.2.0` and on `main`.
+- `docs/decisions.md`: the clients of ADR 0142 are published, though the record's own header says that nothing is built. Checked on 2026-12-26: `openpickleball-client` 0.2.0 on PyPI and `@openpickleball/client` 0.2.0 on npm, both from December 22, 2026.
 - `docs/decisions.md`: lines that said "every", "only", or "no longer" too broadly now carry the exception.
 
 ## Risks
