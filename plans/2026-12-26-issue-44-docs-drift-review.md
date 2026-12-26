@@ -6,7 +6,7 @@ Domain skills: none applicable. This is Markdown and one text line in an SVG. Th
 
 Sources, all read on 2026-12-26: backend `origin/main` `1d83a1f0` and tag `v0.2.0` (the latest release, 2026-12-19), engine tag `v1.1.0` (`origin/main` `1595cf8`), frontend `origin/main` `09fc1c4f`, the `status`, `partner-docs`, and `rating-spec` repositories, the roadmap, the live OpenAPI document, and the published Privacy Policy (version 31).
 
-Local checkouts are in `/home/bradstricherz/PycharmProjects/OPEN-backend` and its siblings. They are on other branches: read with `git show origin/main:<path>` or `git show v0.2.0:<path>`, and change nothing there.
+Local checkouts are next to this repository, as `CLAUDE.md` describes. They are on other branches: read with `git show origin/main:<path>` or `git show v0.2.0:<path>`, and change nothing there.
 
 ## Acceptance criteria
 
