@@ -29,7 +29,7 @@ Each repository picks its own tools. This page lists them and gives the reason, 
 | Language | Python 3.11 or later | The backend imports it in-process ([ADR 0001](https://github.com/openpickleball/backend/blob/main/docs/adr/0001-django.md)). |
 | Dependencies | None at runtime | Plain Python, built with hatchling. |
 | Tooling | pytest, ruff, mypy | Tests, lint, and types. |
-| Releases | On PyPI as [`openpickleball-engine`](https://pypi.org/project/openpickleball-engine/), version 1.0.0. Its outputs are not OPEN ratings. | Each tagged release publishes to TestPyPI, then to PyPI after approval. Install with `pip install openpickleball-engine`. The backend pins one exact version from PyPI ([ADR 0095](https://github.com/openpickleball/backend/blob/main/docs/adr/0095-install-the-engine-from-pypi.md)). See [releasing](https://github.com/openpickleball/engine/blob/main/docs/releasing.md). |
+| Releases | On PyPI as [`openpickleball-engine`](https://pypi.org/project/openpickleball-engine/), version 1.1.0. Its outputs are not OPEN ratings. | Each tagged release publishes to TestPyPI, then to PyPI after approval. Install with `pip install openpickleball-engine`. The backend pins one exact version from PyPI ([ADR 0095](https://github.com/openpickleball/backend/blob/main/docs/adr/0095-install-the-engine-from-pypi.md)). See [releasing](https://github.com/openpickleball/engine/blob/main/docs/releasing.md). |
 
 ## Frontend
 
