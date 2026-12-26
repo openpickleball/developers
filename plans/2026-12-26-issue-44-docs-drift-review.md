@@ -148,6 +148,16 @@ Local checkouts are in `/home/bradstricherz/PycharmProjects/OPEN-backend` and it
 
 - openpb.org note, both lines and the matching words in `<desc>`: the static public site from the frontend repository on DigitalOcean App Platform. Its organizer list reads the API. Keep each line within the box.
 
+## Additions after review
+
+The plan did not name these. Each fixes a summary that dropped an exception its source states.
+
+- `docs/privacy.md`: hiding a gender division does not always keep it secret (ADR 0156, Privacy Policy version 31), and someone who checks an age often could work out the birth month and year (the policy). A loaded or saved card can show for a while after the app is removed (ADR 0149). The reset before the pilot also erases audit events (the policy, ADR 0152).
+- `docs/security.md`: the sentence that called parts of the threat model out of date is gone. The threat model is dated December 21, 2026 and says that the pilot is not open.
+- `docs/security.md`: any site can still frame the card's older address on `main`, where it shows no rating.
+- `docs/match-to-rating.md`: ADR 0148 also changes when the hold period starts, and rating history keeps reliability numbers from before engine 1.1.0 (ADR 0161).
+- `docs/decisions.md`: lines that said "every", "only", or "no longer" too broadly now carry the exception.
+
 ## Risks
 
 - Saying that something is live when it is only on `main`. Criteria 2 and 3, and the review checks each marker against the `v0.2.0` tag.

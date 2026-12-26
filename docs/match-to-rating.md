@@ -66,11 +66,12 @@ The hold can end in these ways:
 - Either match is voided.
 - The hold period ends, after 14 days by default, and the earlier match is confirmed. The newer match is then voided. If the earlier match is still pending or disputed, the hold continues.
 
-On `main`, in no release yet, [ADR 0148](https://github.com/openpickleball/backend/blob/main/docs/adr/0148-repeat-matches-on-one-day.md) changes three things:
+On `main`, in no release yet, [ADR 0148](https://github.com/openpickleball/backend/blob/main/docs/adr/0148-repeat-matches-on-one-day.md) changes four things:
 
-- One sender can say that two matches of the same teams on one day are two, and then both can count. An application sends two external ids. An organizer lists both in its results file. A player names the earlier report, but cannot name a match from an organizer or application.
+- One sender can say that two matches of the same teams on one day are two, and then both can count. An application sends two external ids. An organizer lists both in its results file, with a match number for each when the scores are the same. A player names the earlier report, but cannot name a match from an organizer or application.
 - A player's report that is not confirmed usually no longer stops a match from an organizer or application. That match is recorded beside the report and counts. If the report is confirmed later with the same scores, only the recorded match counts. If it is confirmed with other scores, both are held.
-- A hold also ends when one sender has sent both matches.
+- Between a player's report and such a match with other scores, the hold period starts when the report is confirmed. A report beside such a match that nobody has confirmed is no longer voided at the end of the hold period. Like any pending match, it is voided if nobody confirms it in time.
+- A hold can also end when one sender has sent both matches.
 
 None of this ends a hold with a disputed match.
 
@@ -165,7 +166,7 @@ Reliability is a score from 0 to 100, earned only from OPEN matches. It combines
 
 A rating is **established** when its reliability is at least 60 and the player has at least 3 counted verified matches: tournament, league, or recreational verified. Those come from an Event an Organizer runs, or from an application that two moderators approved to submit directly. Self-reported matches can raise reliability, but they never count toward that minimum. The engine reports whether a rating is established with every player summary, so a rating that is not established can be labeled as such. Both thresholds are labels: they change no rating. See [Established](https://github.com/openpickleball/engine/blob/main/docs/behavior.md#established).
 
-Engine 1.1.0 also keeps the reliability number itself below 60 until a player has the minimum verified matches ([engine#164](https://github.com/openpickleball/engine/issues/164)). The backend's `main` runs 1.1.0 ([ADR 0161](https://github.com/openpickleball/backend/blob/main/docs/adr/0161-adopt-engine-1-1-0.md)). The latest release runs 1.0.0, which does not have this cap. There, a player with only self-reported matches can show 60 or more, but is never established. A value stored before the change can still show the older number until the next replay.
+Engine 1.1.0 also keeps the reliability number itself below 60 until a player has the minimum verified matches ([engine#164](https://github.com/openpickleball/engine/issues/164)). The backend's `main` runs 1.1.0 ([ADR 0161](https://github.com/openpickleball/backend/blob/main/docs/adr/0161-adopt-engine-1-1-0.md)). The latest release runs 1.0.0, which does not have this cap. There, a player with only self-reported matches can show 60 or more, but is never established. The next replay corrects current ratings stored before the change. Rating history is never changed, so the history, a player's recaps, and their data export can still show the older number.
 
 ## Evaluation
 
@@ -211,6 +212,6 @@ Moderators see each Organizer's flag counts today. OPEN never applies an automat
 The guards above do not stop every way to game a rating. The engine README's [Known limitations](https://github.com/openpickleball/engine/blob/main/README.md#known-limitations) lists what the engine does not catch, found by simulating leagues of invented players. Reliability flags none of them.
 
 - **Regular partners end up with the same rating.** Two players who always play together get the same updates, so the engine cannot tell who carries whom.
-- **Losing on purpose is not detected.** A thrown match lowers the rating, and nothing in the rating's uncertainty or reliability shows it. Peak ratings limit what a player gains from it, but do not detect it.
+- **Losing on purpose is not detected.** A thrown match lowers the rating, and nothing in the rating's uncertainty or reliability shows it. Peak ratings, on `main`, in no release yet, limit what a player gains from it only where an organizer uses them, and they do not detect it.
 - **Made-up league matches between colluding accounts count without limit.** What stands in the way is Organizer verification or, for an application that submits directly, approval by two moderators and a trial. During the application's trial, a player on each team must confirm each such match, or a moderator may release it. After the trial, only a few matches still wait for their players (see [Confirmation and dispute](#5-confirmation-and-dispute)). For self-reported matches, the repeat rule shrinks the gain but does not remove it.
 - **A closed group can be labeled established.** The connectivity cap meant for this is off in `Config()` and in `v1` (see [Closed groups](#closed-groups)).

@@ -17,7 +17,7 @@ Players sign in with an email address and a password, and must verify the addres
 
 The breach check sends an outside service only the first five characters of the password's SHA-1 hash, never the password.
 
-On `main`, in no release yet, a player can also sign up or sign in with Google ([ADR 0151](https://github.com/openpickleball/backend/blob/main/docs/adr/0151-social-login-shared-setup.md)). This is off by default in the code, and the production settings on `main` turn it on. A Google sign-in reaches only to the OPEN account that their Google account is already connected to. It never finds an account by a matching email address.
+On `main`, in no release yet, a player can also sign up or sign in with Google ([ADR 0151](https://github.com/openpickleball/backend/blob/main/docs/adr/0151-social-login-shared-setup.md)). This is off by default in the code, and the production settings on `main` turn it on. Signing in with Google opens only the OPEN account that the Google account is connected to. OPEN never picks an account because its email address matches.
 
 Players can add two-factor authentication with an authenticator app and recovery codes ([ADR 0043](https://github.com/openpickleball/backend/blob/main/docs/adr/0043-mfa-totp-and-recovery-codes.md)), or use a passkey ([ADR 0056](https://github.com/openpickleball/backend/blob/main/docs/adr/0056-passkeys.md)). Two-factor authentication is required for:
 
@@ -63,7 +63,7 @@ The trigger has a limit. Someone who controls the database as its owner or as a 
 These protections cover the backend's own responses ([ADR 0040](https://github.com/openpickleball/backend/blob/main/docs/adr/0040-security-headers-and-cookies.md)):
 
 - A Content Security Policy limits scripts, styles, and connections to the backend's own origin, and allows no inline script.
-- No other site can put a backend page in a frame, except the rating card. On `main`, in no release yet, only the websites that the card's application registered may frame it ([ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md)). In the latest release, any site may frame the older card ([ADR 0140](https://github.com/openpickleball/backend/blob/main/docs/adr/0140-public-rating-card.md)). Both cards show demonstration ratings, and have no form, script, or sign-in to misuse.
+- No other site can put a backend page in a frame, except the rating card. On `main`, in no release yet, only the websites that the card's application registered may frame it ([ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md)). Any site may frame the older card ([ADR 0140](https://github.com/openpickleball/backend/blob/main/docs/adr/0140-public-rating-card.md)). It shows demonstration ratings in the latest release, and no rating on `main`. Neither card has a form, script, or sign-in to misuse.
 - Session cookies use the `__Host-` prefix, so the browser sends them only to the host that set them.
 
 The web app is a separate static site with its own policy.
@@ -99,4 +99,4 @@ The exact limits behind these defenses are left out of this page on purpose.
 
 ## Known gaps
 
-The [threat model](https://github.com/openpickleball/.github/blob/main/docs/security/threat-model.md) lists what OPEN protects, the attacks we expect, the controls in place, and the gaps we know about. Parts of it were written before the pilot and are out of date.
+The [threat model](https://github.com/openpickleball/.github/blob/main/docs/security/threat-model.md) lists what OPEN protects, the attacks we expect, the controls in place, and the gaps we know about.

@@ -14,7 +14,7 @@ OPEN collects a field only when a feature needs it ([ADR 0009](https://github.co
 | Password | Signing in | Nobody. Only a salted hash is stored. |
 | First and last name | Identity checks, organizer verification, and building the display name | The player, and staff through an audited reveal |
 | Display name | Telling players apart | Every signed-in player |
-| Birth year and month | The age rule, age groups, and age divisions | The player, and staff through an audited reveal. Others, and an app the player allows, can see at most the age in years, never the year or month ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)). |
+| Birth year and month | The age rule, age groups, and age divisions | The player, and staff through an audited reveal. Others, and an app the player allows, can see at most the age in years ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)). OPEN never shows them the year or month, but someone who checks the age often could work them out. |
 | Gender division (men's or women's) | The doubles formats, and checking which events a player can enter | The player, staff through an audited reveal, signed-in players if the player's setting allows it, and an app the player allows ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)). |
 | City and region (optional) | Telling apart players with the same name, and finding players nearby | The player, staff, moderators, and signed-in players if the player's setting allows it |
 | Home club (optional) | Showing where a player plays | The player, and signed-in players if the player's setting allows it |
@@ -22,9 +22,11 @@ OPEN collects a field only when a feature needs it ([ADR 0009](https://github.co
 | Demonstration ratings and their history | Showing how the rating method works | Every signed-in player, for singles and doubles |
 | Sign-in sessions, with IP address and browser | Letting a player see and end their sessions | The player |
 
+Hiding a gender division does not always keep it secret. Others can sometimes work it out from a doubles match and the rating changes they can see ([ADR 0156](https://github.com/openpickleball/backend/blob/main/docs/adr/0156-rating-change-on-a-players-match-list.md)). This is also true for players aged 13 to 17.
+
 OPEN never asks for a full birthdate. A player's profile, matches, and ratings are never shown to someone who is not signed in, with one exception: a rating card.
 
-On `main`, in no release yet, an app that a player has linked and allowed to read their ratings can show that player's card on the websites the app registered ([ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md)). The app decides who sees the card, and they need no OPEN sign-in. The card shows the OPEN Code and the singles and doubles demonstration ratings, never a name. Players aged 13 to 17 are included. The player has no setting for the card: removing the app stops it. The card is off until a setting turns it on, and the Privacy Policy describes it.
+On `main`, in no release yet, an app that a player has linked and allowed to read their ratings can show that player's card on the websites the app registered ([ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md)). The app decides who sees the card, and they need no OPEN sign-in. The card shows the OPEN Code and the singles and doubles demonstration ratings, never a name. Players aged 13 to 17 are included. The player has no setting for the card: removing the app stops it, though a page that is already open, or a copy the browser saved, may still show it for a while. The card is off until a setting turns it on, and the Privacy Policy describes it.
 
 The latest release still has an older card ([ADR 0140](https://github.com/openpickleball/backend/blob/main/docs/adr/0140-public-rating-card.md)). An adult turns it on through the API, and then anyone can see it. The Privacy Policy does not describe that one.
 
@@ -60,7 +62,7 @@ No partner application sends results yet, and the Privacy Policy says that OPEN 
 
 It never returns a name, email address, birth year or month, city, or picture. If a player is not available, the answer is the same as for a code that does not exist.
 
-An age and a gender division have one path. With Log in with OPEN, a player can let an app read both, to check which events the player can enter ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)). The app needs that player's own permission, and then reads both whatever the player's privacy settings say. This covers players aged 13 to 17 too, and the Privacy Policy describes it.
+An age and a gender division have one path. With Log in with OPEN, a player can let an app read both, to check which events the player can enter ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)). The app needs that player's own permission, and then reads both whatever the player's privacy settings say. An app that checks the age often could work out the birth month and year. This covers players aged 13 to 17 too, and the Privacy Policy describes it.
 
 On `main`, in no release yet, an app that a player has linked and allowed to read their ratings can also show their rating card on the websites it registered. [What OPEN collects](#what-open-collects) says what the card shows and how it stops.
 
@@ -77,7 +79,7 @@ OPEN keeps personal data while the account exists, and does not delete accounts 
 - A results file that an organizer uploads holds players' names and OPEN Codes. Nobody can open the raw file through OPEN. It is emptied when processing ends, or after about three days if processing never finishes.
 - Deleted data ages out of backups within 30 days.
 
-Audit events are kept for good. What OPEN writes in them never holds a player's name, email address, or age. A reason that a person typed, such as for voiding a match, stays as they typed it.
+Audit events are kept for good, except that one reset before the pilot opens erases everything recorded before it. What OPEN writes in them never holds a player's name, email address, or age. A reason that a person typed, such as for voiding a match, stays as they typed it.
 
 ## Getting a copy
 
