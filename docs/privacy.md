@@ -22,7 +22,7 @@ OPEN collects a field only when a feature needs it ([ADR 0009](https://github.co
 | Demonstration ratings and their history | Showing how the rating method works | Every signed-in player, for singles and doubles |
 | Sign-in sessions, with IP address and browser | Letting a player see and end their sessions | The player |
 
-Hiding a gender division does not always keep it secret. Others can sometimes work it out from a doubles match and the rating changes they can see ([ADR 0156](https://github.com/openpickleball/backend/blob/main/docs/adr/0156-rating-change-on-a-players-match-list.md)). This is also true for players aged 13 to 17.
+Hiding a gender division does not always keep it secret. The players in a doubles match can sometimes work it out from their own rating history. On `main`, in no release yet, others sometimes can too, from the rating changes they can see on a match ([ADR 0156](https://github.com/openpickleball/backend/blob/main/docs/adr/0156-rating-change-on-a-players-match-list.md)). All of this is also true for players aged 13 to 17.
 
 OPEN never asks for a full birthdate. A player's profile, matches, and ratings are never shown to someone who is not signed in, with one exception: a rating card.
 

@@ -156,6 +156,7 @@ The plan did not name these. Each fixes a summary that dropped an exception its 
 - `docs/security.md`: the sentence that called parts of the threat model out of date is gone. The threat model is dated December 21, 2026 and says that the pilot is not open.
 - `docs/security.md`: any site can still frame the card's older address on `main`, where it shows no rating.
 - `docs/match-to-rating.md`: ADR 0148 also changes when the hold period starts, and rating history keeps reliability numbers from before engine 1.1.0 (ADR 0161).
+- `docs/match-to-rating.md`: the daily task that voids pending matches is not optional. It voids a match still pending after 30 days by default, and no value turns it off (ADR 0013, amended by backend#646). This is true in `v0.2.0` and on `main`.
 - `docs/decisions.md`: lines that said "every", "only", or "no longer" too broadly now carry the exception.
 
 ## Risks
@@ -171,7 +172,7 @@ Not done: the backend's or the frontend's own docs, `docs/contributing.md` (no d
 ## Proof
 
 - Criteria 1 to 5 and 7 to 10: review against the sources above.
-- Criterion 2: `git grep -n 'in no release yet' docs` lists only the card, peaks, network stats, ADR 0148, predictions, simulations, performance stats, insights, and Sign in with Google.
+- Criterion 2: `git grep -n 'in no release yet' docs` lists only the card, peaks, network stats, ADR 0148, predictions, simulations, performance stats, insights, Sign in with Google, and others working out a gender division from the rating changes on a match (ADR 0156).
 - Criterion 3: `git grep -n '1\.0\.0' docs` lists only sentences about the latest backend release.
 - Criterion 6: the set of ADR numbers on the page equals the set of files in the backend's `docs/adr/`. `tests/test_public_pages.py` checks links, order, and repeats.
 - Criterion 7: `gh issue view` on each issue a page links as Planned says OPEN.

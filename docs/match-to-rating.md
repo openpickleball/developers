@@ -70,7 +70,7 @@ On `main`, in no release yet, [ADR 0148](https://github.com/openpickleball/backe
 
 - One sender can say that two matches of the same teams on one day are two, and then both can count. An application sends two external ids. An organizer lists both in its results file, with a match number for each when the scores are the same. A player names the earlier report, but cannot name a match from an organizer or application.
 - A player's report that is not confirmed usually no longer stops a match from an organizer or application. That match is recorded beside the report and counts. If the report is confirmed later with the same scores, only the recorded match counts. If it is confirmed with other scores, both are held.
-- Between a player's report and such a match with other scores, the hold period starts when the report is confirmed. A report beside such a match that nobody has confirmed is no longer voided at the end of the hold period. Like any pending match, it is voided if nobody confirms it in time.
+- Between a player's report and such a match with other scores, the hold period starts when the report is confirmed. A report with other scores that nobody has confirmed is no longer voided at the end of the hold period. Like any pending match, it is voided if nobody confirms it in time.
 - A hold can also end when one sender has sent both matches.
 
 None of this ends a hold with a disputed match.
@@ -97,7 +97,7 @@ A player may dispute a match once, and may withdraw the dispute. A disputed matc
 
 A player can also dispute a void made by a member of the Event's Organizer, for 30 days after it, unless the void settled an earlier dispute. The voided match stays voided, whatever the outcome. The Organizer either upholds the void or brings the result back as a new match. If nobody settles the dispute, the void stands ([ADR 0131](https://github.com/openpickleball/backend/blob/main/docs/adr/0131-players-dispute-an-organizers-void.md)).
 
-Moderators do not settle disputes ([ADR 0034](https://github.com/openpickleball/backend/blob/main/docs/adr/0034-lowest-level-resolution.md)). An optional daily task voids pending matches older than a set number of days. See [ADR 0013](https://github.com/openpickleball/backend/blob/main/docs/adr/0013-match-confirmation-and-changes.md) and [ADR 0015](https://github.com/openpickleball/backend/blob/main/docs/adr/0015-first-party-match-endpoints.md).
+Moderators do not settle disputes ([ADR 0034](https://github.com/openpickleball/backend/blob/main/docs/adr/0034-lowest-level-resolution.md)). A daily task voids a match that is still pending after 30 days by default, and no setting turns this off. See [ADR 0013](https://github.com/openpickleball/backend/blob/main/docs/adr/0013-match-confirmation-and-changes.md) and [ADR 0015](https://github.com/openpickleball/backend/blob/main/docs/adr/0015-first-party-match-endpoints.md).
 
 ## 6. The append-only ledger and corrections
 
