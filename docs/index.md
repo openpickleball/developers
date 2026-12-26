@@ -14,7 +14,7 @@ What exists today:
 - The **engine** computes and replays ratings as a Python package. Version 1.1.0 is [on PyPI](https://pypi.org/project/openpickleball-engine/): install it with `pip install openpickleball-engine`, and load the published parameter set `v1` with `Config.published("v1")`. `v1` is not shown to predict better than the `Config()` defaults, which remain placeholders. Its outputs are still not OPEN ratings.
 - The **frontend** is two sites: the public site at [openpb.org](https://openpb.org), with a home page, the Terms of Service, the Privacy Policy, and a [list of organizers](https://openpb.org/organizers), and the web app at [app.openpb.org](https://app.openpb.org).
 
-Testing the engine on real match results in shadow mode, so that no one relies on its ratings yet, is a current priority on the roadmap. The [roadmap](https://github.com/openpickleball/.github/blob/main/ROADMAP.md) lists what must happen before ratings go live, including a seated governing board and published validation results.
+OPEN plans a small pilot, in which a few real leagues and partner platforms will send in real match results. OPEN will use them to test and improve the engine. The [pilot notice](https://github.com/openpickleball/.github/blob/main/PILOT.md) explains it. The [roadmap](https://github.com/openpickleball/.github/blob/main/ROADMAP.md) lists what must happen before ratings go live, including a seated governing board and published validation results.
 
 ## Players never pay
 

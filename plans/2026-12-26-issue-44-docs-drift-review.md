@@ -156,6 +156,12 @@ On 2026-12-26 the maintainer decided that this site says "pilot rating" where it
 - The API field stays `demonstration`. The backend and the Privacy Policy keep the old term for now (backend#858, frontend#778). The glossary says so.
 - The status page still says "demonstration rating", so `docs/architecture.md` repeats only its statement that the pilot has not opened.
 
+## Pilot, not shadow mode
+
+On 2026-12-26 the maintainer decided that there is no shadow mode: OPEN will run a pilot. Home, How a match becomes a rating, and the glossary now describe the pilot and link the pilot notice (`PILOT.md` in the `.github` repository). The roadmap does not mention the pilot, so no page credits it to the roadmap.
+
+Out of scope: `ROADMAP.md`, the organization's `profile/README.md`, and the backend's `CONTEXT.md` still say shadow mode.
+
 ## Additions after review
 
 The plan did not name these. Each fixes a summary that dropped an exception its source states.
@@ -185,6 +191,7 @@ Not done: the backend's or the frontend's own docs, `docs/contributing.md` (no d
 - Criterion 6: the set of ADR numbers on the page equals the set of files in the backend's `docs/adr/`. `tests/test_public_pages.py` checks links, order, and repeats.
 - Criterion 7: `gh issue view` on each issue a page links as Planned says OPEN.
 - Criterion 8: `git grep -n 'in a pilot' docs` prints nothing.
+- No shadow mode: `git grep -n -i shadow docs diagrams overrides` prints nothing.
 - Criterion 11: the gate, and `curl` on each added external link.
 - Live drive: serve the site and open every changed page, in light and dark mode, at desktop and phone width, with the changed diagram.
 
