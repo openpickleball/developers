@@ -115,7 +115,8 @@ Local checkouts are in `/home/bradstricherz/PycharmProjects/OPEN-backend` and it
 - Drop the markers for ages, eligibility, and the "Deleted player" label. A player who deleted their account shows as "Deleted player" to everyone.
 - Line 25 and the card paragraph under "What partners see": rewrite to ADR 0149. A profile and matches need sign-in. One exception, on `main`, in no release yet, and off until a setting turns it on: an app that a player has linked and allowed to read their ratings can show their rating card on the sites it registered. The app decides who sees it, and they need no OPEN sign-in. It shows the OPEN Code and singles and doubles demonstration ratings, never a name. Players aged 13 to 17 are included. There is no setting for the player: removing the app stops the card. The Privacy Policy describes it. The latest release still has the older card, which an adult turns on through the API and which the policy does not describe.
 - Organizer listing: the list is live at openpb.org/organizers. Drop "not built yet".
-- Check every other sentence that cites the policy against version 31, and fix only what is wrong.
+- Check every other sentence that cites the policy against version 31, and fix only what is wrong. Version 31 is published and takes effect on January 30, 2027, so the page says that and drops "in effect". It also says that an audit event keeps a reason a person typed, so the sentence on audit events changes.
+- The list of what partners get on `main` gains the peak ratings (ADR 0079), which a partner can ask for.
 
 ### `docs/security.md`
 
