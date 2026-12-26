@@ -4,7 +4,7 @@ Two public sources show how OPEN is doing right now. Neither needs an account.
 
 ## Status page
 
-[status.openpb.org](https://status.openpb.org) shows whether each public part of OPEN is up, degraded, or down: the API, rating updates, the web app, the partner docs, and this site. It also shows response times, past uptime, incidents, and planned maintenance ([ADR 0112](https://github.com/openpickleball/backend/blob/main/docs/adr/0112-public-status-page-and-internal-monitoring.md)).
+[status.openpb.org](https://status.openpb.org) shows whether each public part of OPEN is up, degraded, or down: the API, rating updates, email, webhooks, the web app, the partner docs, and this site. It also shows response times, past uptime, incidents, and planned maintenance ([ADR 0112](https://github.com/openpickleball/backend/blob/main/docs/adr/0112-public-status-page-and-internal-monitoring.md)).
 
 The page runs outside OPEN's hosting. [Operations](operations.md#status-page) says more about how it works.
 
@@ -23,4 +23,11 @@ Every rating behind this status is a demonstration rating. No OPEN rating is liv
 
 ## Network stats
 
-**Planned** in [backend#580](https://github.com/openpickleball/backend/issues/580). OPEN will publish totals for the whole network: matches, rated players, active organizers, and partners. The totals will be rounded, and a small count will be hidden so that no number points at one person.
+**Implemented** on the backend's `main`, in no release yet ([ADR 0143](https://github.com/openpickleball/backend/blob/main/docs/adr/0143-public-network-stats.md)). `/api/v1/status/network` gives totals for all of OPEN, without sign-in:
+
+- matches that count toward ratings, and how many of them were played in the last 30 days
+- players with a singles rating, and players with a doubles rating
+- events and organizers active in the last 30 days
+- approved partner applications
+
+Each count is rounded down to the nearest 10. A count under 10, zero included, is hidden (`null`), so that no number points at one person. The answer also names the last replay and says that the ratings are demonstration ratings.
