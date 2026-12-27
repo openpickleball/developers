@@ -48,7 +48,7 @@ The latest release still has an older card at `/embed/v1/players/{code}/card` ([
 
 The live API can be a release behind `main`. Its [OpenAPI document](https://api.openpb.org/api/v1/openapi.json) lists what it serves now.
 
-The linked-app rating card, peak ratings, network stats, and a player's own insights are on `main`, in no release yet.
+The linked-app rating card, peak ratings, and a player's own insights are on `main`, in no release yet.
 
 The backend's [webhooks guide](https://github.com/openpickleball/backend/blob/main/docs/partners/webhooks.md) explains how to register an endpoint and check an event's signature.
 

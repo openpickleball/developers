@@ -23,11 +23,16 @@ Every rating behind this status is a pilot rating. No OPEN rating is live.
 
 ## Network stats
 
-**Implemented** on the backend's `main`, in no release yet ([ADR 0143](https://github.com/openpickleball/backend/blob/main/docs/adr/0143-public-network-stats.md)). `/api/v1/status/network` gives totals for all of OPEN, without sign-in:
+The API gives totals for all of OPEN at [`/api/v1/status/network`](https://api.openpb.org/api/v1/status/network) ([ADR 0143](https://github.com/openpickleball/backend/blob/main/docs/adr/0143-public-network-stats.md)). The answer is JSON, and it counts:
 
 - matches that count toward ratings, and how many of them were played in the last 30 days
 - players with a singles rating, and players with a doubles rating
 - events and organizers active in the last 30 days
 - approved partner applications
 
-Each count is rounded down to the nearest 10. A count under 10, zero included, is hidden (`null`), so that no number points at one person. The answer also names the last replay, and its `demonstration` field is true while the ratings are pilot ratings.
+How to read the answer:
+
+- **A hidden count.** When `count` is `null` and `below_threshold` is `true`, the number is fewer than 10. It can be zero. OPEN hides small counts so that no number points at one person.
+- **A rounded count.** Every other count is rounded down to the nearest 10, so 19 is shown as 10.
+- **The last replay.** Its date, config version, and config fingerprint say which rules it used to rebuild the ratings. All three are `null` before the first replay. See [Replay with provenance](match-to-rating.md#10-replay-with-provenance).
+- **Pilot ratings.** `demonstration` is `true` while no OPEN rating is live.
