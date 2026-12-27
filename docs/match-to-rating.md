@@ -58,15 +58,17 @@ A match played more than 30 days before OPEN receives it is also refused, with t
 
 **Implemented** in the backend.
 
-Each match gets a fingerprint of its teams, date, and scores. An exact duplicate of a match that is not voided is refused with a 409, and so is a partner's repeated external id. There is an exception: an Event submission that repeats a player's pending match can confirm it instead. An application's match never confirms a player's report (see [Confirmation and dispute](#5-confirmation-and-dispute)). A near duplicate (same teams and date, other scores) is saved but flagged, and the flag holds both matches from counting.
+Each match gets a fingerprint of its teams, date, and scores. An exact duplicate of a match that is not voided is usually refused with a 409. A near duplicate (same teams and date, other scores) is usually saved with a flag that holds both matches from counting. The rules from ADR 0148 below say when a repeat is treated differently.
 
-The hold can end in these ways:
+A partner's repeated external id is refused with a 409 too. An Event submission that repeats a player's pending match can confirm that match instead of being refused. An application's match never confirms a player's report (see [Confirmation and dispute](#5-confirmation-and-dispute)).
+
+A hold can end in these ways:
 
 - Both matches are vouched for. The Organizer vouches for an Event match. A player on each team vouches for a self-reported match, a match an application sent with no Event, or a match recorded during its Organizer's trial (see [Confirmation and dispute](#5-confirmation-and-dispute)). While an Organizer is in its trial, nobody can vouch for its other Event matches. An application that has finished its own trial also vouches for a match it sent with no Event, unless that match had to wait for its players.
 - Either match is voided.
-- The hold period ends, after 14 days by default, and the earlier match is confirmed. The newer match is then voided. If the earlier match is still pending or disputed, the hold continues.
+- The hold period ends, after 14 days by default, and the earlier match is confirmed. The newer match is then usually voided. If the earlier match is still pending or disputed, the hold continues.
 
-[ADR 0148](https://github.com/openpickleball/backend/blob/main/docs/adr/0148-repeat-matches-on-one-day.md) sets four rules for repeat matches:
+The rules above are the usual case. [ADR 0148](https://github.com/openpickleball/backend/blob/main/docs/adr/0148-repeat-matches-on-one-day.md) makes exceptions to them and adds to them:
 
 - One sender can say that two matches of the same teams on one day are two, and then both can count. An application sends two external ids. An organizer lists both in its results file, with a match number for each when the scores are the same. A player names the earlier report, but cannot name a match from an organizer or application.
 - A player's report that is not confirmed usually does not stop a match from an organizer or application. That match is recorded beside the report and counts. If the report is confirmed later with the same scores, only the recorded match counts. If it is confirmed with other scores, both are held.
