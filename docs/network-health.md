@@ -1,6 +1,6 @@
 # Network health
 
-Two public sources show how OPEN is doing right now. Neither needs an account.
+Three public sources show how OPEN is doing right now: the status page, the rating status, and the network stats. None of them needs an account.
 
 ## Status page
 
