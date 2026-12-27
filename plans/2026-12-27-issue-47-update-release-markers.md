@@ -36,7 +36,7 @@ Line numbers are from `origin/main` at caf3189. Change only the sentences named 
 
 - 61: replace "In the latest release, so can an application ... On `main`, in no release yet, an application's match never confirms a player's report" with "An application's match never confirms a player's report". Keep the link to Confirmation and dispute.
 - 69: the lead-in becomes "[ADR 0148](same link) sets four rules for repeat matches:". In the bullets under it, "usually no longer stops" becomes "usually does not stop", and "is no longer voided" becomes "is not voided". Change nothing else in them.
-- 88: replace the two sentences from "In the latest release, an application" to the ADR 0148 link with: "No application can confirm one: its match is recorded as its own, beside the report. Only a single match that an Organizer's member adds confirms a report ([ADR 0148](same link))."
+- 88: replace the two sentences from "In the latest release, an application" to the ADR 0148 link with: "No application can confirm one: its match is recorded as its own, beside the report. Of the matches that Organizers and applications send, only a single one that an Organizer's member adds confirms a report ([ADR 0148](same link))." Changed while implementing: "only a single match" alone read as if players could not confirm a report.
 - 131: the last sentence becomes "Both are off by default, and neither is on in production yet."
 - 151: drop both markers. After "The card is off until a setting turns it on" add ", and it is not on in production yet". Delete the sentence about the older card.
 - 169: replace the three sentences from "The backend's `main` runs 1.1.0" to "but is never established." with: "The backend runs 1.1.0 ([ADR 0161](same link)). It ran 1.0.0 before, which does not have this cap: a player with only self-reported matches could show 60 or more, but was never established." Keep the rest of the paragraph. It explains the older numbers.
@@ -49,7 +49,7 @@ Line numbers are from `origin/main` at caf3189. Change only the sentences named 
 - 29: drop the marker. "The card is off until a setting turns it on, and the Privacy Policy describes it." becomes "The card is off until a setting turns it on, and it is not on in production yet. The Privacy Policy describes it."
 - 31: delete the paragraph and one blank line beside it.
 - 59: delete ", on `main`, in no release yet".
-- 67: drop the marker.
+- 67: drop the marker. After the first sentence add: "The card is not on in production yet." Added while implementing: without the marker, the paragraph read as if apps can show the card today.
 
 ### docs/security.md
 

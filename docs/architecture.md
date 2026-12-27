@@ -42,13 +42,11 @@ What the API on the backend's `main` serves:
 - Club tools, including the grants that let an organizer or a partner application name the club.
 - Partner match, rating, and webhook operations.
 
-The backend also serves a rating card of pilot ratings at `/embed/v2/cards/{token}`, outside `/api/v1/` ([ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md)). An application's server asks OPEN for a signed address. The card shows a player's ratings only while that player has linked the application and lets it read ratings, and browsers show it only on the websites the application registered. Players aged 13 to 17 are included. The card is on `main`, in no release yet, and off until a setting turns it on.
+The backend also serves a rating card of pilot ratings at `/embed/v2/cards/{token}`, outside `/api/v1/` ([ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md)). An application's server asks OPEN for a signed address. The card shows a player's ratings only while that player has linked the application and lets it read ratings, and browsers show it only on the websites the application registered. Players aged 13 to 17 are included. The card is off until a setting turns it on. It is not on in production yet, so there every card says "Rating not available".
 
-The latest release still has an older card at `/embed/v1/players/{code}/card` ([ADR 0140](https://github.com/openpickleball/backend/blob/main/docs/adr/0140-public-rating-card.md)). It shows an adult's pilot ratings to anyone, but only if that player turned it on. On `main`, that address shows no rating.
+The first version of the card, at `/embed/v1/players/{code}/card` ([ADR 0140](https://github.com/openpickleball/backend/blob/main/docs/adr/0140-public-rating-card.md)), shows no rating to anyone.
 
 The live API can be a release behind `main`. Its [OpenAPI document](https://api.openpb.org/api/v1/openapi.json) lists what it serves now.
-
-The linked-app rating card, peak ratings, and a player's own insights are on `main`, in no release yet.
 
 The backend's [webhooks guide](https://github.com/openpickleball/backend/blob/main/docs/partners/webhooks.md) explains how to register an endpoint and check an event's signature.
 
@@ -56,7 +54,7 @@ The backend's [webhooks guide](https://github.com/openpickleball/backend/blob/ma
 
 Repository: [openpickleball/engine](https://github.com/openpickleball/engine).
 
-The reference rating engine, a Python package (`openpickleball-engine`, imported as `open_engine`) with no runtime dependencies. It records matches live and rebuilds ratings with a deterministic replay of the ledger. The backend imports it in-process, so live updates and replays run the same code ([ADR 0001](https://github.com/openpickleball/backend/blob/main/docs/adr/0001-django.md)). The backend pins one exact version from PyPI ([ADR 0095](https://github.com/openpickleball/backend/blob/main/docs/adr/0095-install-the-engine-from-pypi.md)) and loads the engine's published parameter set `v1`. The backend's `main` pins 1.1.0 ([ADR 0161](https://github.com/openpickleball/backend/blob/main/docs/adr/0161-adopt-engine-1-1-0.md)), and the latest release runs 1.0.0. The engine is the reference implementation of the OPEN rating method, and its outputs are not OPEN ratings.
+The reference rating engine, a Python package (`openpickleball-engine`, imported as `open_engine`) with no runtime dependencies. It records matches live and rebuilds ratings with a deterministic replay of the ledger. The backend imports it in-process, so live updates and replays run the same code ([ADR 0001](https://github.com/openpickleball/backend/blob/main/docs/adr/0001-django.md)). The backend pins one exact version from PyPI ([ADR 0095](https://github.com/openpickleball/backend/blob/main/docs/adr/0095-install-the-engine-from-pypi.md)) and loads the engine's published parameter set `v1`. It pins 1.1.0 ([ADR 0161](https://github.com/openpickleball/backend/blob/main/docs/adr/0161-adopt-engine-1-1-0.md)). The engine is the reference implementation of the OPEN rating method, and its outputs are not OPEN ratings.
 
 ## Rating spec
 
