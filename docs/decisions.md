@@ -141,7 +141,7 @@ Many records still have the status "Proposed" although the choice is made and th
 - [ADR 0166](https://github.com/openpickleball/backend/blob/main/docs/adr/0166-explain-a-rating-change-from-the-newest-calculation.md): A match page explains in words, where it can, why the match changed the player's own pilot rating, from the newest calculation.
 - [ADR 0167](https://github.com/openpickleball/backend/blob/main/docs/adr/0167-no-provisional-label-for-readers.md): The card of pilot ratings and the rating change email show the reliability level, and only the API and webhooks mark a rating that still waits for a replay, in the `provisional` field.
 - [ADR 0168](https://github.com/openpickleball/backend/blob/main/docs/adr/0168-where-a-player-stands-in-their-group.md): A player can see, for themselves only, whether their pilot rating is in the top quarter, in the top half, or around or below the middle of their age group or gender division, from charts that are already published.
-- [ADR 0170](https://github.com/openpickleball/backend/blob/main/docs/adr/0170-shown-ratings-never-below-2.md): This is a proposal that no player sees a rating below 2.0 while OPEN keeps the engine's real one, its record still waits for the maintainer's approval, and nothing in it is built yet.
+- [ADR 0170](https://github.com/openpickleball/backend/blob/main/docs/adr/0170-shown-ratings-never-below-2.md): No player will see a rating below 2.0 while OPEN keeps the engine's real one, which the maintainer approved on December 29, 2026, and nothing in it is built yet.
 
 ## Organizers and clubs
 
