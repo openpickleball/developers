@@ -46,7 +46,7 @@ Every commit needs a [DCO](https://developercertificate.org/) sign-off: `git com
 
 ## Deploys
 
-Every pull request runs the tests, the check script, and the strict build. OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app) on DigitalOcean App Platform serves [dev.openpb.org](https://dev.openpb.org), and it currently deploys on every push to `main`. So a merge to `main` updates the live site. The Pages workflow (`.github/workflows/pages.yml`) also publishes each push to `main` as a separate copy at [openpickleball.github.io/developers](https://openpickleball.github.io/developers/).
+Every pull request runs the tests, the check script, and the strict build. OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app) on DigitalOcean App Platform serves [dev.openpb.org](https://dev.openpb.org), and it deploys on every push to `main`. So a merge to `main` updates the live site at once. The Pages workflow (`.github/workflows/pages.yml`) also publishes each push to `main` as a separate copy at [openpickleball.github.io/developers](https://openpickleball.github.io/developers/).
 
 ## The daily decisions check
 
