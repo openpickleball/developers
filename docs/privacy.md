@@ -26,11 +26,11 @@ Hiding a gender division does not always keep it secret. The players in a double
 
 OPEN never asks for a full birthdate. A player's profile, matches, and ratings are never shown to someone who is not signed in, with one exception: a rating card.
 
-An app that a player has linked and allowed to read their ratings can show that player's card on the websites the app registered ([ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md)). The app decides who sees the card, and they need no OPEN sign-in. The card shows the OPEN Code and the singles and doubles pilot ratings, never a name. Players aged 13 to 17 are included. The player has no setting for the card: removing the app stops it, though a page that is already open, or a copy the browser saved, may still show it for a while. The card is off until a setting turns it on, and it is not on in production yet. The Privacy Policy describes it.
+An app that a player has linked and allowed to read their ratings can show that player's card on the websites the app registered ([ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md)). The app decides who sees the card, and they need no OPEN sign-in. The card shows the OPEN Code and the singles and doubles pilot ratings, never a name. Players aged 13 to 17 are included. The player has no setting for the card: removing the app stops it, though a page that is already open, or a copy the browser saved, may still show it for a while. The Privacy Policy describes it.
 
 An organizer's name is public only if one of its adult admins turns that on ([ADR 0124](https://github.com/openpickleball/backend/blob/main/docs/adr/0124-public-organizer-listing.md)). The list is at [openpb.org/organizers](https://openpb.org/organizers).
 
-Profile pictures are behind a setting ([ADR 0107](https://github.com/openpickleball/backend/blob/main/docs/adr/0107-profile-pictures-behind-a-setting.md)). The production settings turn it on. The Privacy Policy says who can add a picture and who can see it.
+An adult can add a profile picture ([ADR 0107](https://github.com/openpickleball/backend/blob/main/docs/adr/0107-profile-pictures-behind-a-setting.md)). The Privacy Policy says who can add a picture and who can see it.
 
 The [personal data inventory](https://github.com/openpickleball/backend/blob/main/docs/privacy/personal-data-inventory.md) lists every field, with its purpose, who can see it, how long it is kept, and whether it is encrypted. A backend test fails when a model or a field is missing from it.
 
@@ -62,7 +62,7 @@ It never returns a name, email address, birth year or month, city, or picture. I
 
 An age and a gender division have one path. With Log in with OPEN, a player can let an app read both, to check which events the player can enter ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)). The app needs that player's own permission, and then reads both whatever the player's privacy settings say. An app that checks the age often could work out the birth month and year. This covers players aged 13 to 17 too, and the Privacy Policy describes it.
 
-An app that a player has linked and allowed to read their ratings can also show their rating card on the websites it registered. The card is not on in production yet. [What OPEN collects](#what-open-collects) says what the card shows and how it stops.
+An app that a player has linked and allowed to read their ratings can also show their rating card on the websites it registered. [What OPEN collects](#what-open-collects) says what the card shows and how it stops.
 
 !!! warning "Players aged 13 to 17"
 
