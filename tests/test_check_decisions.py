@@ -178,3 +178,15 @@ def test_page_that_cannot_be_read_is_an_error(tmp_path: Path) -> None:
     result = run_check(make_records(tmp_path, ["0001"]), page)
     assert result.code == 2
     assert f"{page} cannot be read" in result.stderr
+
+
+def test_folder_path_that_cannot_be_read_is_an_error(tmp_path: Path) -> None:
+    result = run_check(tmp_path / ("a" * 300), make_page(tmp_path, [entry("0001")]))
+    assert result.code == 2
+    assert "cannot compare" in result.stderr
+
+
+def test_page_path_that_cannot_be_read_is_an_error(tmp_path: Path) -> None:
+    result = run_check(make_records(tmp_path, ["0001"]), tmp_path / ("a" * 300))
+    assert result.code == 2
+    assert "cannot compare" in result.stderr
