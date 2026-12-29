@@ -83,9 +83,9 @@ Line 4 becomes the notice in criterion 1, on one line.
 Carries the SPDX line. Follow the style of `tests/test_public_pages.py`: small typed rule functions, and each rule also runs on a planted bad string. Reuse `public_files` from there if the test layout allows an import; `tests/diagram_rules.py` shows how a shared helper is imported.
 
 - The announce block's text equals the notice, and `README.md` contains it.
-- Label rule, on every public file and `README.md`: "provisional" in any case, outside inline code, is a problem. Planted: the old sentence from Home line 9.
-- Reset rule, on the same files: a line that speaks of the pilot and of erasing, or of a reset or recreating the database, is a problem unless the line says that it was cancelled. Planted: the old sentences from privacy line 80 and decisions line 199. It must accept "reset a password" and "a rating reset".
-- Home's pilot section comes before `## Current status`, links the pilot notice, and says "carry over", "confirmed", and "can change". The glossary's Pilot entry says all three too.
+- Label rule, on every public file and `README.md`: "provisional" in any case, outside code (inline or fenced) and link targets, is a problem. ADR 0167's file name holds the word, so targets are skipped. Planted: the old sentence from Home line 9.
+- Reset rule, on the same files: a line that speaks of the pilot and of erasing, or of a reset or recreating the database, is a problem unless the sentence that speaks of the reset says that it was cancelled. Link targets are skipped, because ADR 0152's file name holds "pilot-reset". Planted: the old sentences from privacy line 80 and decisions line 199. It must accept "reset a password", "a rating reset", and "recreational".
+- Home's pilot section comes before `## Current status`, links the pilot notice, says "carry over", "confirmed", and "can change", and names no year. The glossary's Pilot entry says all three too.
 
 ## Order of work
 
