@@ -42,7 +42,7 @@ What the API on the backend's `main` serves:
 - Club tools, including the grants that let an organizer or a partner application name the club.
 - Partner match, rating, and webhook operations.
 
-The backend also serves a rating card of pilot ratings at `/embed/v2/cards/{token}`, outside `/api/v1/` ([ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md)). An application's server asks OPEN for a signed address. The card shows a player's ratings only while that player has linked the application and lets it read ratings, and browsers show it only on the websites the application registered. Players aged 13 to 17 are included. The card is off until a setting turns it on. It is not on in production yet, so there every card says "Rating not available".
+The backend also serves a rating card of pilot ratings at `/embed/v2/cards/{token}`, outside `/api/v1/` ([ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md)). An application's server asks OPEN for a signed address. The card shows a player's ratings only while that player has linked the application and lets it read ratings, and browsers show it only on the websites the application registered. Players aged 13 to 17 are included.
 
 The first version of the card, at `/embed/v1/players/{code}/card` ([ADR 0140](https://github.com/openpickleball/backend/blob/main/docs/adr/0140-public-rating-card.md)), shows no rating to anyone.
 

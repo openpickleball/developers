@@ -49,7 +49,7 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Reliability**: a 0 to 100% score shown with every Rating, earned through OPEN matches.
 - **Established**: a Rating with Reliability of at least 60 and at least 3 counted verified matches. A label only.
 - **Network Connectivity**: whether a Player's group of partners and opponents connects to the wider network of players, so their Rating sits on the shared scale.
-- **Rating Card**: a small page that OPEN hosts and a Partner's website can frame, with one Player's pilot ratings. It shows them only while that Player has linked the Partner Application and lets it read ratings, and only on that application's Card Origins. The visitor needs no OPEN sign-in. It is off until a setting turns it on, and it is not on in production yet.
+- **Rating Card**: a small page that OPEN hosts and a Partner's website can frame, with one Player's pilot ratings. It shows them only while that Player has linked the Partner Application and lets it read ratings, and only on that application's Card Origins. The visitor needs no OPEN sign-in.
 - **Card Origin**: a website that a Partner Application lists as a place where its Rating Cards may show.
 - **Peak Rating**: a Player's highest pilot rating in one Rating Format right after a counted Match that left them with a reliability of 60 or more, from the last 12 months or from all time. Only a Replay sets it.
 - **Seed**: a Player's starting Rating before any OPEN matches. It is the engine's default in singles and doubles: OPEN takes no rating from another system.

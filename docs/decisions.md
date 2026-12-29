@@ -63,7 +63,7 @@ This list matched the backend's `main` on December 26, 2026. The backend's [own 
 - [ADR 0094](https://github.com/openpickleball/backend/blob/main/docs/adr/0094-keep-signup-details-until-the-player-exists.md): Signup details are kept until the player profile is made, and are deleted after a set time if it never is.
 - [ADR 0097](https://github.com/openpickleball/backend/blob/main/docs/adr/0097-match-and-rating-history-visible-to-signed-in-players.md): Signed-in players can see the confirmed matches, rating history, and current singles and doubles ratings of every active player.
 - [ADR 0098](https://github.com/openpickleball/backend/blob/main/docs/adr/0098-preview-own-profile-as-signed-in-players-see-it.md): A player can preview their own profile as other signed-in players see it.
-- [ADR 0107](https://github.com/openpickleball/backend/blob/main/docs/adr/0107-profile-pictures-behind-a-setting.md): Adults can add a profile picture when the setting for pictures is on.
+- [ADR 0107](https://github.com/openpickleball/backend/blob/main/docs/adr/0107-profile-pictures-behind-a-setting.md): Adults can add a profile picture.
 - [ADR 0119](https://github.com/openpickleball/backend/blob/main/docs/adr/0119-no-derived-legal-name.md): OPEN stores a first and last name, and no separate legal name.
 - [ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md): A profile shows an adult's age in years and one age group, `50+`, and an app reads a player's age and gender division only if that player allows it.
 - [ADR 0139](https://github.com/openpickleball/backend/blob/main/docs/adr/0139-deleted-and-inactive-player-labels.md): A player who deleted their account shows as "Deleted player", and one whose account staff turned off shows as "Inactive player".
@@ -121,10 +121,10 @@ This list matched the backend's `main` on December 26, 2026. The backend's [own 
 - [ADR 0110](https://github.com/openpickleball/backend/blob/main/docs/adr/0110-reliability-levels.md): Every rating carries one of three reliability levels, read from the engine's own values.
 - [ADR 0140](https://github.com/openpickleball/backend/blob/main/docs/adr/0140-public-rating-card.md): This record let an adult turn on a public card of their pilot ratings that any website could frame, and ADR 0149 replaced it with a card for linked apps.
 - [ADR 0141](https://github.com/openpickleball/backend/blob/main/docs/adr/0141-rating-card-script.md): A website can add the card of pilot ratings with one script and one tag, OPEN still hosts the card, and since ADR 0149 the tag takes a signed address in place of an OPEN Code.
-- [ADR 0146](https://github.com/openpickleball/backend/blob/main/docs/adr/0146-match-prediction.md): A player can ask for the chance of winning a match they would play in, from pilot ratings they can already see, and it is off by default.
-- [ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md): Browsers show the card of pilot ratings only on the registered sites of an app that the player linked and lets read ratings, players aged 13 to 17 included, and it is off by default.
+- [ADR 0146](https://github.com/openpickleball/backend/blob/main/docs/adr/0146-match-prediction.md): A player can ask for the chance of winning a match they would play in, from pilot ratings they can already see.
+- [ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md): Browsers show the card of pilot ratings only on the registered sites of an app that the player linked and lets read ratings, players aged 13 to 17 included.
 - [ADR 0156](https://github.com/openpickleball/backend/blob/main/docs/adr/0156-rating-change-on-a-players-match-list.md): A player's match list shows every signed-in player how most matches changed that player's pilot rating, which can let others work out the gender divisions in a doubles match.
-- [ADR 0160](https://github.com/openpickleball/backend/blob/main/docs/adr/0160-simulating-how-a-score-moves-a-rating.md): A player can ask how a score would change their own pilot rating, and it is off by default.
+- [ADR 0160](https://github.com/openpickleball/backend/blob/main/docs/adr/0160-simulating-how-a-score-moves-a-rating.md): A player can ask how a score would change their own pilot rating.
 - [ADR 0161](https://github.com/openpickleball/backend/blob/main/docs/adr/0161-adopt-engine-1-1-0.md): The backend moves to engine 1.1.0, which keeps reliability below 60 until a player has enough verified matches.
 - [ADR 0162](https://github.com/openpickleball/backend/blob/main/docs/adr/0162-store-what-the-engine-reports-for-each-match.md): The backend stores what the engine reports for each match, and a player can compare their own results with what the engine expected.
 - [ADR 0163](https://github.com/openpickleball/backend/blob/main/docs/adr/0163-reliability-path-with-every-rating.md): A current pilot rating outside rankings can say what would raise its reliability, in the engine's own estimates.
@@ -181,7 +181,7 @@ This list matched the backend's `main` on December 26, 2026. The backend's [own 
 - [ADR 0075](https://github.com/openpickleball/backend/blob/main/docs/adr/0075-in-app-notifications-and-web-push.md): Match notices also appear in the app, and players can turn on push notifications.
 - [ADR 0104](https://github.com/openpickleball/backend/blob/main/docs/adr/0104-email-logo-kept-out-of-logs-and-optional-backend-url.md): OPEN's own logs record nothing about who loads the logo in an email.
 - [ADR 0127](https://github.com/openpickleball/backend/blob/main/docs/adr/0127-notice-digest-and-daily-email-budget.md): Match notices are grouped into a digest, and all email counts against a daily budget.
-- [ADR 0145](https://github.com/openpickleball/backend/blob/main/docs/adr/0145-rating-change-emails.md): A player can get at most one email a day about changes to their pilot ratings, and it is off by default.
+- [ADR 0145](https://github.com/openpickleball/backend/blob/main/docs/adr/0145-rating-change-emails.md): A player can get at most one email a day about changes to their pilot ratings.
 
 ## Operations
 
