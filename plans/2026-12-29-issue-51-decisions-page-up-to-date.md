@@ -40,8 +40,8 @@ Leave the first two paragraphs alone: issue #55 adds a summary above them. In th
 | 0172 | Organizers and clubs | A club's admins can give it one picture, which signed-in players can see and report, and a moderator can remove. |
 | 0173 | Organizers and clubs | Players can join clubs, and a club lists only the members who show their clubs and appear in player search. |
 | 0175 | Organizers and clubs | A club ranks its members in singles and in doubles, and leaves out anyone who hides their clubs or has left rankings or player search. |
-| 0176 | Organizers and clubs | A club lists the confirmed matches that name it, only when every player in them shows their clubs and is known to be 18 or older, and ADR 0177 adds matches from its events. |
-| 0177 | Organizers and clubs | A club's match list also has the matches that name no club but belong to an event the club's page shows. |
+| 0176 | Organizers and clubs | A club lists the confirmed matches that name it, only when every player in them shows their clubs and is known to be 18 or older, and ADR 0177 adds matches from its events under the same rule. |
+| 0177 | Organizers and clubs | A club's match list also has the matches that name no club but belong to an event the club's page shows, under the same rule for the players as ADR 0176. |
 | 0169 | Operations | OPEN checks its own scheduled jobs and reports one that is late or keeps failing, and only the workers' heartbeat checks in with an outside monitor. |
 | 0174 | Platform and API | The settings that held back seven finished features are gone, and what a feature must wait for, such as a policy, is now a step of the release. |
 

@@ -153,8 +153,8 @@ Many records still have the status "Proposed" although the choice is made and th
 - [ADR 0172](https://github.com/openpickleball/backend/blob/main/docs/adr/0172-a-club-has-a-picture.md): A club's admins can give it one picture, which signed-in players can see and report, and a moderator can remove.
 - [ADR 0173](https://github.com/openpickleball/backend/blob/main/docs/adr/0173-players-join-clubs.md): Players can join clubs, and a club lists only the members who show their clubs and appear in player search.
 - [ADR 0175](https://github.com/openpickleball/backend/blob/main/docs/adr/0175-a-club-ranks-its-members.md): A club ranks its members in singles and in doubles, and leaves out anyone who hides their clubs or has left rankings or player search.
-- [ADR 0176](https://github.com/openpickleball/backend/blob/main/docs/adr/0176-a-club-lists-its-matches.md): A club lists the confirmed matches that name it, only when every player in them shows their clubs and is known to be 18 or older, and ADR 0177 adds matches from its events.
-- [ADR 0177](https://github.com/openpickleball/backend/blob/main/docs/adr/0177-a-clubs-match-list-has-its-events-matches.md): A club's match list also has the matches that name no club but belong to an event the club's page shows.
+- [ADR 0176](https://github.com/openpickleball/backend/blob/main/docs/adr/0176-a-club-lists-its-matches.md): A club lists the confirmed matches that name it, only when every player in them shows their clubs and is known to be 18 or older, and ADR 0177 adds matches from its events under the same rule.
+- [ADR 0177](https://github.com/openpickleball/backend/blob/main/docs/adr/0177-a-clubs-match-list-has-its-events-matches.md): A club's match list also has the matches that name no club but belong to an event the club's page shows, under the same rule for the players as ADR 0176.
 
 ## Partners
 
