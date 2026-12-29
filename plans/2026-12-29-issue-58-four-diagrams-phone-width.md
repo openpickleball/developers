@@ -42,7 +42,7 @@ Font sizes stay 14, 13 and 12.5 units. Measured in the site's font, a 13 unit li
 - pending to confirmed: a player on each team confirms, or a moderator releases a trial match
 - pending to disputed, and confirmed to disputed: a player disputes it
 - disputed to confirmed: settled, and the score stands
-- disputed to its earlier status, pending or confirmed: the dispute is withdrawn
+- disputed to its earlier status, pending or confirmed: the dispute is withdrawn. The condition "if confirmed before" belongs only to the withdrawal, so that label puts "score stands" last
 - disputed to voided: settled as wrong, corrected, or not settled in 30 days
 - pending to voided: withdrawn, corrected, or not confirmed in 30 days
 - confirmed to voided: withdrawn or corrected
@@ -89,7 +89,7 @@ Names match the 11 table rows. Place it above the table, with a sentence that na
 ## Risks
 
 - **A diagram says something the code does not do.** This is the largest risk. Check each arrow against the named source, not only the page.
-- **Text overflows a box.** Fonts differ between systems, so leave at least 10 units spare on each side. The live drive measures every text element.
+- **Text overflows a box.** Fonts differ between systems, so leave at least 10 units spare on each side, and break a label between two arrows into short lines, so that text 8% wider touches nothing. The live drive measures every text element.
 - **Conflicts.** #51 and #55 are merged, and this branch starts from them. The summary #55 added to `privacy.md` says that matches stay, with the player's ratings and OPEN Code, as "Deleted player": the deletion diagram must agree with it. #52 edits "Deploys" in `CONTRIBUTING.md` at the same time. #57's second pull request is blocked on an engine release. #54 changes parameter set names. No diagram names a parameter set or a starting rating, so neither makes one wrong.
 - **Not chosen:** links inside an SVG (the tests forbid `href`), and removing the figure's `tabindex`.
 
