@@ -58,11 +58,11 @@ One setting, `club_visibility`, decides whether other signed-in players see a pl
 | --- | --- |
 | Members, and how many there are | Members who show their clubs and appear in player search |
 | A ranking of its members ([ADR 0175](https://github.com/openpickleball/backend/blob/main/docs/adr/0175-a-club-ranks-its-members.md)) | Those members who also appear in rankings and have an established rating |
-| Matches ([ADR 0176](https://github.com/openpickleball/backend/blob/main/docs/adr/0176-a-club-lists-its-matches.md)) | Confirmed matches that name the club, and confirmed matches that name no club but belong to an event the club's page shows ([ADR 0177](https://github.com/openpickleball/backend/blob/main/docs/adr/0177-a-clubs-match-list-has-its-events-matches.md)). Only those where every player shows their clubs and is known to be 18 or older |
+| Matches ([ADR 0176](https://github.com/openpickleball/backend/blob/main/docs/adr/0176-a-club-lists-its-matches.md)) | Confirmed matches that name the club, and confirmed matches that name no club but belong to an event the club's page shows ([ADR 0177](https://github.com/openpickleball/backend/blob/main/docs/adr/0177-a-clubs-match-list-has-its-events-matches.md)). Only those where every player shows their clubs and is known to be 18 or older, and that are not on hold as a possible repeat |
 
-Every signed-in player gets the same lists, the club's admins included. A player whose account is not active is in none of them. Nothing says that somebody was left out, but someone who compares the lists with profiles, or checks them often, can sometimes work out what a player changed. When a match is missing from a club's list, they can often tell which player is the reason, but not what the reason is.
+Every signed-in player gets the same lists, the club's admins included. While a moderator has the club's page down, only its admins can open them. A player whose account is not active is in none of them. Nothing says that somebody was left out, but someone who compares the lists with profiles, or checks them often, can sometimes work out what a player changed. When a match is missing from a club's list, that often points to one player. The list does not say why: the player may hide their clubs, be under 18, or have an inactive account, or the match may be on hold, which is no player's choice.
 
-The match list does not depend on membership. A player can be in it without having joined the club, and one player who hides their clubs takes the whole match off it. The match stays in each player's own match history, which still names the club or the event, whatever the setting.
+The match list does not depend on membership. A player can be in it without having joined the club, and one player who hides their clubs takes the whole match off it. Hiding clubs does not hide where a player has played: every signed-in player can still see the match in the match history of each active player in it, with the club or the event it names.
 
 A club's admins can give it a picture, which every signed-in player who can open the club can see ([ADR 0172](https://github.com/openpickleball/backend/blob/main/docs/adr/0172-a-club-has-a-picture.md)). It should be a logo or a photo of the place. OPEN cannot check that it shows no people, so it treats the picture as personal data.
 
@@ -107,7 +107,7 @@ A player can ask for a copy of their data in the app, after a recent check that 
 
 A player can delete their account in the app ([ADR 0048](https://github.com/openpickleball/backend/blob/main/docs/adr/0048-account-deletion.md)).
 
-These go at once: email addresses, the password hash, sessions, two-factor methods and passkeys, any waiting data export, organizer and club roles, club memberships, the reports the player made of clubs and club pictures, links to partner apps, and the personal details on the player's profile. A club stays, and so does its picture, even when the player who added the picture leaves.
+These go at once: email addresses, the password hash, sessions, two-factor methods and passkeys, any waiting data export, organizer and club roles, club memberships, the reports the player made, such as of a club or a club's picture, links to partner apps, and the personal details on the player's profile. A club stays, and so does its picture, even when the player who added the picture leaves.
 
 If no match or rating depends on the profile, it is deleted too. Otherwise these stay, because other players' ratings depend on the ledger:
 
