@@ -1,0 +1,44 @@
+# Checks every day that docs/decisions.md lists every decision record on the
+# backend's main (scripts/check_decisions.py). A red run means the page needs
+# an update, or the backend could not be fetched.
+# Never make this a required check: it depends on another repository, and the
+# paths filter skips it on most pull requests.
+name: Decisions
+
+# docs/decisions.md is left out of the paths, so a new backend record never
+# turns a wording change there red.
+on:
+  pull_request:
+    paths:
+      - scripts/check_decisions.py
+      - tests/test_check_decisions.py
+      - .github/workflows/decisions.yml
+  schedule:
+    - cron: "27 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its older run.
+concurrency:
+  group: decisions-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  decisions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: openpickleball/backend
+          ref: main
+          path: backend
+          sparse-checkout: docs/adr
+          persist-credentials: false
+      # Standard library only, so the runner's own Python is enough.
+      - run: python3 scripts/check_decisions.py --adr-dir backend/docs/adr
