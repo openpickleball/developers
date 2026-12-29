@@ -19,6 +19,7 @@ PREFIXES = {
     "live-and-replay.svg": "replay-",
     "match-statuses.svg": "status-",
     "match-to-rating.svg": "m2r-",
+    "repositories.svg": "repos-",
 }
 EXPECTED = list(PREFIXES)
 SVG_RULE = re.compile(r"^\.open-diagram svg \{(.*?)\}", re.DOTALL | re.MULTILINE)

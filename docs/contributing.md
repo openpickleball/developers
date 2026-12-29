@@ -13,6 +13,12 @@ Questions are welcome at any step. Ask in the issue, or in [Discussions](https:/
 
 ## Choose a repository
 
+The repositories fall into four groups: the app and its data, the rating method, guides and rules, and design and uptime. Start from what you want to work on, then find the repository in the table.
+
+<figure class="open-diagram" tabindex="0" aria-label="Repositories diagram">
+--8<-- "repositories.svg"
+</figure>
+
 | Repository | What it is for | Skills that help |
 | --- | --- | --- |
 | [Backend](#backend) | The API, accounts, matches, and the rating ledger | Python, Django, Postgres |
