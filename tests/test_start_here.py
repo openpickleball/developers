@@ -9,8 +9,9 @@ from test_public_pages import DOCS
 ORG = "https://github.com/openpickleball"
 PATH_LINKS = {
     "Contribute": [
+        "contributing.md#choose-a-repository",
         "architecture.md",
-        "contributing.md",
+        "contributing.md#your-first-contribution",
         (
             "https://github.com/search?q=org%3Aopenpickleball+label%3A%22good+first+issue%22"
             "+is%3Aopen+is%3Aissue&type=issues"

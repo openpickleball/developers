@@ -8,8 +8,8 @@ Pick the path that fits you. The [glossary](glossary.md) explains the terms.
 
 ### Contribute
 
-1. **Choose a repository.** [Architecture](architecture.md) says what each part does.
-2. **Set it up.** [Contributing](contributing.md) has the steps for the main repositories. For any other, follow its README.
+1. **Choose a repository.** [Contributing](contributing.md#choose-a-repository) says what each one is for, and [Architecture](architecture.md) shows how the parts fit together.
+2. **Set it up.** Follow [Your first contribution](contributing.md#your-first-contribution), and the repository's own section on that page.
 3. **Find an issue.** Look through the [good first issues](https://github.com/search?q=org%3Aopenpickleball+label%3A%22good+first+issue%22+is%3Aopen+is%3Aissue&type=issues), or ask in [Discussions](https://github.com/openpickleball/.github/discussions).
 
 ### Check the method
