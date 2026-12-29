@@ -51,6 +51,7 @@ What the plugin costs, and the answer:
 - `tests/test_llms_text.py` (new): unit tests for `preprocess`, and tests on one real build (below).
 - `tests/test_match_pages.py`: no change. Both tests that front matter broke render the page with `Renderer`, so they pass once it drops front matter.
 - `tests/test_start_here.py`, `tests/test_diagram_page_text.py`: skip front matter when they read a page. Otherwise a description would count as the page's own text, and a page could lose its opening words with no test failing. No assertion changes.
+- `tests/conftest.py` (new) and `tests/test_email_addresses.py`: the email tests already build the site in a temporary folder, without `scripts/`, which that build now needs. Their fixture moves to `conftest.py` with `scripts` added, and both test files share one build.
 - `tests/test_public_pages.py`: `public_files` also returns `mkdocs.yml` when it exists, because its text is now published. That brings it under the rules for private data and pilot wording.
 - `CONTRIBUTING.md`: a new page needs a description in both places; what the check script now catches; the notice copy in `mkdocs.yml`.
 - `README.md`: one sentence saying the site publishes `llms.txt` and `llms-full.txt`.
@@ -99,7 +100,7 @@ Gate: `uvx ruff check scripts tests` and `uvx ruff format --check scripts tests`
 | 1 | `test_check_docs.py`: missing, empty, and repeated description. Build test: each HTML page has its own meta description. |
 | 2, 9 | A session fixture copies `docs`, `diagrams`, `overrides`, `scripts`, and `mkdocs.yml` to a temporary folder, runs only `zensical build --strict` there, and finds the three files. |
 | 3 | Build test: page titles, order, and descriptions in `llms.txt` against `nav` and front matter; every repository linked in `docs/contributing.md`'s setup sections; the partner address. `check_docs` tests: a page missing from `llmstxt`, out of order, and with other words. |
-| 4 | Build test: for each page, every heading, list item, and table row in the rendered HTML is in that page's part of `llms-full.txt`, compared as plain text. |
+| 4 | Build test: for each page, every heading, paragraph, list item, table row, and code block in the rendered HTML is in that page's part of `llms-full.txt`, compared as plain text. |
 | 5 | Build test: each SVG's title and desc is in the file; `<svg`, `<path`, and `--8<--` are not. Unit tests: missing desc raises, `&` and `<` in a desc survive. |
 | 6 | Build test: the notice, read from `overrides/main.html`, is in `llms.txt` and in every `index.md`. Unit test: no announce block raises. |
 | 7 | Build test: the `Sitemap` line equals `site_url` plus `sitemap.xml`, and that file was built. |

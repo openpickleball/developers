@@ -8,15 +8,9 @@ comments must be in the built page, so these tests build the site.
 
 import html
 import re
-import shutil
-import subprocess
-import sys
 from pathlib import Path
 
 import pytest
-
-REPO_ROOT = Path(__file__).resolve().parent.parent
-BUILD_INPUTS = ["docs", "diagrams", "overrides"]
 
 WRAPPED = re.compile(r"<!--email_off-->.*?<!--/email_off-->", re.DOTALL)
 EMAIL = re.compile(r"[\w.+-]+@(?:[\w-]+\.)+[A-Za-z]{2,}")
@@ -30,24 +24,6 @@ def unwrapped_addresses(page: str) -> list[str]:
     `<name@example.com>` links as character references.
     """
     return EMAIL.findall(html.unescape(WRAPPED.sub("", page)))
-
-
-@pytest.fixture(scope="module")
-def built_site(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    """The site built in a temporary folder, away from the repository's own."""
-    root = tmp_path_factory.mktemp("email-site")
-    shutil.copy(REPO_ROOT / "mkdocs.yml", root)
-    for folder in BUILD_INPUTS:
-        shutil.copytree(REPO_ROOT / folder, root / folder)
-    result = subprocess.run(
-        [sys.executable, "-m", "zensical", "build", "--strict"],
-        cwd=root,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert result.returncode == 0, result.stdout + result.stderr
-    return root / "site"
 
 
 def test_built_pages_wrap_every_email_address(built_site: Path) -> None:

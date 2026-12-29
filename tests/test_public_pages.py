@@ -26,12 +26,16 @@ PUBLIC_FOLDERS = {"docs": "*.md", "diagrams": "*.svg", "overrides": "*.html"}
 
 
 def public_files(root: Path) -> list[Path]:
-    """Every file the rules read, subfolders included."""
-    return sorted(
+    """Every file the rules read, subfolders included.
+
+    The build publishes text from mkdocs.yml in llms.txt.
+    """
+    paths = [
         path
         for folder, pattern in PUBLIC_FOLDERS.items()
         for path in (root / folder).rglob(pattern)
-    )
+    ]
+    return sorted([*paths, *root.glob("mkdocs.yml")])
 
 
 PUBLIC_FILES = public_files(REPO_ROOT)
@@ -135,6 +139,7 @@ def test_each_public_folder_is_scanned(folder: str) -> None:
 def test_scan_reads_subfolders(tmp_path: Path) -> None:
     names = ["docs/a.md", "diagrams/a.svg", "overrides/a.html"]
     names += ["docs/sub/b.md", "diagrams/sub/b.svg", "overrides/sub/b.html"]
+    names += ["mkdocs.yml"]
     for name in names:
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
