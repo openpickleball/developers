@@ -1,6 +1,6 @@
 # Decisions
 
-**In short:** This page lists the choices behind OPEN's backend, the part that keeps matches and serves ratings. Each has one sentence and a link to the reasons. It is for looking things up, not for reading from top to bottom: go to the heading that fits your question.
+**In short:** This page lists the choices behind OPEN's backend, the part that keeps matches and serves pilot ratings. Each has one sentence and a link to the reasons. It is for looking things up, not for reading from top to bottom: go to the heading that fits your question.
 
 An architecture decision record (ADR) says what was decided, why, and what else was considered. The backend keeps one for each choice that is hard to reverse or that affects more than one part of the system.
 

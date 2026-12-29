@@ -6,7 +6,9 @@ Domain skills: `humanizer`, invoke on the new prose, without changing a fact, a 
 
 ## Approval
 
-The maintainer approved this plan on 2026-12-29, with "Start here" above "The pilot" and in place of "Who this site is for". One sentence changed after that: the Operations summary names the backend, because the static sites, this one included, deploy on a merge with no separate approval.
+The maintainer approved this plan on 2026-12-29, with "Start here" above "The pilot" and in place of "Who this site is for". One sentence changed after that: the Operations summary names the backend, because the steps on that page do not cover the static sites.
+
+Review then found summary sentences that said more than their own pages do, so these were narrowed. The approach and the criteria are unchanged.
 
 ## Acceptance criteria
 
@@ -37,7 +39,7 @@ Pick the path that fits you. The [glossary](glossary.md) explains the terms.
 ### Contribute
 
 1. **Choose a repository.** [Architecture](architecture.md) says what each part does.
-2. **Set it up.** [Contributing](contributing.md) has the steps for each repository.
+2. **Set it up.** [Contributing](contributing.md) has the steps for the main repositories. For any other, follow its README.
 3. **Find an issue.** Look through the [good first issues](https://github.com/search?q=org%3Aopenpickleball+label%3A%22good+first+issue%22+is%3Aopen+is%3Aissue&type=issues), or ask in [Discussions](https://github.com/openpickleball/.github/discussions).
 
 ### Check the method
@@ -71,7 +73,7 @@ Remove the section `## Who this site is for`, its three bullets included. Start 
 
 - Line 3, the opening paragraph, becomes:
 
-  > OPEN is several parts, each with one job. Players and organizers use the web app. Behind it, the backend checks every match, keeps the record, and gives out pilot ratings. The engine does the rating math, and the rating spec will define that math in words. Other platforms can connect to the backend too, once OPEN approves them. A separate status page shows whether everything is working.
+  > OPEN is several parts, each with one job. Players and organizers use the web app. Behind it, the backend checks every match, keeps the record, and gives out pilot ratings. The engine does the rating math, and the rating spec will define that math in words. Other platforms can connect to the backend too, once OPEN approves them. A separate status page shows whether OPEN's main public services are up.
 
 - Backend section: "A Django project that holds every record and serves pilot ratings, which are not OPEN ratings." becomes:
 
@@ -81,25 +83,25 @@ Remove the section `## Who this site is for`, its three bullets included. Start 
 
 The report paragraph stays first, because a reader with a problem to report needs it at once. Add after it:
 
-> **In short:** OPEN checks who is signing in, and requires a second proof from people whose actions affect others, such as staff, moderators, and anyone who acts for a verified organizer. The most personal details are encrypted. Sensitive actions go in a log that the app can add to but not change. A partner's application reaches real data only after OPEN's moderators approve it. No system is perfect, so [Known gaps](#known-gaps) links the weaknesses we know about.
+> **In short:** OPEN checks who is signing in, and requires a second proof from people whose actions affect others, such as staff, moderators, and anyone who acts for a verified organizer. First and last names, birth year and month, and gender division are encrypted in the database. Sensitive actions go in a log that the app can add to but not change. A partner's application reaches real data only after OPEN's moderators approve it. No system is perfect, so [Known gaps](#known-gaps) links the weaknesses we know about.
 
 ### docs/privacy.md
 
 Add before the opening paragraph:
 
-> **In short:** OPEN collects what it needs to run accounts and ratings. It never asks for payment details, a street address, or a full birthdate. Signed-in players can see each other's display names, confirmed matches, and pilot ratings, and [What OPEN collects](#what-open-collects) says who can see everything else. A player can get a copy of their data, or delete their account, in the app. After a deletion, matches and ratings that other players' ratings depend on stay, shown under "Deleted player".
+> **In short:** OPEN collects only the data its features need. It never asks for payment details, a street address, or a full birthdate. Signed-in players can see each other's display names, confirmed matches, and pilot ratings, and [What OPEN collects](#what-open-collects) says who can see each detail. A player can get a copy of their data, or delete their account, in the app. Deleting an account removes the personal details on the player's profile. Any matches stay, with the player's ratings and OPEN Code, under the name "Deleted player", because other players' ratings depend on the record.
 
 ### docs/operations.md
 
 Add before the opening paragraph:
 
-> **In short:** Volunteers run OPEN. A change to the backend goes live only after automated checks pass and a person approves the deploy. The database is backed up every day, and a restore from those backups has been tested. A second copy in a separate account is planned and not running yet. If something breaks, the public [status page](https://status.openpb.org) shows it.
+> **In short:** Volunteers run OPEN. A new release of the backend goes live only after automated checks pass and a person approves the deploy. The database is backed up every day, and a restore from those backups has been tested. A second copy in a separate account is planned and not running yet. The public [status page](https://status.openpb.org) shows whether OPEN's main public services are up.
 
 ### docs/decisions.md
 
 Add before the opening paragraph:
 
-> **In short:** This page lists the choices behind OPEN's backend, the part that keeps matches and serves ratings. Each has one sentence and a link to the reasons. It is for looking things up, not for reading from top to bottom: go to the heading that fits your question.
+> **In short:** This page lists the choices behind OPEN's backend, the part that keeps matches and serves pilot ratings. Each has one sentence and a link to the reasons. It is for looking things up, not for reading from top to bottom: go to the heading that fits your question.
 
 ### tests/test_start_here.py (new, Apache-2.0 SPDX line)
 
@@ -123,7 +125,7 @@ Not done: no change to `match-to-rating.md` (#57) or `contributing.md` (#56), no
 | --- | --- |
 | 1 | The four `###` headings are inside `## Start here`, which comes before `## The pilot` |
 | 2 to 5, 7 | Each path's section contains its links; the reviewer path has its links in order |
-| 6 | Each of the five pages has at least three sentences of text before its first `##`; four of them have a paragraph that starts `**In short:**` |
+| 6 | Each of the five pages has at least three sentences of text before its first `##`; four of them have a paragraph that starts `**In short:**`; the Architecture opening names the web app, the backend, the engine, the rating spec, and the status page |
 | 8 | "only rating system" appears once across `docs/` |
 | 9, 10 | The existing `test_pilot_wording.py` and `test_public_pages.py`, then review |
 

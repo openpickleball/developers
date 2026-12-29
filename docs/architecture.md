@@ -1,6 +1,6 @@
 # Architecture
 
-OPEN is several parts, each with one job. Players and organizers use the web app. Behind it, the backend checks every match, keeps the record, and gives out pilot ratings. The engine does the rating math, and the rating spec will define that math in words. Other platforms can connect to the backend too, once OPEN approves them. A separate status page shows whether everything is working.
+OPEN is several parts, each with one job. Players and organizers use the web app. Behind it, the backend checks every match, keeps the record, and gives out pilot ratings. The engine does the rating math, and the rating spec will define that math in words. Other platforms can connect to the backend too, once OPEN approves them. A separate status page shows whether OPEN's main public services are up.
 
 ## How the pieces fit together
 

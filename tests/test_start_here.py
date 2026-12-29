@@ -43,6 +43,7 @@ PATH_LINKS = {
 IN_SHORT = "**In short:**"
 IN_SHORT_PAGES = ["security.md", "privacy.md", "operations.md", "decisions.md"]
 SUMMARY_PAGES = ["architecture.md", *IN_SHORT_PAGES]
+PARTS = ["web app", "backend", "engine", "rating spec", "status page"]
 
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 SENTENCE_END = re.compile(r"[.!?](?=\s|$)")
@@ -101,6 +102,11 @@ def test_page_has_one_plain_summary(page: str) -> None:
     ]
     assert len(summaries) == 1
     assert len(SENTENCE_END.findall(summaries[0])) >= 3
+
+
+@pytest.mark.parametrize("part", PARTS)
+def test_architecture_opens_by_naming_each_part(part: str) -> None:
+    assert part in " ".join(paragraphs_before_first_section("architecture.md"))
 
 
 def test_site_says_once_that_open_need_not_be_the_only_rating_system() -> None:
