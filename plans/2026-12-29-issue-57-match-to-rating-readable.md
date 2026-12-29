@@ -174,7 +174,7 @@ In "Pages", after the match-to-rating entry, add: "- [Exact match rules](match-r
 
 ### tests/test_match_pages.py (new)
 
-- Each of the 17 old anchors is a heading `id` on the rendered `match-to-rating.md`. Render it with `Renderer` from `scripts/check_docs.py`.
+- Each of the 17 old anchors is a heading `id` on the rendered `match-to-rating.md`. Render it with `Renderer` from `scripts/check_docs.py`. So the tests can import it, `pyproject.toml` puts `scripts` on pytest's `pythonpath`.
 - Each of the 11 numbered sections has a bold "Implemented", "Planned", or "Deferred" label, and `match-rules.md` has one before its first section.
 - "In short" is the first section. It links `#known-limitations`, `match-rules.md`, `glossary.md`, and the pilot notice, and has no inline code.
 
