@@ -54,7 +54,7 @@ Each line must still match `ADR_ENTRY` in `tests/test_public_pages.py`. ADR 0174
 
 ## Risks
 
-- **The site goes live before the backend release.** Production ran v0.3.0 on 2026-12-29, and it still has the switches. A merge to `main` deploys dev.openpb.org at once, because the sites app has deploy on push turned on. So the PR must not merge until deploy on push is off for the developers site, or the backend release after v0.3.0 is live in production. The PR says so.
+- **The site goes live before the backend release.** Production ran v0.3.0 on 2026-12-29, and it still has the switches. A merge to `main` publishes at once, in two places: dev.openpb.org, because the sites app has deploy on push turned on, and the public GitHub Pages copy, through `.github/workflows/pages.yml`. So the PR should merge only once the backend release after v0.3.0 is live in production. Turning off deploy on push for the developers site is not enough on its own: the Pages copy would still go out, and `privacy.md:5` promises that the page says so when something is in no release yet. The PR says this.
 - **The next release leaves the change out.** It is on the backend's `main` at 5a3eb29e, and `docs/runbook.md` there lists what the first release with it needs.
 - **Conflicts.** #53 edits `privacy.md`, `architecture.md`, and `glossary.md`. #57 splits `match-to-rating.md`. Whichever merges second rebases, and #57 must not carry the two deleted sentences to its new page.
 
