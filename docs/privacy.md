@@ -107,7 +107,11 @@ A player can ask for a copy of their data in the app, after a recent check that 
 
 ## Deleting an account
 
-A player can delete their account in the app ([ADR 0048](https://github.com/openpickleball/backend/blob/main/docs/adr/0048-account-deletion.md)).
+A player can delete their account in the app ([ADR 0048](https://github.com/openpickleball/backend/blob/main/docs/adr/0048-account-deletion.md)). Some data goes at once, and what happens to the profile depends on whether a match or rating needs it.
+
+<figure class="open-diagram" tabindex="0" aria-label="Account deletion diagram">
+--8<-- "account-deletion.svg"
+</figure>
 
 These go at once: email addresses, the password hash, sessions, two-factor methods and passkeys, any waiting data export, organizer and club roles, club memberships, the reports the player made, such as of a club or a club's picture, links to partner apps, and the personal details on the player's profile. A club stays, and so does its picture, even when the player who added the picture leaves.
 
@@ -115,4 +119,5 @@ If no match or rating depends on the profile, it is deleted too. Otherwise these
 
 - the player, shown as "Deleted player" to everyone ([ADR 0139](https://github.com/openpickleball/backend/blob/main/docs/adr/0139-deleted-and-inactive-player-labels.md))
 - their OPEN Code, matches, and ratings
-- audit events, and an emptied account row that they point to
+
+Audit events stay in every case. An emptied account row stays only when something still points to it, such as an audit event or a match.

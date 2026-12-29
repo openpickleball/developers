@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 654" role="img" aria-labelledby="deletion-title" aria-describedby="deletion-desc">
+  <title id="deletion-title">What happens when a player deletes their account</title>
+  <desc id="deletion-desc">A player deletes their account. These go at once: email addresses, password hash, sessions; two-factor methods and passkeys; any waiting data export; organizer and club roles, club memberships; reports the player made; links to partner apps; and personal details on the profile. Then OPEN asks one question. Does a match or rating depend on the profile? If no, the profile is deleted too. If yes, the profile stays as "Deleted player", with its OPEN Code, matches, and ratings. These stay either way: a club and its picture, and audit events. Solid outlines and lines are implemented; dashed ones are planned.</desc>
+  <defs>
+    <marker id="deletion-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path class="od-head" d="M 0 0 L 10 5 L 0 10 z"/>
+    </marker>
+  </defs>
+  <rect class="od-box" x="4" y="6" width="312" height="38" rx="8"/>
+  <text class="od-name" x="160" y="30" text-anchor="middle">A player deletes their account</text>
+  <line class="od-line" x1="160" y1="44" x2="160" y2="68" marker-end="url(#deletion-arrow)"/>
+  <rect class="od-box" x="4" y="70" width="312" height="210" rx="8"/>
+  <text class="od-name" x="18" y="96">These go at once</text>
+  <text class="od-text" x="18" y="122">email addresses, password hash, sessions</text>
+  <text class="od-text" x="18" y="146">two-factor methods and passkeys</text>
+  <text class="od-text" x="18" y="170">any waiting data export</text>
+  <text class="od-text" x="18" y="194">organizer and club roles, club memberships</text>
+  <text class="od-text" x="18" y="218">reports the player made</text>
+  <text class="od-text" x="18" y="242">links to partner apps</text>
+  <text class="od-text" x="18" y="266">personal details on the profile</text>
+  <line class="od-line" x1="160" y1="280" x2="160" y2="304" marker-end="url(#deletion-arrow)"/>
+  <rect class="od-box" x="4" y="306" width="312" height="58" rx="8"/>
+  <text class="od-name" x="160" y="330" text-anchor="middle">Does a match or rating</text>
+  <text class="od-name" x="160" y="350" text-anchor="middle">depend on the profile?</text>
+  <line class="od-line" x1="67" y1="364" x2="67" y2="398" marker-end="url(#deletion-arrow)"/>
+  <text class="od-label" x="77" y="385">no</text>
+  <line class="od-line" x1="228" y1="364" x2="228" y2="398" marker-end="url(#deletion-arrow)"/>
+  <text class="od-label" x="238" y="385">yes</text>
+  <rect class="od-box" x="4" y="400" width="126" height="98" rx="8"/>
+  <text class="od-name" x="67" y="454" text-anchor="middle">deleted too</text>
+  <rect class="od-box" x="140" y="400" width="176" height="98" rx="8"/>
+  <text class="od-name" x="228" y="427" text-anchor="middle">stays</text>
+  <text class="od-text" x="228" y="447" text-anchor="middle">as "Deleted player",</text>
+  <text class="od-text" x="228" y="465" text-anchor="middle">with its OPEN Code,</text>
+  <text class="od-text" x="228" y="483" text-anchor="middle">matches, and ratings</text>
+  <rect class="od-box" x="4" y="524" width="312" height="90" rx="8"/>
+  <text class="od-name" x="18" y="550">These stay either way</text>
+  <text class="od-text" x="18" y="576">a club and its picture</text>
+  <text class="od-text" x="18" y="600">audit events</text>
+  <line class="od-line" x1="10" y1="638" x2="42" y2="638"/>
+  <text class="od-label" x="50" y="642">implemented</text>
+  <line class="od-line od-planned" x1="150" y1="638" x2="182" y2="638"/>
+  <text class="od-label" x="190" y="642">planned</text>
+</svg>
