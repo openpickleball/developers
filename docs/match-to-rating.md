@@ -63,11 +63,36 @@ Two teams can really play twice in one day. When one sender sent both matches, i
 A match has one of four statuses:
 
 - **Pending**: it waits for its players to confirm it. It does not count yet.
-- **Confirmed**: the score is agreed, or it came from a trusted sender. It can count.
+- **Confirmed**: usually, the score is agreed, or it came from a trusted sender. It can count.
 - **Disputed**: a player says the score is wrong. It does not count until the dispute is settled.
-- **Voided**: it was wrong or a repeat, or nobody confirmed it or settled its dispute in time. It does not count, but OPEN keeps it.
+- **Voided**: usually, it was wrong or a repeat, or nobody confirmed it or settled its dispute in time. It does not count, but OPEN keeps it.
 
 A match from a verified organizer's event is confirmed when it is recorded, and so is a match from an application approved to send its own. A new organizer, and a newly approved application, first go through a **trial**: a first period when these matches wait until a player on each team confirms them, or a moderator releases them. A match that a player sends waits for a player on each team. The sender counts as one of them.
+
+<figure class="open-diagram" tabindex="0" aria-label="Match statuses diagram">
+--8<-- "match-statuses.svg"
+</figure>
+
+What usually moves a match from one status to another:
+
+- **Recorded to pending**: it waits for its players.
+- **Recorded to confirmed**: it comes from a trusted sender.
+- **Pending to confirmed**: a player on each team confirms it, or a moderator releases it from a trial.
+- **Pending or confirmed to disputed**: a player disputes it.
+- **Disputed to confirmed**: the dispute is settled, and the score stands.
+- **Disputed back to pending or confirmed**: the dispute is withdrawn, and the match returns to the status it had before. If several players dispute a match, all of them must withdraw.
+- **Pending to voided**: the match is withdrawn or corrected, or it is not confirmed in 30 days.
+- **Confirmed to voided**: the match is withdrawn or corrected.
+- **Disputed to voided**: the dispute is settled as wrong, the match is corrected, or nobody settles the dispute in 30 days.
+
+Each 30 days is the default limit. A voided match never changes status again: a correction is a new match.
+
+There are exceptions:
+
+- An organizer that has finished its trial can [confirm a match alone](match-rules.md#confirmation) when a player reported it, by sending the same match.
+- A moderator can void many matches at once: all those of one upload, or of one sender from a chosen day on ([ADR 0032](https://github.com/openpickleball/backend/blob/main/docs/adr/0032-submission-batches-and-bulk-void.md)).
+- When an application's approval is revoked, OPEN voids its trial matches that still wait to be confirmed ([ADR 0128](https://github.com/openpickleball/backend/blob/main/docs/adr/0128-approved-apps-submit-matches-directly.md)).
+- OPEN voids some matches that [repeat](match-rules.md#duplicates) another one.
 
 The players settle a dispute on a match they reported. The organizer usually settles one on an event match. Moderators do not settle disputes. See [Confirmation](match-rules.md#confirmation) and [Disputes](match-rules.md#disputes) for the exceptions, the trial limits, and the time limits.
 
@@ -111,6 +136,12 @@ Every result reports the expected share, the actual share, the difference, the w
 **Implemented** in the engine and the backend.
 
 When a match is confirmed between replays, the backend queues a live update, and the engine updates the ratings at once, if its rules accept the match ([ADR 0027](https://github.com/openpickleball/backend/blob/main/docs/adr/0027-live-rating-updates-and-engine-snapshot.md)). The next replay works the rating out again, so it can still change. The backend counts the live updates since the last replay, and the API's `provisional` field is `true` until a replay has taken them in. The field is for developers: do not show the word to players. OPEN's own rating card and rating change emails do not ([ADR 0167](https://github.com/openpickleball/backend/blob/main/docs/adr/0167-no-provisional-label-for-readers.md)). A match played before a player's latest one waits for a replay.
+
+A live update adds one match, if it counts, to the current ratings, while a full replay works out every rating again from the seeds and all the counted matches, in date order. A replay usually runs when a counted match is voided, corrected, disputed, or put on hold, when a held match counts again, when a live update cannot add a match, or on the scheduled day.
+
+<figure class="open-diagram" tabindex="0" aria-label="Live update and full replay diagram">
+--8<-- "live-and-replay.svg"
+</figure>
 
 ## 10. Replay with provenance
 

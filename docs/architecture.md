@@ -1,6 +1,6 @@
 # Architecture
 
-OPEN is several parts, each with one job. Players and organizers use the web app. Behind it, the backend checks every match, keeps the record, and gives out pilot ratings. The engine does the rating math, and the rating spec will define that math in words. Other platforms can connect to the backend too, once OPEN approves them. A separate status page shows whether OPEN's main public services are up.
+OPEN is several parts, each with one job. Players and organizers use the web app. Behind it, the backend checks every match, keeps the record, and gives out pilot ratings. The engine does the rating math, and the rating spec will define that math in words. Other platforms, such as apps, leagues, clubs, and tournaments, can connect to the backend too, once OPEN approves them. A separate status page shows whether OPEN's main public services are up.
 
 ## How the pieces fit together
 
@@ -12,7 +12,7 @@ OPEN is several parts, each with one job. Players and organizers use the web app
 
 Repository: [openpickleball/frontend](https://github.com/openpickleball/frontend).
 
-- `site/` is the static public site, live at [openpb.org](https://openpb.org), with a home page, the Terms of Service, the Privacy Policy, and a [list of organizers](https://openpb.org/organizers). DigitalOcean App Platform serves it from OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app), which holds only static sites and is separate from the backend's app.
+- `site/` is the static public site, live at [openpb.org](https://openpb.org), with a home page, the Terms of Service, the Privacy Policy, and a [list of organizers](https://openpb.org/organizers), which reads the API. DigitalOcean App Platform serves it from OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app), which holds only static sites and is separate from the backend's app.
 - `app/` is the full web app, a SvelteKit single-page app built as an installable PWA. It is live at [app.openpb.org](https://app.openpb.org), as a static site in the backend's App Platform app. OPEN's pilot has not opened yet, and every rating the app shows is a pilot rating, not an OPEN rating. The app talks to the backend's API at `/api/v1/` and to the account endpoints at `/_allauth/`, and generates its API types from their OpenAPI documents.
 
 ## Backend
@@ -24,9 +24,11 @@ The backend is where OPEN's records live. It takes in matches, checks them, runs
 - **One API** at `/api/v1/`, with an OpenAPI document and one error format ([ADR 0005](https://github.com/openpickleball/backend/blob/main/docs/adr/0005-api-versioning-and-error-format.md)). Records are named by OPEN Codes, never row ids ([ADR 0008](https://github.com/openpickleball/backend/blob/main/docs/adr/0008-public-identifiers.md)).
 - **Accounts** use headless sign-up, login, email verification, and password reset at `/_allauth/` ([ADR 0014](https://github.com/openpickleball/backend/blob/main/docs/adr/0014-headless-account-authentication.md)). Players must be 13 or older ([ADR 0017](https://github.com/openpickleball/backend/blob/main/docs/adr/0017-signup-age-screen.md)).
 - **Partners** get OAuth2 clients. They get tokens at `/oauth/` ([ADR 0010](https://github.com/openpickleball/backend/blob/main/docs/adr/0010-partner-application-model.md)). Under `/api/v1/partner/`, an approved application submits and reads matches ([ADR 0085](https://github.com/openpickleball/backend/blob/main/docs/adr/0085-partner-match-submission-and-reads.md)) and reads pilot ratings ([ADR 0086](https://github.com/openpickleball/backend/blob/main/docs/adr/0086-partner-rating-reads.md)). It can also register webhook endpoints to hear about rating and match changes ([ADR 0134](https://github.com/openpickleball/backend/blob/main/docs/adr/0134-webhook-endpoint-registration.md)). The integration docs are at [partner.openpb.org](https://partner.openpb.org).
-- **The match ledger** is append-only. See [How a match becomes a rating](match-to-rating.md).
+- **The admin** is Django's admin site, the back office for moderators.
+- **The match ledger** is append-only, and the confirmation workflow decides which matches can count. See [How a match becomes a rating](match-to-rating.md).
 - **The audit log** records every sensitive action, and the database refuses to change or delete its rows ([ADR 0007](https://github.com/openpickleball/backend/blob/main/docs/adr/0007-append-only-audit-log.md)). See [Security](security.md#audit-log).
-- **Background work** runs in Celery on four queues: `default`, `ratings`, `email`, and `webhooks` ([ADR 0006](https://github.com/openpickleball/backend/blob/main/docs/adr/0006-celery-queues-and-broker.md)). Email goes through an outbox and the `email` queue ([ADR 0016](https://github.com/openpickleball/backend/blob/main/docs/adr/0016-email-outbox.md)).
+- **Storage and email** come from three main services: Postgres holds the ledger and all other records, Valkey is the cache and the Celery broker, and Resend is the email provider. See [Tech stack](stack.md).
+- **Background work** runs in Celery, where workers do the tasks and beat starts the scheduled ones. There are four queues: `default`, `ratings`, `email`, and `webhooks` ([ADR 0006](https://github.com/openpickleball/backend/blob/main/docs/adr/0006-celery-queues-and-broker.md)). Email goes through an outbox and the `email` queue ([ADR 0016](https://github.com/openpickleball/backend/blob/main/docs/adr/0016-email-outbox.md)).
 - **Hosting** is on DigitalOcean App Platform, deployed from a release tag. See the backend README's [Releases and deploys](https://github.com/openpickleball/backend/blob/main/README.md#releases-and-deploys), and [Operations](operations.md) for the short version.
 
 What the API on the backend's `main` serves:

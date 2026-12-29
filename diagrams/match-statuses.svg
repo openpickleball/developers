@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 722" role="img" aria-labelledby="status-title" aria-describedby="status-desc">
+  <title id="status-title">The four statuses of a match, and what moves it between them</title>
+  <desc id="status-desc">These are the usual ways a match moves. A match that is recorded becomes pending when it waits for its players, or confirmed when it comes from a trusted sender. A pending match becomes confirmed when a player on each team confirms, or a moderator releases a trial match. A pending or confirmed match becomes disputed when a player disputes it. When the dispute is withdrawn, the match goes back to the status it had before: pending or confirmed. A disputed match also becomes confirmed when the dispute is settled and the score stands. It becomes voided when it is settled as wrong, corrected, or not settled in 30 days. A pending match becomes voided when it is withdrawn, corrected, or not confirmed in 30 days. A confirmed match becomes voided when it is withdrawn or corrected. There are exceptions: an organizer that has finished its trial can confirm a player's report alone, by sending the same match, a moderator can void many matches at once, and OPEN voids some repeats and a revoked application's waiting trial matches. Only a confirmed match can count, and not while a possible duplicate holds it. Voided is final. A correction is a new match. Solid outlines and lines are implemented; dashed ones are planned.</desc>
+  <defs>
+    <marker id="status-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path class="od-head" d="M 0 0 L 10 5 L 0 10 z"/>
+    </marker>
+  </defs>
+  <rect class="od-box" x="22" y="6" width="276" height="36" rx="8"/>
+  <text class="od-name" x="160" y="29" text-anchor="middle">recorded</text>
+  <line class="od-line" x1="60" y1="42" x2="60" y2="88" marker-end="url(#status-arrow)"/>
+  <text class="od-label" x="70" y="62">it waits for</text>
+  <text class="od-label" x="70" y="78">its players</text>
+  <line class="od-line" x1="260" y1="42" x2="260" y2="88" marker-end="url(#status-arrow)"/>
+  <text class="od-label" x="250" y="62" text-anchor="end">from a trusted</text>
+  <text class="od-label" x="250" y="78" text-anchor="end">sender</text>
+  <rect class="od-box" x="22" y="90" width="88" height="104" rx="8"/>
+  <text class="od-name" x="66" y="147" text-anchor="middle">pending</text>
+  <rect class="od-box" x="210" y="90" width="88" height="104" rx="8"/>
+  <text class="od-name" x="254" y="147" text-anchor="middle">confirmed</text>
+  <line class="od-line" x1="110" y1="142" x2="208" y2="142" marker-end="url(#status-arrow)"/>
+  <text class="od-label" x="159" y="102" text-anchor="middle">a player on</text>
+  <text class="od-label" x="159" y="118" text-anchor="middle">each team</text>
+  <text class="od-label" x="159" y="134" text-anchor="middle">confirms, or</text>
+  <text class="od-label" x="159" y="160" text-anchor="middle">a moderator</text>
+  <text class="od-label" x="159" y="176" text-anchor="middle">releases a</text>
+  <text class="od-label" x="159" y="192" text-anchor="middle">trial match</text>
+  <line class="od-line" x1="34" y1="194" x2="34" y2="370" marker-end="url(#status-arrow)"/>
+  <text class="od-label" x="41" y="278">a player</text>
+  <text class="od-label" x="41" y="294">disputes</text>
+  <line class="od-line" x1="100" y1="372" x2="100" y2="196" marker-end="url(#status-arrow)"/>
+  <text class="od-label" x="108" y="220">dispute</text>
+  <text class="od-label" x="108" y="236">withdrawn,</text>
+  <text class="od-label" x="108" y="252">if pending</text>
+  <text class="od-label" x="108" y="268">before</text>
+  <line class="od-line" x1="286" y1="194" x2="286" y2="370" marker-end="url(#status-arrow)"/>
+  <text class="od-label" x="279" y="278" text-anchor="end">a player</text>
+  <text class="od-label" x="279" y="294" text-anchor="end">disputes</text>
+  <line class="od-line" x1="220" y1="372" x2="220" y2="196" marker-end="url(#status-arrow)"/>
+  <text class="od-label" x="212" y="292" text-anchor="end">dispute</text>
+  <text class="od-label" x="212" y="308" text-anchor="end">withdrawn,</text>
+  <text class="od-label" x="212" y="324" text-anchor="end">if confirmed</text>
+  <text class="od-label" x="212" y="340" text-anchor="end">before; or</text>
+  <text class="od-label" x="212" y="356" text-anchor="end">score stands</text>
+  <rect class="od-box" x="22" y="372" width="276" height="40" rx="8"/>
+  <text class="od-name" x="160" y="397" text-anchor="middle">disputed</text>
+  <line class="od-line" x1="60" y1="412" x2="60" y2="476" marker-end="url(#status-arrow)"/>
+  <text class="od-label" x="70" y="440">settled as wrong, corrected,</text>
+  <text class="od-label" x="70" y="456">or not settled in 30 days</text>
+  <rect class="od-box" x="22" y="478" width="276" height="98" rx="8"/>
+  <text class="od-name" x="160" y="505" text-anchor="middle">voided</text>
+  <text class="od-text" x="160" y="525" text-anchor="middle">a pending match: withdrawn, corrected,</text>
+  <text class="od-text" x="160" y="543" text-anchor="middle">or not confirmed in 30 days</text>
+  <text class="od-text" x="160" y="561" text-anchor="middle">a confirmed match: withdrawn or corrected</text>
+  <path class="od-line" d="M 22 142 H 8 V 527 H 20" marker-end="url(#status-arrow)"/>
+  <path class="od-line" d="M 298 142 H 312 V 527 H 300" marker-end="url(#status-arrow)"/>
+  <rect class="od-box od-note" x="4" y="592" width="312" height="90" rx="8"/>
+  <text class="od-text" x="18" y="614">These are the usual ways, not all of them.</text>
+  <text class="od-text" x="18" y="632">Only a confirmed match can count, and not</text>
+  <text class="od-text" x="18" y="650">while a possible duplicate holds it.</text>
+  <text class="od-text" x="18" y="668">Voided is final. A correction is a new match.</text>
+  <line class="od-line" x1="10" y1="706" x2="42" y2="706"/>
+  <text class="od-label" x="50" y="710">implemented</text>
+  <line class="od-line od-planned" x1="150" y1="706" x2="182" y2="706"/>
+  <text class="od-label" x="190" y="710">planned</text>
+</svg>
