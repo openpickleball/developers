@@ -69,6 +69,24 @@ A match has one of four statuses:
 
 A match from a verified organizer's event is confirmed when it is recorded, and so is a match from an application approved to send its own. A new organizer, and a newly approved application, first go through a **trial**: a first period when these matches wait until a player on each team confirms them, or a moderator releases them. A match that a player sends waits for a player on each team. The sender counts as one of them.
 
+<figure class="open-diagram" tabindex="0" aria-label="Match statuses diagram">
+--8<-- "match-statuses.svg"
+</figure>
+
+What moves a match from one status to another:
+
+- **Recorded to pending**: it waits for its players.
+- **Recorded to confirmed**: it comes from a trusted sender.
+- **Pending to confirmed**: a player on each team confirms it, or a moderator releases it from a trial.
+- **Pending or confirmed to disputed**: a player disputes it.
+- **Disputed to confirmed**: the dispute is settled, and the score stands.
+- **Disputed back to pending or confirmed**: the dispute is withdrawn, and the match returns to the status it had before. If several players dispute a match, all of them must withdraw.
+- **Pending to voided**: the match is withdrawn or corrected, or it is not confirmed in 30 days.
+- **Confirmed to voided**: the match is withdrawn or corrected.
+- **Disputed to voided**: the dispute is settled as wrong, the match is corrected, or nobody settles the dispute in 30 days.
+
+Each 30 days is the default limit. A voided match never changes status again: a correction is a new match. The [exact match rules](match-rules.md) have the exceptions, such as a [repeat](match-rules.md#duplicates) that OPEN voids.
+
 The players settle a dispute on a match they reported. The organizer usually settles one on an event match. Moderators do not settle disputes. See [Confirmation](match-rules.md#confirmation) and [Disputes](match-rules.md#disputes) for the exceptions, the trial limits, and the time limits.
 
 ## 6. The append-only ledger and corrections
