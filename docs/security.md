@@ -38,6 +38,20 @@ With Log in with OPEN, a player links their OPEN profile to an app. The app uses
 
 The staff admin needs two-factor authentication to sign in, and a recent two-factor step before any change. Every change is recorded in the audit log ([ADR 0045](https://github.com/openpickleball/backend/blob/main/docs/adr/0045-harden-the-admin.md)). Staff see a player's encrypted details only by asking to reveal them, and each reveal is recorded too ([ADR 0046](https://github.com/openpickleball/backend/blob/main/docs/adr/0046-encrypt-personal-data-fields.md)).
 
+## Clubs are not verified
+
+Anyone with a verified email address can create a club, with any name ([ADR 0055](https://github.com/openpickleball/backend/blob/main/docs/adr/0055-club-self-service.md)). OPEN does not verify clubs. A club cannot submit matches: it only decides which organizers and partner applications may name it.
+
+A signed-in player can report a club, for example one that pretends to be another club ([ADR 0171](https://github.com/openpickleball/backend/blob/main/docs/adr/0171-players-report-clubs-and-moderators-act-on-them.md)). A report changes nothing by itself. A moderator who is not an admin of that club reviews it, and can do three things. The audit log records each one with its reason:
+
+- **Rename the club.** Its admins cannot change the name after that.
+- **Take its page down.** Other players then get the same answer as for a club that does not exist. Its permissions to organizers and applications stop counting, no new event or match can name it, and an event that already names it takes no new results. Recorded matches keep the club's name, and no rating changes.
+- **Put the page back.** Nothing stored was removed, so its members, permissions, and picture count again.
+
+The club's admins get an email about a rename or a take down. It does not say that anyone reported the club.
+
+A club's picture is reported separately. A moderator can remove the picture, and can block the club from adding another ([ADR 0172](https://github.com/openpickleball/backend/blob/main/docs/adr/0172-a-club-has-a-picture.md)).
+
 ## Encrypted fields
 
 The database stores these encrypted, with keys kept outside it:

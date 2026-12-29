@@ -13,7 +13,11 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Gender Division**: men's or women's, chosen at signup, used for divisions and gender-specific Rating Formats.
 - **Organizer**: a person or body that runs events and submits results. A verified Organizer's submissions count as confirmed once its trial has ended.
 - **Organizer Member**: an Account that acts for an Organizer, as admin or match manager.
-- **Club**: a place or group where players play.
+- **Club**: a place or group where players play. OPEN never verifies one.
+- **Club Membership**: a Player's own word that they belong to a Club. Nobody approves it, and it gives no right over a match.
+- **Club Report**: a Player's report of a Club to OPEN's moderators, with one reason from a fixed list. It changes nothing by itself.
+- **Club Picture**: a logo or a photo of the place that a Club's admins choose. It belongs to the Club, and no Partner gets it.
+- **Taken Down Club**: a Club whose page a moderator took down, until a moderator puts it back. To everyone but its own admins it looks like a Club that does not exist. Recorded matches keep naming it.
 - **Club Role**: an Account's role at a Club. The only one is admin, and it gives no right to submit matches.
 - **Event**: a tournament, league, or verified rec play that an Organizer runs.
 - **Partner**: an app, league platform, club, or tournament that integrates with OPEN through the APIs, for free.
