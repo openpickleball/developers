@@ -35,7 +35,7 @@ Domain skills: `humanizer`, invoke on new prose. `dataviz`, `frontend-design` an
 
 Font sizes stay 14, 13 and 12.5 units. Measured in the site's font, a 13 unit line of 45 characters is about 262 units, so keep a line under about 48 characters, and shorter inside a box.
 
-**match-statuses.svg.** Boxes: pending, confirmed, disputed, voided. Arrows:
+**match-statuses.svg.** Boxes: pending, confirmed, disputed, voided. The arrows are the usual ways, not all of them, and the drawing, the desc and the page say so. Arrows:
 
 - recorded to pending: it waits for its players
 - recorded to confirmed: from a trusted sender
@@ -48,20 +48,21 @@ Font sizes stay 14, 13 and 12.5 units. Measured in the site's font, a 13 unit li
 - confirmed to voided: withdrawn or corrected
 
 Notes: only a confirmed match can count, and not while a possible duplicate holds it. Voided is final. A correction is a new match.
-Source: backend `apps/matches/workflow.py`, module docstring, `withdraw_dispute`, `resolve_dispute`, and the two expiry functions. Section 5 gets a short list, "What moves a match", with the same transitions. It links to `match-rules.md` for exceptions, and calls 30 days the default.
+Exceptions, named in the desc and on the page but not drawn: an organizer past its trial confirms a match alone, a moderator voids many matches at once, a revoked application's waiting trial matches are voided, and OPEN voids some repeats.
+Source: backend `apps/matches/workflow.py`, module docstring, `withdraw_dispute`, `resolve_dispute`, `start_revocation_void`, and the two expiry functions; `can_confirm_as_organizer` in `permissions.py`; `_confirm_pending_duplicate` in `services.py`; ADRs 0032 and 0128. Section 5 gets a short list, "What moves a match", with the same transitions. It names the exceptions, links the source of each, and calls 30 days the default.
 
 **live-and-replay.svg.** Two paths, stacked, that end at one "pilot ratings" box.
 
-- A match is confirmed, then live update: rates that one match, on top of the current ratings, soon after. The next replay can change the result.
-- A counted match is voided, corrected, disputed or put on hold, a match arrives out of date order, or the scheduled day comes, then full replay: starts every player from their seed and rates every counted match again, in date order. The result replaces the live one, and its provenance is stored.
+- A match is confirmed, then live update: rates that one match, if it counts, on top of the current ratings, soon after. The next replay can change the result.
+- Usually one of these: a counted match is voided, corrected, disputed or put on hold; a held match counts again; a live update cannot add a match, such as one out of date order; or the scheduled day comes. Then full replay: starts every player from their seed and rates every counted match again, in date order. The result replaces the live one, and its provenance is stored.
 
-Source: ADRs 0027, 0028 and 0060. Place it at the end of section 9, with one sentence before it that compares the two. Sections 9 and 10 already hold the rest.
+Source: ADRs 0027, 0028 and 0060, `MatchChange` in `apps/matches/signals.py`, and `update_ratings_for_match` in `apps/ratings/services.py`. A maintainer can also recompute by hand, so the list says "usually". Place it at the end of section 9, with one sentence before it that compares the two. Sections 9 and 10 already hold the rest.
 
 **account-deletion.svg.** Three parts.
 
-- Goes at once: email addresses, password hash, sessions, two-factor methods and passkeys; waiting data export; organizer and club roles, club memberships; reports the player made; links to partner apps; personal details on the profile.
+- The main things that go at once, not all of them: email addresses, password hash, sessions, two-factor methods and passkeys; waiting data export; organizer and club roles, club memberships; reports the player made; links to partner apps; personal details on the profile.
 - Does a match or rating depend on the profile? No: the profile is deleted too. Yes: it stays as "Deleted player", with its OPEN Code, matches and ratings.
-- Stays either way: a club and its picture; audit events.
+- Some things stay either way, such as: a club and its picture; audit events.
 
 Source: backend `apps/accounts/deletion.py`, module docstring. The page lists audit events only under "Otherwise these stay", but the code keeps them in both cases. Correct that bullet in the same change. The emptied account row stays only when something still points to it.
 
@@ -74,7 +75,7 @@ Source: backend `apps/accounts/deletion.py`, module docstring. The page lists au
 
 Names match the 11 table rows. Place it above the table, with a sentence that names the four groups. All repositories exist, so all are solid.
 
-**architecture.svg.** Same content in one column. The partner box keeps two separate solid arrows, `/oauth/` and `/api/v1/`, which `test_diagram_partner_arrows.py` checks. One correction: the box now says that the engine implements a spec version, but no version is published (rating-spec README, and `architecture.md`, "Rating spec"). Draw that box dashed, and say that the spec will be the official definition.
+**architecture.svg.** Same content in one column. The partner box keeps two separate solid arrows, `/oauth/` and `/api/v1/`, which `test_diagram_partner_arrows.py` checks. One correction: the box now says that the engine implements a spec version, but no version is published (rating-spec README, and `architecture.md`, "Rating spec"). Draw that box dashed, and say that the spec will be the official definition. Partner tokens are for matches, ratings "and more", and the three services are the main ones: the backend has other scopes and also stores pictures elsewhere.
 
 **match-to-rating.svg.** Same content: five steps down the page, the ledger, two paths, ratings.
 

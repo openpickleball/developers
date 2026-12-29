@@ -63,9 +63,9 @@ Two teams can really play twice in one day. When one sender sent both matches, i
 A match has one of four statuses:
 
 - **Pending**: it waits for its players to confirm it. It does not count yet.
-- **Confirmed**: the score is agreed, or it came from a trusted sender. It can count.
+- **Confirmed**: usually, the score is agreed, or it came from a trusted sender. It can count.
 - **Disputed**: a player says the score is wrong. It does not count until the dispute is settled.
-- **Voided**: it was wrong or a repeat, or nobody confirmed it or settled its dispute in time. It does not count, but OPEN keeps it.
+- **Voided**: usually, it was wrong or a repeat, or nobody confirmed it or settled its dispute in time. It does not count, but OPEN keeps it.
 
 A match from a verified organizer's event is confirmed when it is recorded, and so is a match from an application approved to send its own. A new organizer, and a newly approved application, first go through a **trial**: a first period when these matches wait until a player on each team confirms them, or a moderator releases them. A match that a player sends waits for a player on each team. The sender counts as one of them.
 
@@ -73,7 +73,7 @@ A match from a verified organizer's event is confirmed when it is recorded, and 
 --8<-- "match-statuses.svg"
 </figure>
 
-What moves a match from one status to another:
+What usually moves a match from one status to another:
 
 - **Recorded to pending**: it waits for its players.
 - **Recorded to confirmed**: it comes from a trusted sender.
@@ -85,7 +85,14 @@ What moves a match from one status to another:
 - **Confirmed to voided**: the match is withdrawn or corrected.
 - **Disputed to voided**: the dispute is settled as wrong, the match is corrected, or nobody settles the dispute in 30 days.
 
-Each 30 days is the default limit. A voided match never changes status again: a correction is a new match. The [exact match rules](match-rules.md) have the exceptions, such as a [repeat](match-rules.md#duplicates) that OPEN voids.
+Each 30 days is the default limit. A voided match never changes status again: a correction is a new match.
+
+There are exceptions:
+
+- An organizer that has finished its trial can [confirm a match alone](match-rules.md#confirmation): a pending one at its own event, or one a player reported, by sending the same match.
+- A moderator can void many matches at once: all those of one upload, or of one sender from a chosen day on ([ADR 0032](https://github.com/openpickleball/backend/blob/main/docs/adr/0032-submission-batches-and-bulk-void.md)).
+- When an application's approval is revoked, OPEN voids its trial matches that still wait to be confirmed ([ADR 0128](https://github.com/openpickleball/backend/blob/main/docs/adr/0128-approved-apps-submit-matches-directly.md)).
+- OPEN voids some matches that [repeat](match-rules.md#duplicates) another one.
 
 The players settle a dispute on a match they reported. The organizer usually settles one on an event match. Moderators do not settle disputes. See [Confirmation](match-rules.md#confirmation) and [Disputes](match-rules.md#disputes) for the exceptions, the trial limits, and the time limits.
 

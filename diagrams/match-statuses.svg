@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 652" role="img" aria-labelledby="status-title" aria-describedby="status-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 670" role="img" aria-labelledby="status-title" aria-describedby="status-desc">
   <title id="status-title">The four statuses of a match, and what moves it between them</title>
-  <desc id="status-desc">A match that is recorded becomes pending when it waits for its players, or confirmed when it comes from a trusted sender. A pending match becomes confirmed when a player on each team confirms, or a moderator releases a trial match. A pending or confirmed match becomes disputed when a player disputes it. When the dispute is withdrawn, the match goes back to the status it had before: pending or confirmed. A disputed match also becomes confirmed when the dispute is settled and the score stands. It becomes voided when it is settled as wrong, corrected, or not settled in 30 days. A pending match becomes voided when it is withdrawn, corrected, or not confirmed in 30 days. A confirmed match becomes voided when it is withdrawn or corrected. Only a confirmed match can count, and not while a possible duplicate holds it. Voided is final. A correction is a new match. Solid outlines and lines are implemented; dashed ones are planned.</desc>
+  <desc id="status-desc">These are the usual ways a match moves. A match that is recorded becomes pending when it waits for its players, or confirmed when it comes from a trusted sender. A pending match becomes confirmed when a player on each team confirms, or a moderator releases a trial match. A pending or confirmed match becomes disputed when a player disputes it. When the dispute is withdrawn, the match goes back to the status it had before: pending or confirmed. A disputed match also becomes confirmed when the dispute is settled and the score stands. It becomes voided when it is settled as wrong, corrected, or not settled in 30 days. A pending match becomes voided when it is withdrawn, corrected, or not confirmed in 30 days. A confirmed match becomes voided when it is withdrawn or corrected. There are exceptions: an organizer that has finished its trial can confirm a match alone, a moderator can void many matches at once, and OPEN voids some repeats and a revoked application's waiting trial matches. Only a confirmed match can count, and not while a possible duplicate holds it. Voided is final. A correction is a new match. Solid outlines and lines are implemented; dashed ones are planned.</desc>
   <defs>
     <marker id="status-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
       <path class="od-head" d="M 0 0 L 10 5 L 0 10 z"/>
@@ -50,12 +50,13 @@
   <text class="od-text" x="160" y="509" text-anchor="middle">a confirmed match: withdrawn or corrected</text>
   <path class="od-line" d="M 22 142 H 8 V 475 H 20" marker-end="url(#status-arrow)"/>
   <path class="od-line" d="M 298 142 H 312 V 475 H 300" marker-end="url(#status-arrow)"/>
-  <rect class="od-box od-note" x="4" y="540" width="312" height="72" rx="8"/>
-  <text class="od-text" x="18" y="562">Only a confirmed match can count, and not</text>
-  <text class="od-text" x="18" y="580">while a possible duplicate holds it.</text>
-  <text class="od-text" x="18" y="598">Voided is final. A correction is a new match.</text>
-  <line class="od-line" x1="10" y1="636" x2="42" y2="636"/>
-  <text class="od-label" x="50" y="640">implemented</text>
-  <line class="od-line od-planned" x1="150" y1="636" x2="182" y2="636"/>
-  <text class="od-label" x="190" y="640">planned</text>
+  <rect class="od-box od-note" x="4" y="540" width="312" height="90" rx="8"/>
+  <text class="od-text" x="18" y="562">These are the usual ways, not all of them.</text>
+  <text class="od-text" x="18" y="580">Only a confirmed match can count, and not</text>
+  <text class="od-text" x="18" y="598">while a possible duplicate holds it.</text>
+  <text class="od-text" x="18" y="616">Voided is final. A correction is a new match.</text>
+  <line class="od-line" x1="10" y1="654" x2="42" y2="654"/>
+  <text class="od-label" x="50" y="658">implemented</text>
+  <line class="od-line od-planned" x1="150" y1="654" x2="182" y2="654"/>
+  <text class="od-label" x="190" y="658">planned</text>
 </svg>
