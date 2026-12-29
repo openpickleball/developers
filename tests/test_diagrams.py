@@ -15,6 +15,7 @@ SVG_NS = "{http://www.w3.org/2000/svg}"
 # Each diagram, and the prefix its ids carry so they stay unique in a page.
 PREFIXES = {
     "architecture.svg": "arch-",
+    "live-and-replay.svg": "replay-",
     "match-statuses.svg": "status-",
     "match-to-rating.svg": "m2r-",
 }

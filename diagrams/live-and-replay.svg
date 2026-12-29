@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 604" role="img" aria-labelledby="replay-title" aria-describedby="replay-desc">
+  <title id="replay-title">Live update and full replay</title>
+  <desc id="replay-desc">Two paths lead to pilot ratings. First path. A match is confirmed, then a live update rates that one match, soon after, on top of the current ratings. The next replay can change the result. Second path. One of these happens: a counted match is voided, corrected, disputed, or put on hold, a match arrives out of date order, or the scheduled day comes. Then a full replay starts every player from their seed, which is their rating before any match, and rates every counted match again, in date order. The result replaces the live one, and its provenance is stored: the record of the date, settings, and versions behind it. Both paths end at the same pilot ratings, which are not OPEN ratings. Solid outlines and lines are implemented; dashed ones are planned.</desc>
+  <defs>
+    <marker id="replay-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path class="od-head" d="M 0 0 L 10 5 L 0 10 z"/>
+    </marker>
+  </defs>
+  <rect class="od-box od-note" x="30" y="6" width="286" height="38" rx="8"/>
+  <text class="od-name" x="173" y="30" text-anchor="middle">A match is confirmed</text>
+  <line class="od-line" x1="173" y1="44" x2="173" y2="70" marker-end="url(#replay-arrow)"/>
+  <rect class="od-box" x="30" y="72" width="286" height="96" rx="8"/>
+  <text class="od-name" x="173" y="98" text-anchor="middle">live update</text>
+  <text class="od-text" x="173" y="118" text-anchor="middle">rates that one match, soon after,</text>
+  <text class="od-text" x="173" y="136" text-anchor="middle">on top of the current ratings.</text>
+  <text class="od-text" x="173" y="154" text-anchor="middle">The next replay can change the result.</text>
+  <rect class="od-box od-note" x="30" y="202" width="286" height="126" rx="8"/>
+  <text class="od-text" x="44" y="224"><tspan class="od-strong">One of these happens:</tspan></text>
+  <text class="od-text" x="44" y="248">a counted match is voided, corrected,</text>
+  <text class="od-text" x="44" y="266">disputed, or put on hold</text>
+  <text class="od-text" x="44" y="290">a match arrives out of date order</text>
+  <text class="od-text" x="44" y="314">the scheduled day comes</text>
+  <line class="od-line" x1="173" y1="328" x2="173" y2="354" marker-end="url(#replay-arrow)"/>
+  <rect class="od-box" x="30" y="356" width="286" height="114" rx="8"/>
+  <text class="od-name" x="173" y="382" text-anchor="middle">full replay</text>
+  <text class="od-text" x="173" y="402" text-anchor="middle">starts every player from their seed,</text>
+  <text class="od-text" x="173" y="420" text-anchor="middle">and rates every counted match again,</text>
+  <text class="od-text" x="173" y="438" text-anchor="middle">in date order. The result replaces the</text>
+  <text class="od-text" x="173" y="456" text-anchor="middle">live one, and its provenance is stored.</text>
+  <line class="od-line" x1="173" y1="470" x2="173" y2="502" marker-end="url(#replay-arrow)"/>
+  <rect class="od-box" x="30" y="504" width="286" height="60" rx="8"/>
+  <text class="od-name" x="173" y="530" text-anchor="middle">pilot ratings</text>
+  <text class="od-text" x="173" y="550" text-anchor="middle">(not OPEN ratings)</text>
+  <path class="od-line" d="M 30 120 H 10 V 534 H 28" marker-end="url(#replay-arrow)"/>
+  <line class="od-line" x1="10" y1="588" x2="42" y2="588"/>
+  <text class="od-label" x="50" y="592">implemented</text>
+  <line class="od-line od-planned" x1="150" y1="588" x2="182" y2="588"/>
+  <text class="od-label" x="190" y="592">planned</text>
+</svg>
