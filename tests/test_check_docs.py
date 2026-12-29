@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
+from check_docs import Renderer
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = REPO_ROOT / "scripts" / "check_docs.py"
@@ -455,3 +456,76 @@ def test_repository_pages_pass_from_another_directory(
     result = run_check(REPO_ROOT / "mkdocs.yml")
     assert result.code == 0, result.stderr
     assert result.stderr == ""
+
+
+HOME = "description: About home."
+STACK = 'description: "Tools: what we use."'
+IN_ORDER = ["index.md: About home.", 'stack.md: "Tools: what we use."']
+
+
+def make_llms_project(
+    root: Path, home: str = HOME, stack: str = STACK, listed: list[str] = IN_ORDER
+) -> Path:
+    """Two pages with this front matter, and these pages listed for llms.txt."""
+    items = "\n".join(f"            - {item}" for item in listed)
+    config = (
+        "nav:\n  - Home: index.md\n  - Stack: stack.md\n"
+        "site_url: https://example.org/\n"
+        "plugins:\n  - search\n  - llmstxt:\n      sections:\n"
+        f"          Pages:\n{items}"
+    )
+    pages = {
+        "index.md": f"---\n{home}\n---\n\n# Home\n",
+        "stack.md": f"---\n{stack}\n---\n\n# Stack\n",
+    }
+    return make_project(root, config, pages)
+
+
+def test_pages_that_match_the_llms_list_pass(tmp_path: Path) -> None:
+    result = run_check(make_llms_project(tmp_path))
+    assert result.code == 0, result.stderr
+
+
+@pytest.mark.parametrize(
+    "stack",
+    ["title: Stack", "description: ''", "description: Tools: what we use."],
+    ids=["missing", "empty", "invalid-yaml"],
+)
+def test_page_without_a_description_fails(tmp_path: Path, stack: str) -> None:
+    result = run_check(make_llms_project(tmp_path, stack=stack))
+    assert result.code == 1
+    assert "stack.md:1: front matter has no description" in result.stderr
+
+
+def test_repeated_description_fails(tmp_path: Path) -> None:
+    listed = ["index.md: About home.", "stack.md: About home."]
+    result = run_check(make_llms_project(tmp_path, stack=HOME, listed=listed))
+    assert result.code == 1
+    assert "stack.md:1: description is the same as index.md's" in result.stderr
+
+
+@pytest.mark.parametrize(
+    ("listed", "message"),
+    [
+        (IN_ORDER[:1], "llmstxt does not list stack.md"),
+        ([*IN_ORDER, "old.md: Old."], "llmstxt lists old.md, which is not in nav"),
+        (IN_ORDER[::-1], "llmstxt lists stack.md where nav has index.md"),
+        ([*IN_ORDER, IN_ORDER[0]], "llmstxt lists index.md more than once"),
+        (
+            [IN_ORDER[0], "stack.md: Other words."],
+            "llmstxt and stack.md's front matter have different descriptions",
+        ),
+    ],
+    ids=["missing", "extra", "order", "repeated", "words"],
+)
+def test_llms_list_that_differs_fails(
+    tmp_path: Path, listed: list[str], message: str
+) -> None:
+    result = run_check(make_llms_project(tmp_path, listed=listed))
+    assert result.code == 1
+    assert result.stderr == f"mkdocs.yml:1: {message}\n"
+
+
+def test_front_matter_is_not_rendered() -> None:
+    html, _ = Renderer([]).render(f"---\n{HOME}\n---\n\n# Home\n")
+    assert html == "<h1>Home</h1>"
