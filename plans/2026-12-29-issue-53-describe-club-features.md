@@ -45,7 +45,7 @@ Change only what is named here. In every link below, `ADR/` stands for `https://
   | --- | --- |
   | Members, and how many there are | Members who show their clubs and appear in player search |
   | A ranking of its members ([ADR 0175](ADR/0175-a-club-ranks-its-members.md)) | Those members who also appear in rankings and have an established rating |
-  | Matches ([ADR 0176](ADR/0176-a-club-lists-its-matches.md)) | Confirmed matches that name the club, and matches of the events the club's page shows ([ADR 0177](ADR/0177-a-clubs-match-list-has-its-events-matches.md)). Only those where every player shows their clubs and is known to be 18 or older |
+  | Matches ([ADR 0176](ADR/0176-a-club-lists-its-matches.md)) | Confirmed matches that name the club, and confirmed matches that name no club but belong to an event the club's page shows ([ADR 0177](ADR/0177-a-clubs-match-list-has-its-events-matches.md)). Only those where every player shows their clubs and is known to be 18 or older |
 
   Every signed-in player gets the same lists, the club's admins included. A player whose account is not active is in none of them. Nothing says that somebody was left out, but someone who compares the lists with profiles, or checks them often, can sometimes work out what a player changed. When a match is missing from a club's list, they can often tell which player is the reason, but not what the reason is.
 

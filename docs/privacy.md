@@ -1,6 +1,6 @@
 # Privacy and data
 
-The [Privacy Policy](https://openpb.org/privacy/) is what applies to players. This page explains the design behind it, for developers and partners. What it says about the policy matches version 31, which takes effect on January 30, 2027. One thing differs: version 31 still describes a reset before the pilot, which was cancelled on December 28, 2026 ([backend#711](https://github.com/openpickleball/backend/issues/711#issuecomment-8168372685)).
+The [Privacy Policy](https://openpb.org/privacy/) is what applies to players. This page explains the design behind it, for developers and partners. What it says about the policy matches version 31, which takes effect on January 30, 2027. One thing differs: version 31 still describes a reset before the pilot, which was cancelled on December 28, 2026 ([backend#711](https://github.com/openpickleball/backend/issues/711#issuecomment-8168372685)). Version 31 also covers only a home club. The version after it describes club members, club rankings, club match lists, and club pictures.
 
 It describes the backend's `main`, and the live service can be a release behind. Where something is on `main` and in no release yet, the page says so.
 
@@ -17,7 +17,7 @@ OPEN collects a field only when a feature needs it ([ADR 0009](https://github.co
 | Birth year and month | The age rule, age groups, and age divisions | The player, and staff through an audited reveal. Others, and an app the player allows, can see at most the age in years ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)). OPEN never shows them the year or month, but someone who checks the age often could work them out. |
 | Gender division (men's or women's) | The doubles formats, and checking which events a player can enter | The player, staff through an audited reveal, signed-in players if the player's setting allows it, and an app the player allows ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)). |
 | City and region (optional) | Telling apart players with the same name, and finding players nearby | The player, staff, moderators, and signed-in players if the player's setting allows it |
-| Home club (optional) | Showing where a player plays | The player, and signed-in players if the player's setting allows it |
+| Clubs the player joins, and a home club (optional) | Showing where a player plays | The player, and signed-in players if the player's setting allows it. See [Clubs](#clubs). |
 | Matches | The ledger that ratings come from | Every signed-in player, once a match is confirmed. Before that, its players and the people who can settle it. |
 | Pilot ratings and their history | Showing how the rating method works | Every signed-in player, for singles and doubles |
 | Sign-in sessions, with IP address and browser | Letting a player see and end their sessions | The player |
@@ -44,9 +44,29 @@ The [personal data inventory](https://github.com/openpickleball/backend/blob/mai
 
 ## Ages
 
-Players must be 13 or older ([ADR 0017](https://github.com/openpickleball/backend/blob/main/docs/adr/0017-signup-age-screen.md)). Players aged 13 to 17 start with tighter privacy settings, and some stay locked until they turn 18. For example, they cannot appear in player search or show their city. Their confirmed matches and their singles and doubles ratings are visible to signed-in players, like everyone else's ([ADR 0097](https://github.com/openpickleball/backend/blob/main/docs/adr/0097-match-and-rating-history-visible-to-signed-in-players.md)).
+Players must be 13 or older ([ADR 0017](https://github.com/openpickleball/backend/blob/main/docs/adr/0017-signup-age-screen.md)). Players aged 13 to 17 start with tighter privacy settings, and some stay locked until they turn 18. For example, they cannot appear in player search, show their city, or show their clubs. Their confirmed matches and their singles and doubles ratings are visible to signed-in players, like everyone else's ([ADR 0097](https://github.com/openpickleball/backend/blob/main/docs/adr/0097-match-and-rating-history-visible-to-signed-in-players.md)).
 
 A profile shows a player's age in years once they turn 18, if their setting allows it. Nobody sees the age of a younger player there. The only age group is `50+` ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)).
+
+## Clubs
+
+A player can join clubs and name one of them as their home club. Joining is the player's own word: nobody approves it, and it gives no right over a match ([ADR 0173](https://github.com/openpickleball/backend/blob/main/docs/adr/0173-players-join-clubs.md)). A profile shows only the home club.
+
+One setting, `club_visibility`, decides whether other signed-in players see a player's clubs. Players under 18 cannot show theirs. The setting covers the home club on the profile and what a club lists:
+
+| What a club lists | Who or what is in it |
+| --- | --- |
+| Members, and how many there are | Members who show their clubs and appear in player search |
+| A ranking of its members ([ADR 0175](https://github.com/openpickleball/backend/blob/main/docs/adr/0175-a-club-ranks-its-members.md)) | Those members who also appear in rankings and have an established rating |
+| Matches ([ADR 0176](https://github.com/openpickleball/backend/blob/main/docs/adr/0176-a-club-lists-its-matches.md)) | Confirmed matches that name the club, and confirmed matches that name no club but belong to an event the club's page shows ([ADR 0177](https://github.com/openpickleball/backend/blob/main/docs/adr/0177-a-clubs-match-list-has-its-events-matches.md)). Only those where every player shows their clubs and is known to be 18 or older |
+
+Every signed-in player gets the same lists, the club's admins included. A player whose account is not active is in none of them. Nothing says that somebody was left out, but someone who compares the lists with profiles, or checks them often, can sometimes work out what a player changed. When a match is missing from a club's list, they can often tell which player is the reason, but not what the reason is.
+
+The match list does not depend on membership. A player can be in it without having joined the club, and one player who hides their clubs takes the whole match off it. The match stays in each player's own match history, which still names the club or the event, whatever the setting.
+
+A club's admins can give it a picture, which every signed-in player who can open the club can see ([ADR 0172](https://github.com/openpickleball/backend/blob/main/docs/adr/0172-a-club-has-a-picture.md)). It should be a logo or a photo of the place. OPEN cannot check that it shows no people, so it treats the picture as personal data.
+
+A player can report a club or its picture. OPEN stores who reported it and one reason from a fixed list. The club's admins are never told about a report or who made it. [Security](security.md#clubs-are-not-verified) says what moderators can do.
 
 ## What partners see
 
@@ -58,7 +78,7 @@ No partner application sends results yet, and the Privacy Policy says that OPEN 
 - the platform's own ID for that player, once it is linked
 - the matches the application itself sent ([ADR 0085](https://github.com/openpickleball/backend/blob/main/docs/adr/0085-partner-match-submission-and-reads.md))
 
-It never returns a name, email address, birth year or month, city, or picture. If a player is not available, the answer is the same as for a code that does not exist.
+It never returns a name, email address, birth year or month, city, picture, or which clubs a player has joined. A club's member list, ranking, match list, and picture are not in the partner API either. If a player is not available, the answer is the same as for a code that does not exist.
 
 An age and a gender division have one path. With Log in with OPEN, a player can let an app read both, to check which events the player can enter ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)). The app needs that player's own permission, and then reads both whatever the player's privacy settings say. An app that checks the age often could work out the birth month and year. This covers players aged 13 to 17 too, and the Privacy Policy describes it.
 
@@ -87,7 +107,7 @@ A player can ask for a copy of their data in the app, after a recent check that 
 
 A player can delete their account in the app ([ADR 0048](https://github.com/openpickleball/backend/blob/main/docs/adr/0048-account-deletion.md)).
 
-These go at once: email addresses, the password hash, sessions, two-factor methods and passkeys, any waiting data export, organizer and club roles, links to partner apps, and the personal details on the player's profile.
+These go at once: email addresses, the password hash, sessions, two-factor methods and passkeys, any waiting data export, organizer and club roles, club memberships, the reports the player made of clubs and club pictures, links to partner apps, and the personal details on the player's profile. A club stays, and so does its picture, even when the player who added the picture leaves.
 
 If no match or rating depends on the profile, it is deleted too. Otherwise these stay, because other players' ratings depend on the ledger:
 
