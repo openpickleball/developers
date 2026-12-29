@@ -10,7 +10,7 @@ Domain skills: none apply. There is no framework, UI, API, data, or authenticati
 
 1. `scripts/check_decisions.py --adr-dir <folder>` compares the record numbers in the folder's file names with the numbers of the entries in `docs/decisions.md`. It exits 0 when they match.
 2. It exits 1 when they differ, with one line for each: a record missing from the page, an entry with no record, and a number the page calls "not in use" that now has a record.
-3. It exits 2, never 0, when it cannot compare: the folder is missing or holds no records, a `.md` file in it other than `README.md` has no record number, or the page is missing, cannot be read, or has no entries.
+3. It exits 2, never 0, when it cannot compare: the folder is missing, cannot be read, or holds no records, a `.md` file in it other than `README.md` has no record number, or the page is missing, cannot be read, or has no entries.
 4. `.github/workflows/decisions.yml` runs it every day and by hand. It fails when the script fails or when the backend cannot be fetched. Actions are pinned by commit SHA with the version in a comment, permissions are `contents: read`, and no secret is used.
 5. The required `build` and `sign-off` jobs do not change, and neither runs the comparison with the real backend.
 6. The tests use made-up lists and no network.
@@ -34,6 +34,7 @@ Domain skills: none apply. There is no framework, UI, API, data, or authenticati
    - Entries: lines that start with `- [ADR NNNN](`. Mentions of other records inside a summary do not count.
    - Not in use: every four-digit number in a sentence of the form `Number 0122 is not in use.` or `Numbers 0122 and 0164 are not in use.`, commas included. ADR 0054's summary also contains "not in use" and must not match.
    - A number that is called not in use but has a record gets that one message, not a second one saying it is missing.
+   - Any file error is caught in one place, in `main`, and exits 2.
    - Messages go to stderr, in number order. A success prints the count, so the log shows that something was compared.
 3. Write the workflow.
    - Triggers: `schedule` with `cron: "27 8 * * *"`, `workflow_dispatch`, and `pull_request` limited to the paths of this script, its tests, and this workflow. The path filter tests the workflow before merge and on an action update. `docs/decisions.md` is left out of it, so a wording change there never turns red over a new backend record.

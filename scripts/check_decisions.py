@@ -49,7 +49,7 @@ def page_numbers(page: Path) -> tuple[set[str], set[str]]:
         raise CannotCompareError(f"{page} is not a file")
     try:
         text = page.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as error:
+    except UnicodeDecodeError as error:
         raise CannotCompareError(f"{page} cannot be read: {error}") from error
     entries = set(ENTRY.findall(text))
     if not entries:
@@ -91,7 +91,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         records = record_numbers(args.adr_dir)
         entries, unused = page_numbers(args.page)
-    except CannotCompareError as error:
+    except (CannotCompareError, OSError) as error:
         print(f"cannot compare: {error}", file=sys.stderr)
         return 2
     messages = differences(records, entries, unused)
