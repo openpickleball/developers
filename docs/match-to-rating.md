@@ -137,7 +137,7 @@ Every result reports the expected share, the actual share, the difference, the w
 
 When a match is confirmed between replays, the backend queues a live update, and the engine updates the ratings at once, if its rules accept the match ([ADR 0027](https://github.com/openpickleball/backend/blob/main/docs/adr/0027-live-rating-updates-and-engine-snapshot.md)). The next replay works the rating out again, so it can still change. The backend counts the live updates since the last replay, and the API's `provisional` field is `true` until a replay has taken them in. The field is for developers: do not show the word to players. OPEN's own rating card and rating change emails do not ([ADR 0167](https://github.com/openpickleball/backend/blob/main/docs/adr/0167-no-provisional-label-for-readers.md)). A match played before a player's latest one waits for a replay.
 
-A live update adds one match to the current ratings, while a full replay works out every rating again from the seeds and all the counted matches:
+A live update adds one match, if it counts, to the current ratings, while a full replay works out every rating again from the seeds and all the counted matches, in date order. A replay usually runs when a counted match is voided, corrected, disputed, or put on hold, when a held match counts again, when a live update cannot add a match, or on the scheduled day.
 
 <figure class="open-diagram" tabindex="0" aria-label="Live update and full replay diagram">
 --8<-- "live-and-replay.svg"

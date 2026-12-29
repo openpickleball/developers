@@ -27,9 +27,10 @@ Domain skills: `humanizer`, invoke on new prose. `dataviz`, `frontend-design` an
 - `docs/stylesheets/diagrams.css`: `.open-diagram svg` gets `min-width: 260px` and `max-width: 400px`. The figure keeps `overflow-x: auto` and `tabindex="0"`, as a fallback for a screen narrower than that. No new color class.
 - `diagrams/architecture.svg`, `diagrams/match-to-rating.svg`: redrawn at `viewBox="0 0 320 H"`. Ids and prefixes stay.
 - New: `diagrams/match-statuses.svg` (prefix `status-`), `diagrams/live-and-replay.svg` (`replay-`), `diagrams/account-deletion.svg` (`deletion-`), `diagrams/repositories.svg` (`repos-`).
+- `docs/architecture.md`: the text names the parts it left out and the diagram draws, such as Postgres, Valkey, the email provider, and the admin.
 - `docs/match-to-rating.md`, sections 5 and 9; `docs/privacy.md`, "Deleting an account"; `docs/contributing.md`, "Choose a repository".
 - `tests/test_diagrams.py`, `tests/test_diagram_planned_links.py`, `tests/test_match_pages.py`.
-- New: `tests/test_diagram_lists.py` (no list reads as complete when the backend has more), `tests/test_diagram_label_room.py` (labels keep clear of arrows with text 8% wider) and `tests/test_diagram_box_room.py` (text in a box has 10 units spare on each side).
+- New: `tests/test_diagram_lists.py` (no list reads as complete when the backend has more), `tests/test_diagram_label_room.py` (labels keep clear of arrows with text 8% wider), `tests/test_diagram_box_room.py` (text in a box has 10 units spare on each side) and `tests/test_diagram_page_text.py` (a page's text says what its diagram draws).
 - `CONTRIBUTING.md`, the diagrams bullet: a diagram is one column, 320 units wide, and is checked at phone width.
 
 ## What each diagram says
@@ -57,7 +58,7 @@ Source: backend `apps/matches/workflow.py`, module docstring, `withdraw_dispute`
 - A match is confirmed, then live update: rates that one match, if it counts, on top of the current ratings, soon after. The next replay can change the result. The desc adds that a match a player reported is not rated until a player on each team has confirmed it, even when an organizer confirmed it alone, so that it agrees with the match-statuses desc (`match_teams_confirmed` in `apps/matches/signals.py`).
 - Usually one of these: a counted match is voided, corrected, disputed or put on hold; a held match counts again; a live update cannot add a match, such as one out of date order; or the scheduled day comes. Then full replay: starts every player from their seed and rates every counted match again, in date order. The result replaces the live one, and its provenance is stored.
 
-Source: ADRs 0027, 0028 and 0060, `MatchChange` in `apps/matches/signals.py`, and `update_ratings_for_match` in `apps/ratings/services.py`. A maintainer can also recompute by hand, so the list says "usually". Place it at the end of section 9, with one sentence before it that compares the two. Sections 9 and 10 already hold the rest.
+Source: ADRs 0027, 0028 and 0060, `MatchChange` in `apps/matches/signals.py`, and `update_ratings_for_match` in `apps/ratings/services.py`. A maintainer can also recompute by hand, so the list says "usually". Place it at the end of section 9, with two sentences before it: one compares the two, and one says what usually starts a replay. Sections 9 and 10 already hold the rest.
 
 **account-deletion.svg.** Three parts.
 
@@ -74,7 +75,7 @@ Source: backend `apps/accounts/deletion.py`, module docstring. The page lists au
 - Guides and rules: Partner docs, This site, Organization files
 - Design and uptime: Brand assets, Status
 
-Names match the 11 table rows. Place it above the table, with a sentence that names the four groups. All repositories exist, so all are solid.
+Names match the 11 table rows. Place it above the table, with a sentence that names the four groups and their repositories. All repositories exist, so all are solid.
 
 **architecture.svg.** Same content in one column. The partner box keeps two separate solid arrows, `/oauth/` and `/api/v1/`, which `test_diagram_partner_arrows.py` checks. One correction: the box now says that the engine implements a spec version, but no version is published (rating-spec README, and `architecture.md`, "Rating spec"). Draw that box dashed, and say that the spec will be the official definition. Partner tokens are for matches, ratings "and more", and the three services are the main ones: the backend has other scopes and also stores pictures elsewhere.
 
@@ -97,6 +98,7 @@ Names match the 11 table rows. Place it above the table, with a sentence that na
 ## Proof
 
 - Criteria 1, 4, 5 and 6: `tests/test_diagrams.py`, `test_diagram_planned_links.py`, `test_diagram_partner_arrows.py`, `test_public_pages.py`.
+- The page's text beside each diagram, part of criterion 4: `test_diagram_page_text.py`, and a read of each drawn item against the page.
 - What the lists and exceptions say: `test_diagram_lists.py`, `test_match_pages.py`. Room for the labels and in the boxes, part of criterion 2: `test_diagram_label_room.py`, `test_diagram_box_room.py`.
 - Criterion 7: `test_pilot_wording.py`, and a read against `submitted-matches.md`.
 - Criteria 2 and 3: a browser drive of the built site for all six diagrams, at 320, 360, 375, 768 and 1280 pixels, in light and dark mode, with a screenshot of each. A script checks that the figure's `scrollWidth` equals its `clientWidth`, and that each text's box is inside the `viewBox` and its rect. Also check 200% zoom.
