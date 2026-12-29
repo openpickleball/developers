@@ -2,7 +2,7 @@
 
 Found a security problem? Email <!--email_off-->[security@openpb.org](mailto:security@openpb.org)<!--/email_off-->, or open the Security tab of the affected repository on GitHub and choose "Report a vulnerability". Please do not open a public issue.
 
-**In short:** OPEN checks who is signing in, and requires a second proof from people whose actions affect others, such as staff, moderators, and anyone who acts for a verified organizer. First and last names, birth year and month, and gender division are encrypted in the database. Sensitive actions go in a log that the app can add to but not change. A partner's application reaches real data only after OPEN's moderators approve it. No system is perfect, so [Known gaps](#known-gaps) links the weaknesses we know about.
+**In short:** OPEN checks who is signing in, and requires a second proof from people whose actions affect others, such as staff, moderators, and anyone who acts for a verified organizer. Some personal details are stored encrypted, and [Encrypted fields](#encrypted-fields) says which are and which are not. Sensitive actions go in a log that the app can add to but not change. A partner's application reaches real data only after OPEN's moderators approve it. No system is perfect, so [Known gaps](#known-gaps) links the weaknesses we know about.
 
 The [security policy](https://github.com/openpickleball/.github/blob/main/SECURITY.md) covers what is in scope, how fast we aim to answer and fix, when a problem is made public, and how we treat good-faith research. The API also serves a [security.txt](https://api.openpb.org/.well-known/security.txt) file.
 

@@ -83,7 +83,7 @@ Remove the section `## Who this site is for`, its three bullets included. Start 
 
 The report paragraph stays first, because a reader with a problem to report needs it at once. Add after it:
 
-> **In short:** OPEN checks who is signing in, and requires a second proof from people whose actions affect others, such as staff, moderators, and anyone who acts for a verified organizer. First and last names, birth year and month, and gender division are encrypted in the database. Sensitive actions go in a log that the app can add to but not change. A partner's application reaches real data only after OPEN's moderators approve it. No system is perfect, so [Known gaps](#known-gaps) links the weaknesses we know about.
+> **In short:** OPEN checks who is signing in, and requires a second proof from people whose actions affect others, such as staff, moderators, and anyone who acts for a verified organizer. Some personal details are stored encrypted, and [Encrypted fields](#encrypted-fields) says which are and which are not. Sensitive actions go in a log that the app can add to but not change. A partner's application reaches real data only after OPEN's moderators approve it. No system is perfect, so [Known gaps](#known-gaps) links the weaknesses we know about.
 
 ### docs/privacy.md
 
