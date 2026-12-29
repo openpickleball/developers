@@ -136,7 +136,7 @@ uv run pytest
 uv run python -m builder
 ```
 
-The last command writes the site to `site/`. It downloads the API documents of published backend releases, so it needs a network connection. The first build also downloads cosign, the tool that checks the documents' signatures, which is over 100 MB. The pages describe the backend release that the site is pinned to, not unreleased changes.
+Both the tests and the last command build the site into `site/`, so both need a network connection: the build downloads the API documents of published backend releases. The first build also downloads cosign, the tool that checks the documents' signatures, which is about 100 to 150 MB. The pages describe the backend release that the site is pinned to, not unreleased changes.
 
 ## Clients
 
