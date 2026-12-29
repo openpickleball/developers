@@ -16,7 +16,7 @@ Approved by the maintainer on 2026-12-29, with the Privacy page kept on policy v
 6. The glossary has Club Membership, Club Report, Club Picture, and Taken Down Club, in line with the backend's `CONTEXT.md`.
 7. The features are written as released, as the maintainer decided. No request limit or other limit is published.
 8. Everything is true of backend `main` (b1736512), which has backend#905: a club's match list also holds the matches of the events its page shows.
-9. The Privacy page still tells the truth about the published policy, version 31, which covers only a home club.
+9. The Privacy page still tells the truth about the published policy, version 31, which covers only a home club and lets players aged 13 to 17 show it. The page names both differences from version 31: the reset and the clubs.
 10. The gate passes. No emojis, no em dashes.
 
 ## Files that change
@@ -25,7 +25,7 @@ Change only what is named here. In every link below, `ADR/` stands for `https://
 
 ### docs/privacy.md
 
-- Opening paragraph, add at the end: "Version 31 also covers only a home club. The version after it describes club members, club rankings, club match lists, and club pictures."
+- Opening paragraph: "One thing differs: version 31 still describes" becomes "It differs in two ways. Version 31 still describes". Add at the end: "It also covers only a home club, and says that players aged 13 to 17 can show it. The version after it describes club members, club rankings, club match lists, and club pictures, and says that players that age cannot show their clubs."
 - Table under "What OPEN collects": the "Home club (optional)" row becomes:
 
   ```markdown
@@ -130,6 +130,6 @@ Criteria 1 to 6 and 8, read in the backend at b1736512:
 | Reports, and what moderators do | `apps/clubs/club_moderation.py`, `apps/clubs/notices.py`, `apps/clubs/visibility.py`, ADR 0171, ADR 0172 |
 | What deletion removes | `apps/accounts/deletion.py` |
 
-Criterion 9: https://openpb.org/privacy/ served version 31 on 2026-12-29, and it names only a home club. Version 32 is in the open frontend#986.
+Criterion 9: https://openpb.org/privacy/ served version 31 on 2026-12-29, and it names only a home club. It says that players aged 13 to 17 "can show their stats and home club". Version 32 is in the open frontend#986, and says that before they turn 18 they cannot show their clubs.
 
 Criterion 10 is the gate: `uv run pytest`, `uv run python scripts/check_docs.py`, `uv run zensical build --strict`. All three passed on `main` (a6451ed) in the worktree before any change, with 254 tests.

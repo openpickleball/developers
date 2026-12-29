@@ -1,6 +1,6 @@
 # Privacy and data
 
-The [Privacy Policy](https://openpb.org/privacy/) is what applies to players. This page explains the design behind it, for developers and partners. What it says about the policy matches version 31, which takes effect on January 30, 2027. One thing differs: version 31 still describes a reset before the pilot, which was cancelled on December 28, 2026 ([backend#711](https://github.com/openpickleball/backend/issues/711#issuecomment-8168372685)). Version 31 also covers only a home club. The version after it describes club members, club rankings, club match lists, and club pictures.
+The [Privacy Policy](https://openpb.org/privacy/) is what applies to players. This page explains the design behind it, for developers and partners. What it says about the policy matches version 31, which takes effect on January 30, 2027. It differs in two ways. Version 31 still describes a reset before the pilot, which was cancelled on December 28, 2026 ([backend#711](https://github.com/openpickleball/backend/issues/711#issuecomment-8168372685)). It also covers only a home club, and says that players aged 13 to 17 can show it. The version after it describes club members, club rankings, club match lists, and club pictures, and says that players that age cannot show their clubs.
 
 It describes the backend's `main`, and the live service can be a release behind. Where something is on `main` and in no release yet, the page says so.
 
