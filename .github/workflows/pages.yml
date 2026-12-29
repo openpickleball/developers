@@ -1,5 +1,7 @@
 # Builds the site with --strict on every pull request and push to main.
-# A push to main also deploys it to GitHub Pages (dev.openpb.org).
+# A push to main also publishes a separate copy to GitHub Pages, at
+# openpickleball.github.io/developers. DigitalOcean App Platform serves
+# dev.openpb.org, and currently deploys it on every push to main.
 name: Pages
 
 on:
