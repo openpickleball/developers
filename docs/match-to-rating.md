@@ -89,7 +89,7 @@ Each 30 days is the default limit. A voided match never changes status again: a 
 
 There are exceptions:
 
-- An organizer that has finished its trial can [confirm a match alone](match-rules.md#confirmation): a pending one at its own event, or one a player reported, by sending the same match.
+- An organizer that has finished its trial can [confirm a match alone](match-rules.md#confirmation) when a player reported it, by sending the same match.
 - A moderator can void many matches at once: all those of one upload, or of one sender from a chosen day on ([ADR 0032](https://github.com/openpickleball/backend/blob/main/docs/adr/0032-submission-batches-and-bulk-void.md)).
 - When an application's approval is revoked, OPEN voids its trial matches that still wait to be confirmed ([ADR 0128](https://github.com/openpickleball/backend/blob/main/docs/adr/0128-approved-apps-submit-matches-directly.md)).
 - OPEN voids some matches that [repeat](match-rules.md#duplicates) another one.

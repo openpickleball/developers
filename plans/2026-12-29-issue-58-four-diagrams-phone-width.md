@@ -28,7 +28,8 @@ Domain skills: `humanizer`, invoke on new prose. `dataviz`, `frontend-design` an
 - `diagrams/architecture.svg`, `diagrams/match-to-rating.svg`: redrawn at `viewBox="0 0 320 H"`. Ids and prefixes stay.
 - New: `diagrams/match-statuses.svg` (prefix `status-`), `diagrams/live-and-replay.svg` (`replay-`), `diagrams/account-deletion.svg` (`deletion-`), `diagrams/repositories.svg` (`repos-`).
 - `docs/match-to-rating.md`, sections 5 and 9; `docs/privacy.md`, "Deleting an account"; `docs/contributing.md`, "Choose a repository".
-- `tests/test_diagrams.py`, `tests/test_diagram_planned_links.py`.
+- `tests/test_diagrams.py`, `tests/test_diagram_planned_links.py`, `tests/test_match_pages.py`.
+- New: `tests/test_diagram_lists.py` (no list reads as complete when the backend has more) and `tests/test_diagram_label_room.py` (labels keep clear of arrows with text 8% wider).
 - `CONTRIBUTING.md`, the diagrams bullet: a diagram is one column, 320 units wide, and is checked at phone width.
 
 ## What each diagram says
@@ -48,8 +49,8 @@ Font sizes stay 14, 13 and 12.5 units. Measured in the site's font, a 13 unit li
 - confirmed to voided: withdrawn or corrected
 
 Notes: only a confirmed match can count, and not while a possible duplicate holds it. Voided is final. A correction is a new match.
-Exceptions, named in the desc and on the page but not drawn: an organizer past its trial confirms a match alone, a moderator voids many matches at once, a revoked application's waiting trial matches are voided, and OPEN voids some repeats.
-Source: backend `apps/matches/workflow.py`, module docstring, `withdraw_dispute`, `resolve_dispute`, `start_revocation_void`, and the two expiry functions; `can_confirm_as_organizer` in `permissions.py`; `_confirm_pending_duplicate` in `services.py`; ADRs 0032 and 0128. Section 5 gets a short list, "What moves a match", with the same transitions. It names the exceptions, links the source of each, and calls 30 days the default.
+Exceptions, named in the desc and on the page but not drawn: an organizer past its trial confirms a player's report alone, by sending the same match, a moderator voids many matches at once, a revoked application's waiting trial matches are voided, and OPEN voids some repeats.
+Source: backend `apps/matches/workflow.py`, module docstring, `withdraw_dispute`, `resolve_dispute`, `start_revocation_void`, and the two expiry functions; `_confirm_pending_duplicate` in `services.py`, for the player's report; `can_confirm_as_organizer` in `permissions.py`, which refuses an organizer's own trial matches even after the trial; ADRs 0032 and 0128. Section 5 gets a short list, "What moves a match", with the same transitions. It names the exceptions, links the source of each, and calls 30 days the default.
 
 **live-and-replay.svg.** Two paths, stacked, that end at one "pilot ratings" box.
 
@@ -96,6 +97,7 @@ Names match the 11 table rows. Place it above the table, with a sentence that na
 ## Proof
 
 - Criteria 1, 4, 5 and 6: `tests/test_diagrams.py`, `test_diagram_planned_links.py`, `test_diagram_partner_arrows.py`, `test_public_pages.py`.
+- What the lists and exceptions say: `test_diagram_lists.py`, `test_match_pages.py`. Room for the labels, part of criterion 2: `test_diagram_label_room.py`.
 - Criterion 7: `test_pilot_wording.py`, and a read against `submitted-matches.md`.
 - Criteria 2 and 3: a browser drive of the built site for all six diagrams, at 320, 360, 375, 768 and 1280 pixels, in light and dark mode, with a screenshot of each. A script checks that the figure's `scrollWidth` equals its `clientWidth`, and that each text's box is inside the `viewBox` and its rect. Also check 200% zoom.
 - Gate, as CI runs it: `uv sync --locked`, `uv run pytest`, `uv run python scripts/check_docs.py`, `uv run zensical build --strict`. Lint: `uvx ruff check` and `uvx ruff format --check` on the changed tests.
