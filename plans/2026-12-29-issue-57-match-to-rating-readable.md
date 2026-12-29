@@ -20,7 +20,7 @@ The first of two pull requests, with `Refs #57`. It adds the plain summary, spli
 6. Each of these is explained where it is first used, or before: trial, config, parameter set and `v1`, side-out, held-out, calibration, seed, replay, fingerprint, pre-registered, and net rating. Both pages link the glossary near the top.
 7. Known limitations is linked from the summary and is a top-level section.
 8. The pilot wording follows `CONTRIBUTING.md`: confirmed matches carry over and ratings can change, said together, with a link to the pilot notice and no dates.
-9. The lines that openpickleball/developers#50 edits stay byte for byte the same, on the same page: lines 133 (predictions and simulations) and 153 (rating card).
+9. The two paragraphs that openpickleball/developers#50 edits, at lines 133 (predictions and simulations) and 153 (rating card), stay on the same page and match `origin/main` byte for byte. openpickleball/developers#66 merged those edits during this work, so the text to match is the one on `main`, not the one at a6451ed.
 10. No worked example, no `v2`, and no exact limit of an abuse defense that the site does not already publish. The number of matches or days that ends a trial stays out.
 11. The full gate passes.
 
@@ -194,7 +194,7 @@ In "Pages", after the match-to-rating entry, add: "- [Exact match rules](match-r
 - **A lost or changed rule.** This is the riskiest part, and it is why the text moves word for word. The sentence check and a reviewer's section-by-section comparison cover it.
 - **A summary that is wrong for an unusual match.** Each uses "usually" where there are exceptions, and links the exact rules. Check each against backend `main`: ADR 0011, 0012, 0013, 0034, 0064, 0128, 0133, and 0148.
 - **Two places to update.** A rule change can now need both pages. The summaries hold few numbers for this reason: only the 30-day limit appears on both.
-- **Conflicts with work in progress.** #50 edits lines 133 and 153, #54 edits lines 118, 129, 131, 161, 191, 198, and 219, and #61 edits line 177. All stay on `match-to-rating.md`, and only line 191's link changes. #55 edits Home, where this adds one line.
+- **Conflicts with work in progress.** #50 edited lines 133 and 153. Its pull request, #66, merged during this work, and the rebase kept `main`'s version of both. #54 edits lines 118, 129, 131, 161, 191, 198, and 219, and #61 edits line 177. All stay on `match-to-rating.md`, and only line 191's link changes. #55 edits Home, where this adds one line.
 - **An older link to a section now lands on the summary.** The link to the exact rules is in that section.
 
 ## Proof
@@ -206,7 +206,7 @@ In "Pages", after the match-to-rating entry, add: "- [Exact match rules](match-r
 | 3 | A one-off script, not committed: split the old page into sentences, and list every one that is on neither new page. The list must hold only the edits above |
 | 6 | A reviewer finds the first use of each term |
 | 8, 10 | `tests/test_pilot_wording.py`, `tests/test_public_pages.py`, and review |
-| 9 | `grep -Fxc` finds each old line once in the new page |
+| 9 | `grep -Fxc` finds each of the two paragraphs, as they are on `origin/main`, once in the new page |
 | 11 | `uv run pytest`, `uv run python scripts/check_docs.py`, `uv run zensical build --strict` |
 
 Live drive: serve the built site. Open both pages at 320 and 1280 pixels wide, in light and dark. Follow every old anchor on `/match-to-rating/`, and the link from Network health to `#10-replay-with-provenance`. Nothing on the page scrolls sideways except the diagram, code, and tables, and nothing loads from another host.
