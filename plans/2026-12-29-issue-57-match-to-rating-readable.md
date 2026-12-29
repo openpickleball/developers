@@ -82,7 +82,7 @@ The method has limits, and you can challenge it: see [Known limitations](#known-
 > - **An exact copy** has the same teams, date, and scores. It is usually refused.
 > - **A near copy** has the same teams and date but other scores. It is usually saved and put on hold, and so is the match it resembles. Neither counts until the hold ends.
 >
-> Two teams can really play twice in one day. The sender can say so, and then both matches can count. Moderators do not settle duplicates. See [Duplicates](match-rules.md#duplicates) for how a hold ends, and for the exceptions.
+> Two teams can really play twice in one day. When one sender sent both matches, it can say so, and then both can count. Moderators do not settle duplicates. See [Duplicates](match-rules.md#duplicates) for how a hold ends, and for the exceptions.
 
 **5. Confirmation and dispute (82 to 102).** Keep the heading. The label becomes `**Implemented** in the backend.` The two API paths on line 84 move. Then:
 
@@ -93,7 +93,7 @@ The method has limits, and you can challenge it: see [Known limitations](#known-
 > - **Disputed**: a player says the score is wrong. It does not count until the dispute is settled.
 > - **Voided**: it was wrong or a repeat, or nobody confirmed it or settled its dispute in time. It does not count, but OPEN keeps it.
 >
-> A match from a verified organizer's event is confirmed when it is recorded, and so is a match from an application approved to send its own. Each first goes through a **trial**: a first period when its matches wait until a player on each team confirms them, or a moderator releases them. A match that a player sends waits for a player on each team. The sender counts as one of them.
+> A match from a verified organizer's event is confirmed when it is recorded, and so is a match from an application approved to send its own. A new organizer, and a newly approved application, first go through a **trial**: a first period when these matches wait until a player on each team confirms them, or a moderator releases them. A match that a player sends waits for a player on each team. The sender counts as one of them.
 >
 > The players settle a dispute on a match they reported. The organizer usually settles one on an event match. Moderators do not settle disputes. See [Confirmation](match-rules.md#confirmation) and [Disputes](match-rules.md#disputes) for the exceptions, the trial limits, and the time limits.
 
@@ -107,14 +107,14 @@ Line 118 is unchanged.
 
 **8. How the engine moves a rating (120 to 133).**
 
+- After the label, before line 124, add: "Three terms help here. In **side-out** scoring, only the serving team can score. **Held-out** matches are kept back while the settings are chosen, so they test the settings on play that had no part in the choice. **Calibration** adjusts a setting to fit real results. For win chances, it means that of the matches where a team is given a 70% chance, it should win about 70%."
 - Line 128: after "Each player moves by their own K", add ", which sets how far one match can move them, and". The sentence then reads "Each player moves by their own K, which sets how far one match can move them, and which grows with their RD, so a new or returning player moves faster than a settled one."
-- Before line 131, add: "Three terms help with the next part. In **side-out** scoring, only the serving team can score. **Held-out** matches are kept back while the settings are chosen, so they test the settings on play that had no part in the choice. **Calibration** adjusts the predicted chances to fit what happens: of the matches where a team is given a 70% chance, it should win about 70%."
 - Before line 133, add: "A **replay** works out every rating again from the start. It begins from each player's **seed**, their rating before any match."
 - Lines 124 to 127, 129, 131, and 133 are unchanged.
 
 **9. Live updates (135 to 139).** Unchanged.
 
-**10. Replay with provenance (141 to 147).** Before line 145, add: "A **fingerprint** is a short code worked out from the settings. Two replays with the same fingerprint used the same settings." Lines 145 and 147 are unchanged.
+**10. Replay with provenance (141 to 147).** Before line 145, add: "A config or parameter **fingerprint** is a short code worked out from the settings. Two replays with the same fingerprint used the same settings." Lines 145 and 147 are unchanged.
 
 **11. Serving ratings, Starting ratings, Reliability (149 to 171).** Unchanged.
 
@@ -122,9 +122,9 @@ Line 118 is unchanged.
 
 **Closed groups (179 to 185).** Unchanged.
 
-**Guarding against gamed ratings (187 to 210).** Line 203 becomes: "Implemented: every replay reports the **net rating** of each rating format, which is all the rating its matches added, less all they removed. So rating created by repeated matches between the same accounts shows up." In line 191, the link to Confirmation and dispute goes to `match-rules.md#confirmation`. In line 210, the link to Duplicate detection stays.
+**Guarding against gamed ratings (187 to 210).** Line 203 becomes: "Implemented: every replay reports the **net rating** of each rating format, which is all the rating its matches added, less all they removed. So rating created by repeated matches between the same accounts shows up." In line 191, the link to Confirmation and dispute goes to `match-rules.md#confirmation`, with the link text "Confirmation". In line 210, the link to Duplicate detection stays.
 
-**Known limitations (212 to 219).** `###` becomes `##`, which keeps the anchor. In line 218, the link goes to `match-rules.md#confirmation`. The rest is unchanged.
+**Known limitations (212 to 219).** `###` becomes `##`, which keeps the anchor. In line 218, the link goes to `match-rules.md#confirmation`, with the link text "Confirmation". The rest is unchanged.
 
 ### docs/match-rules.md (new)
 
@@ -137,8 +137,9 @@ This page holds the exact rules for sending, checking, confirming, and disputing
 
 These words have a set meaning here:
 
-- **Trial**: a first period for a new Organizer, or for an application newly approved to send matches with no Event. Its matches wait until a player on each team confirms them, or a moderator releases them. An Organizer that is verified again starts a new trial.
+- **Trial**: a first period for a new Organizer, or for an application newly approved to send matches with no Event. The matches the Organizer's Events receive, or that the application sends with no Event, wait until a player on each team confirms them or a moderator releases them. An Organizer that is verified again, or an application that is approved again, starts a new trial.
 - **Vouch**: to say that two matches that look alike are two real matches.
+- **Fingerprint**: here, a short code worked out from a match's teams, date, and scores, used to find repeats.
 - **Side-out**: scoring in which only the serving team can score. In rally scoring, either team can.
 - **Replay**: working out every rating again from the start.
 ```
@@ -161,7 +162,7 @@ Then the moved text, word for word, under these headings:
 Edits to the moved text, and no others:
 
 - Line 61, last sentence: "The rules from ADR 0148 below" becomes "[Repeat matches on one day](#repeat-matches-on-one-day)", with the verb to match.
-- Links to `#5-confirmation-and-dispute` (lines 63 and 67) become `#confirmation`.
+- Links to `#5-confirmation-and-dispute` (lines 63 and 67) become `#confirmation`, with the link text "Confirmation".
 - Line 84 becomes: "A player confirms or disputes a match with `POST /api/v1/matches/{code}/confirm` and `/dispute`."
 - Line 95: "one of the trial limits below" still points at the two bullets after it, so it stays.
 - Before the signals: "A signal is a message that one part of the backend sends to another when something happens."

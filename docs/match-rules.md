@@ -6,8 +6,9 @@ This page holds the exact rules for sending, checking, confirming, and disputing
 
 These words have a set meaning here:
 
-- **Trial**: a first period for a new Organizer, or for an application newly approved to send matches with no Event. Its matches wait until a player on each team confirms them, or a moderator releases them. An Organizer that is verified again starts a new trial.
+- **Trial**: a first period for a new Organizer, or for an application newly approved to send matches with no Event. The matches the Organizer's Events receive, or that the application sends with no Event, wait until a player on each team confirms them or a moderator releases them. An Organizer that is verified again, or an application that is approved again, starts a new trial.
 - **Vouch**: to say that two matches that look alike are two real matches.
+- **Fingerprint**: here, a short code worked out from a match's teams, date, and scores, used to find repeats.
 - **Side-out**: scoring in which only the serving team can score. In rally scoring, either team can.
 - **Replay**: working out every rating again from the start.
 
@@ -51,7 +52,7 @@ A match played more than 30 days before OPEN receives it is also refused, with t
 
 Each match gets a fingerprint of its teams, date, and scores. An exact duplicate of a match that is not voided is usually refused with a 409. A near duplicate (same teams and date, other scores) is usually saved with a flag that holds both matches from counting. [Repeat matches on one day](#repeat-matches-on-one-day) says when a repeat is treated differently.
 
-A partner's repeated external id is refused with a 409 too. An Event submission that repeats a player's pending match can confirm that match instead of being refused. An application's match never confirms a player's report (see [Confirmation and dispute](#confirmation)).
+A partner's repeated external id is refused with a 409 too. An Event submission that repeats a player's pending match can confirm that match instead of being refused. An application's match never confirms a player's report (see [Confirmation](#confirmation)).
 
 Moderators do not settle duplicates. See [ADR 0011](https://github.com/openpickleball/backend/blob/main/docs/adr/0011-duplicate-match-detection.md) and [ADR 0034](https://github.com/openpickleball/backend/blob/main/docs/adr/0034-lowest-level-resolution.md).
 
@@ -59,7 +60,7 @@ Moderators do not settle duplicates. See [ADR 0011](https://github.com/openpickl
 
 A hold can end in these ways:
 
-- Both matches are vouched for. The Organizer vouches for an Event match. A player on each team vouches for a self-reported match, a match an application sent with no Event, or a match recorded during its Organizer's trial (see [Confirmation and dispute](#confirmation)). While an Organizer is in its trial, nobody can vouch for its other Event matches. An application that has finished its own trial also vouches for a match it sent with no Event, unless that match had to wait for its players.
+- Both matches are vouched for. The Organizer vouches for an Event match. A player on each team vouches for a self-reported match, a match an application sent with no Event, or a match recorded during its Organizer's trial (see [Confirmation](#confirmation)). While an Organizer is in its trial, nobody can vouch for its other Event matches. An application that has finished its own trial also vouches for a match it sent with no Event, unless that match had to wait for its players.
 - Either match is voided.
 - The hold period ends, after 14 days by default, and the earlier match is confirmed. The newer match is then usually voided. If the earlier match is still pending or disputed, the hold continues.
 

@@ -54,7 +54,7 @@ OPEN compares each new match with the ones it already has.
 - **An exact copy** has the same teams, date, and scores. It is usually refused.
 - **A near copy** has the same teams and date but other scores. It is usually saved and put on hold, and so is the match it resembles. Neither counts until the hold ends.
 
-Two teams can really play twice in one day. The sender can say so, and then both matches can count. Moderators do not settle duplicates. See [Duplicates](match-rules.md#duplicates) for how a hold ends, and for the exceptions.
+Two teams can really play twice in one day. When one sender sent both matches, it can say so, and then both can count. Moderators do not settle duplicates. See [Duplicates](match-rules.md#duplicates) for how a hold ends, and for the exceptions.
 
 ## 5. Confirmation and dispute
 
@@ -67,7 +67,7 @@ A match has one of four statuses:
 - **Disputed**: a player says the score is wrong. It does not count until the dispute is settled.
 - **Voided**: it was wrong or a repeat, or nobody confirmed it or settled its dispute in time. It does not count, but OPEN keeps it.
 
-A match from a verified organizer's event is confirmed when it is recorded, and so is a match from an application approved to send its own. Each first goes through a **trial**: a first period when its matches wait until a player on each team confirms them, or a moderator releases them. A match that a player sends waits for a player on each team. The sender counts as one of them.
+A match from a verified organizer's event is confirmed when it is recorded, and so is a match from an application approved to send its own. A new organizer, and a newly approved application, first go through a **trial**: a first period when these matches wait until a player on each team confirms them, or a moderator releases them. A match that a player sends waits for a player on each team. The sender counts as one of them.
 
 The players settle a dispute on a match they reported. The organizer usually settles one on an event match. Moderators do not settle disputes. See [Confirmation](match-rules.md#confirmation) and [Disputes](match-rules.md#disputes) for the exceptions, the trial limits, and the time limits.
 
@@ -91,14 +91,14 @@ The backend pins one exact engine version from PyPI ([ADR 0095](https://github.c
 
 **Implemented** in the engine.
 
+Three terms help here. In **side-out** scoring, only the serving team can score. **Held-out** matches are kept back while the settings are chosen, so they test the settings on play that had no part in the choice. **Calibration** adjusts a setting to fit real results. For win chances, it means that of the matches where a team is given a 70% chance, it should win about 70%.
+
 The engine is an open-source Python package, `openpickleball-engine`, under AGPL-3.0-or-later. Its [rating model](https://github.com/openpickleball/engine/blob/main/docs/model.md) states every equation it uses and the function that computes each one. In short:
 
 - **Expected result.** A team's rating is the mean of its players' ratings. The gap between the two teams gives each team an expected share of the points.
 - **Performance.** By default, a team's performance is its share of all points across the match's games. The rating moves by the difference between that share and the expected share. So a team can win and still lose rating, when it wins by less than expected, and a team that loses by about as much as expected barely moves. See [match performance](https://github.com/openpickleball/engine/blob/main/docs/behavior.md#match-performance).
 - **Uncertainty.** Each rating carries a rating deviation (RD). Each player moves by their own K, which sets how far one match can move them, and which grows with their RD, so a new or returning player moves faster than a settled one. RD shrinks with each counted match and grows with inactivity. Inactivity never moves the rating itself.
 - **Weight.** The match type sets how much a match counts. Under the current defaults: tournament 1.00, league 0.90, recreational verified 0.75, and self-reported 0.40. The `v1` parameter set below uses the same weights. Longer games and more games add a little weight, up to a cap. These defaults are declared choices or uncalibrated placeholders, as the [parameter table](https://github.com/openpickleball/engine/blob/main/docs/model.md#parameters) marks each one.
-
-Three terms help with the next part. In **side-out** scoring, only the serving team can score. **Held-out** matches are kept back while the settings are chosen, so they test the settings on play that had no part in the choice. **Calibration** adjusts the predicted chances to fit what happens: of the matches where a team is given a 70% chance, it should win about 70%.
 
 The engine also ships a published parameter set, `v1`, which a caller loads on purpose with `Config.published("v1")`. It is the first set fitted on match data. It declares a scale of 1.0 in place of the default 2.9, fits the side-out win calibration, and scales K by the fitted side-out scale (1.0 / 1.112). On held-out matches it showed no measurable gain over the defaults, so `Config()` is unchanged. The evaluation's simulations also found that `v1` moves ratings faster, so losing on purpose and colluding accounts move ratings further under it. The backend uses `v1`, so this applies to the pilot ratings. See [PARAMETERS.md](https://github.com/openpickleball/engine/blob/main/PARAMETERS.md).
 
@@ -116,7 +116,7 @@ When a match is confirmed between replays, the backend queues a live update, and
 
 **Implemented** in the engine and the backend.
 
-A **fingerprint** is a short code worked out from the settings. Two replays with the same fingerprint used the same settings.
+A config or parameter **fingerprint** is a short code worked out from the settings. Two replays with the same fingerprint used the same settings.
 
 Authoritative ratings come from a deterministic replay: the engine rebuilds every rating from the seeds and the full ledger as of a date. The same ledger, seeds, config, and date always give the same result. Each replay returns its provenance: the as-of date, the config version and config fingerprint, the parameter set version and parameter fingerprint, and match counts. The backend stores that provenance with every replay, with the engine and spec versions, so any rating can be reproduced. No OPEN rating is published yet. When one is, the engine version, the parameter set version, and the parameter fingerprint will identify it. See the engine's guide to [parameter identity](https://github.com/openpickleball/engine/blob/main/docs/parameters.md#identity).
 
@@ -166,7 +166,7 @@ So the engine reports network connectivity with every player summary: whether th
 
 Each guard below is marked like the steps above. None of them costs a player anything or needs a paid verification. The guards are not complete: see [Known limitations](#known-limitations) below.
 
-**Self-reported matches.** **Implemented** in the engine and the backend. A self-reported match moves a rating only when a player on each team confirms it (see [Confirmation and dispute](match-rules.md#confirmation)). It weighs 0.40 against a tournament match's 1.00. Under the defaults and `v1`, each earlier self-reported match between the same two teams in the last 90 days halves its weight, and a fifth one in that window is rejected. In engine 1.1.0, all doubles formats share one count. It also covers matches up to 90 days after a match's date, so sending matches in another order does not avoid the limit.
+**Self-reported matches.** **Implemented** in the engine and the backend. A self-reported match moves a rating only when a player on each team confirms it (see [Confirmation](match-rules.md#confirmation)). It weighs 0.40 against a tournament match's 1.00. Under the defaults and `v1`, each earlier self-reported match between the same two teams in the last 90 days halves its weight, and a fifth one in that window is rejected. In engine 1.1.0, all doubles formats share one count. It also covers matches up to 90 days after a match's date, so sending matches in another order does not avoid the limit.
 
 **Losing on purpose to enter a lower division.** Partly **implemented**, partly **deferred**, in the backend.
 
@@ -193,5 +193,5 @@ The guards above do not stop every way to game a rating. The engine README's [Kn
 
 - **Regular partners end up with the same rating.** Two players who always play together get the same updates, so the engine cannot tell who carries whom.
 - **Losing on purpose is not detected.** A thrown match lowers the rating, and nothing in the rating's uncertainty or reliability shows it. Peak ratings limit what a player gains from it only where an organizer uses them, and they do not detect it.
-- **Made-up league matches between colluding accounts count without limit.** What stands in the way is Organizer verification or, for an application that submits directly, approval by two moderators and a trial. During the application's trial, a player on each team must confirm each such match, or a moderator may release it. After the trial, only a few matches still wait for their players (see [Confirmation and dispute](match-rules.md#confirmation)). For self-reported matches, the repeat rule shrinks the gain but does not remove it.
+- **Made-up league matches between colluding accounts count without limit.** What stands in the way is Organizer verification or, for an application that submits directly, approval by two moderators and a trial. During the application's trial, a player on each team must confirm each such match, or a moderator may release it. After the trial, only a few matches still wait for their players (see [Confirmation](match-rules.md#confirmation)). For self-reported matches, the repeat rule shrinks the gain but does not remove it.
 - **A closed group can be labeled established.** The connectivity cap meant for this is off in `Config()` and in `v1` (see [Closed groups](#closed-groups)).
