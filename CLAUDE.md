@@ -33,7 +33,7 @@ The `build` job in `pages.yml` and the `sign-off` job in `dco.yml` are required 
 ## Hard rules
 
 1. **No real player data, anywhere.** Use made-up names and OPEN Codes, such as `P-7K3M-QX9H`.
-2. **Keep the status notice.** No OPEN rating is live. The engine is the reference implementation of the OPEN rating method, and its outputs are not OPEN ratings. Never say or imply that ratings are validated or live. Keep the announcement bar and the status section on Home, and match their wording to the engine's latest release.
+2. **Keep the status notice.** Its one source is `overrides/main.html`, and `README.md` quotes it word for word. No official OPEN rating is live. Pilot ratings are unofficial and can change, and confirmed matches recorded in the pilot carry over. The engine is the reference implementation of the OPEN rating method, and its outputs are not OPEN ratings. Never say or imply that ratings are validated or live. Keep the status section on Home, and match its wording to the engine's latest release. Use the word `provisional` only as the name of the API field.
 3. **Do not name competing rating systems.** Say "standard external rating system".
 4. **Check every claim against the repository it describes, on `main`.** Mark each step of how a match becomes a rating as implemented or planned.
 5. **Link decisions, do not copy them.** Link the backend's ADRs and `CONTEXT.md`, the rating spec, and each repository's guides. A one-sentence summary is fine.
