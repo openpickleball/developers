@@ -83,3 +83,22 @@ def test_summary_links(sections: dict[str, str], target: str) -> None:
 def test_summary_has_no_code(sections: dict[str, str]) -> None:
     assert "in-short" in sections
     assert "<code" not in sections["in-short"]
+
+
+@pytest.mark.parametrize("source", ["page", "desc"])
+def test_organizer_confirms_alone_only_what_a_player_reported(
+    sections: dict[str, str], source: str
+) -> None:
+    # The backend refuses an organizer's leftover trial matches, even after
+    # the trial, so neither text may promise its own pending event matches.
+    if source == "page":
+        text = sections["5-confirmation-and-dispute"]
+        start, end = "<p>There are exceptions", "</li>"
+    else:
+        text = (REPO_ROOT / "diagrams" / "match-statuses.svg").read_text()
+        start, end = "There are exceptions", "a moderator"
+    rule = text.split(start, 1)[1].split(end, 1)[0]
+    assert "alone" in rule
+    assert "its own event" not in rule
+    assert "report" in rule
+    assert "sending the same match" in rule
