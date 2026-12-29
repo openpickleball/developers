@@ -1,6 +1,6 @@
 # Security
 
-Found a security problem? Email [security@openpb.org](mailto:security@openpb.org), or open the Security tab of the affected repository on GitHub and choose "Report a vulnerability". Please do not open a public issue.
+Found a security problem? Email <!--email_off-->[security@openpb.org](mailto:security@openpb.org)<!--/email_off-->, or open the Security tab of the affected repository on GitHub and choose "Report a vulnerability". Please do not open a public issue.
 
 The [security policy](https://github.com/openpickleball/.github/blob/main/SECURITY.md) covers what is in scope, how fast we aim to answer and fix, when a problem is made public, and how we treat good-faith research. The API also serves a [security.txt](https://api.openpb.org/.well-known/security.txt) file.
 
