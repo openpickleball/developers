@@ -135,10 +135,12 @@ This page holds the exact rules for sending, checking, confirming, and disputing
 
 **Implemented** in the backend: every rule on this page. The code is on `main`. It may not be released yet, so the live API can lag `main`.
 
-Two words come up often:
+These words have a set meaning here:
 
 - **Trial**: a first period for a new Organizer, or for an application newly approved to send matches with no Event. Its matches wait until a player on each team confirms them, or a moderator releases them. An Organizer that is verified again starts a new trial.
 - **Vouch**: to say that two matches that look alike are two real matches.
+- **Side-out**: scoring in which only the serving team can score. In rally scoring, either team can.
+- **Replay**: working out every rating again from the start.
 ```
 
 Then the moved text, word for word, under these headings:
