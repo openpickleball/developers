@@ -170,3 +170,11 @@ def test_page_with_no_entries_is_an_error(tmp_path: Path) -> None:
     result = run_check(make_records(tmp_path, ["0001"]), page)
     assert result.code == 2
     assert f"{page} has no entries" in result.stderr
+
+
+def test_page_that_cannot_be_read_is_an_error(tmp_path: Path) -> None:
+    page = tmp_path / "decisions.md"
+    page.write_bytes(entry("0001").encode() + b"\xff\n")
+    result = run_check(make_records(tmp_path, ["0001"]), page)
+    assert result.code == 2
+    assert f"{page} cannot be read" in result.stderr
