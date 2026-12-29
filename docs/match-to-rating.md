@@ -136,7 +136,7 @@ Every result reports the expected share, the actual share, the difference, the w
 
 **Implemented** in the engine and the backend.
 
-When a match is confirmed between replays, the backend queues a live update, and the engine updates the ratings at once, if its rules accept the match ([ADR 0027](https://github.com/openpickleball/backend/blob/main/docs/adr/0027-live-rating-updates-and-engine-snapshot.md)). These live updates are provisional. Each rating carries a count of live updates since the last replay, so a reader can tell a provisional rating from an authoritative one. A match played before a player's latest one waits for a replay.
+When a match is confirmed between replays, the backend queues a live update, and the engine updates the ratings at once, if its rules accept the match ([ADR 0027](https://github.com/openpickleball/backend/blob/main/docs/adr/0027-live-rating-updates-and-engine-snapshot.md)). The next replay works the rating out again, so it can still change. The backend counts the live updates since the last replay, and the API's `provisional` field is `true` until a replay has taken them in. The field is for developers: do not show the word to players. OPEN's own rating card and rating change emails do not ([ADR 0167](https://github.com/openpickleball/backend/blob/main/docs/adr/0167-no-provisional-label-for-readers.md)). A match played before a player's latest one waits for a replay.
 
 ## 10. Replay with provenance
 

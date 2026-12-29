@@ -2,19 +2,28 @@
 
 OPEN, the Open Pickleball Evaluation Network, is a free, open-source, community-governed pickleball rating network. This site explains how it works for developers, researchers, and anyone who wants to contribute: how the pieces fit together, what they are built with, and how a match becomes a rating.
 
+## The pilot
+
+OPEN's pilot is a small first run, in which a few real leagues and partner platforms will send in real match results. It has not opened yet.
+
+- **Confirmed matches carry over.** They count toward official ratings once those start, and so do confirmed matches recorded before the pilot opens. Pending, disputed, and voided matches do not count.
+- **Pilot ratings can change.** They are unofficial, and they do not carry over. Official ratings will be calculated again from the whole record of matches.
+
+The [pilot notice](https://github.com/openpickleball/.github/blob/main/PILOT.md) has the dates, how to join, and what happens to a player's data.
+
 ## Current status
 
-!!! warning "No OPEN rating is live"
+!!! warning "No official OPEN rating is live"
 
-    OPEN publishes no ratings yet. The [rating engine](https://github.com/openpickleball/engine) is the reference implementation of the OPEN rating method. Its outputs are not OPEN ratings. An app may show them to players only as provisional ratings: never called OPEN ratings, with reliability beside each one, and rebuilt by a full replay when the parameters are retuned. The engine was evaluated on one club's closed pool, and the [published evaluation](https://github.com/openpickleball/evaluation) describes it. Ratings from pools that share no players are not comparable, and the engine's parameters are retuned on a published schedule. No official version of the [rating spec](https://github.com/openpickleball/rating-spec) exists yet. A draft proposal for the first one, [RFC 0012](https://github.com/openpickleball/rating-spec/blob/main/rfcs/0012-spec-1-0-0.md), waits for the governing board, which is not seated.
+    OPEN publishes no official ratings yet. The [rating engine](https://github.com/openpickleball/engine) is the reference implementation of the OPEN rating method. Its outputs are not OPEN ratings. An app that shows a pilot rating to a player shows three things: the rating, the label "Pilot rating", and its reliability. It never calls it an OPEN rating. Ratings are rebuilt by a full replay when the parameters are retuned. The engine was evaluated on one club's closed pool, and the [published evaluation](https://github.com/openpickleball/evaluation) describes it. Ratings from pools that share no players are not comparable, and the engine's parameters are retuned on a published schedule. No official version of the [rating spec](https://github.com/openpickleball/rating-spec) exists yet. A draft proposal for the first one, [RFC 0012](https://github.com/openpickleball/rating-spec/blob/main/rfcs/0012-spec-1-0-0.md), waits for the governing board, which is not seated.
 
 What exists today:
 
-- The **backend** stores accounts, players, clubs, organizers, events, and matches. It validates match submissions, detects duplicates, and runs the confirmation and dispute workflow. It calls the engine to update and replay ratings, and serves the results as pilot ratings, the ratings OPEN shows before any OPEN rating is live, to signed-in players and approved partner applications. They are not OPEN ratings, and they can change. Every rating is a pilot rating today, though OPEN's pilot has not opened yet.
+- The **backend** stores accounts, players, clubs, organizers, events, and matches. It validates match submissions, detects duplicates, and runs the confirmation and dispute workflow. It calls the engine to update and replay ratings, and serves the results as pilot ratings, the ratings OPEN shows before any OPEN rating is live, to signed-in players and approved partner applications. They are not official OPEN ratings, and they can change, but the confirmed matches behind them carry over. Every rating is a pilot rating today, though OPEN's pilot has not opened yet.
 - The **engine** computes and replays ratings as a Python package. Version 1.1.0 is [on PyPI](https://pypi.org/project/openpickleball-engine/): install it with `pip install openpickleball-engine`, and load the published parameter set `v1` with `Config.published("v1")`. `v1` is not shown to predict better than the `Config()` defaults, which remain placeholders. Its outputs are still not OPEN ratings.
 - The **frontend** is two sites: the public site at [openpb.org](https://openpb.org), with a home page, the Terms of Service, the Privacy Policy, and a [list of organizers](https://openpb.org/organizers), and the web app at [app.openpb.org](https://app.openpb.org).
 
-OPEN plans a small pilot, in which a few real leagues and partner platforms will send in real match results. OPEN will use them to test and improve the engine. The [pilot notice](https://github.com/openpickleball/.github/blob/main/PILOT.md) explains it. The [roadmap](https://github.com/openpickleball/.github/blob/main/ROADMAP.md) lists what must happen before ratings go live, including a seated governing board and published validation results.
+OPEN will use matches from the pilot to test and improve the engine. The [roadmap](https://github.com/openpickleball/.github/blob/main/ROADMAP.md) lists what must happen before ratings go live, including a seated governing board and published validation results.
 
 ## Players never pay
 
