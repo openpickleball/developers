@@ -1,3 +1,7 @@
+---
+description: How to make a first contribution to OPEN, which repository to choose, and how to set each one up.
+---
+
 # Contributing
 
 Everyone is welcome. You don't need to write code: players, organizers, platform builders, and statisticians can all help. Start with the [organization contributing guide](https://github.com/openpickleball/.github/blob/main/CONTRIBUTING.md), which applies to every repository. A repository's own guide adds to it.

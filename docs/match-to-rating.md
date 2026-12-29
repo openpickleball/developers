@@ -1,3 +1,7 @@
+---
+description: How a match result is sent, checked, confirmed, and turned into a pilot rating, step by step, with the method's known limitations.
+---
+
 # How a match becomes a rating
 
 ## In short

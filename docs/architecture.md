@@ -1,3 +1,7 @@
+---
+description: "The parts of OPEN, what each one does, and how they connect: the web app, the backend, the engine, the rating spec, and the status page."
+---
+
 # Architecture
 
 OPEN is several parts, each with one job. Players and organizers use the web app. Behind it, the backend checks every match, keeps the record, and gives out pilot ratings. The engine does the rating math, and the rating spec will define that math in words. Other platforms, such as apps, leagues, clubs, and tournaments, can connect to the backend too, once OPEN approves them. A separate status page shows whether OPEN's main public services are up.

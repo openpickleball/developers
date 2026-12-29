@@ -39,6 +39,49 @@ nav:
   - Contributing: contributing.md
   - Glossary: glossary.md
 
+# CI fails when these copies differ from their sources. scripts/check_docs.py
+# compares the pages under llmstxt with nav and each page's front matter.
+# tests/test_llms_text.py compares the notice with overrides/main.html.
+plugins:
+  - search
+  - llmstxt:
+      full_output: llms-full.txt
+      preprocess: scripts/llms_text.py
+      markdown_description: |
+        No official OPEN rating is live. Pilot ratings are unofficial and can change. Confirmed matches recorded in the pilot carry over and count toward official ratings.
+
+        The rating engine is the reference implementation of the OPEN rating method, and its outputs are not OPEN ratings.
+
+        [llms-full.txt](https://dev.openpb.org/llms-full.txt) has every page of this site in one file. The site for partner platforms has its own [llms.txt](https://partner.openpb.org/llms.txt).
+
+        OPEN's repositories:
+
+        - [backend](https://github.com/openpickleball/backend): the API, accounts, matches, and the rating ledger
+        - [engine](https://github.com/openpickleball/engine): the reference implementation of the OPEN rating method
+        - [frontend](https://github.com/openpickleball/frontend): the web app and the openpb.org site
+        - [rating-spec](https://github.com/openpickleball/rating-spec): the rules of the rating method, and how they change
+        - [evaluation](https://github.com/openpickleball/evaluation): how well the engine predicts matches, with the method and the results
+        - [partner-docs](https://github.com/openpickleball/partner-docs): the guides and API reference for platforms, at partner.openpb.org
+        - [clients](https://github.com/openpickleball/clients): Python and TypeScript clients for the partner API
+        - [status](https://github.com/openpickleball/status): the public status page, at status.openpb.org
+        - [developers](https://github.com/openpickleball/developers): this site
+        - [brand-assets](https://github.com/openpickleball/brand-assets): the logo, colors, fonts, and images
+        - [.github](https://github.com/openpickleball/.github): the charter, governance, roadmap, and shared rules
+      sections:
+        Pages:
+          - index.md: What OPEN is, where to start as a contributor, reviewer, platform, or organizer, and the current status of the pilot and its ratings.
+          - architecture.md: "The parts of OPEN, what each one does, and how they connect: the web app, the backend, the engine, the rating spec, and the status page."
+          - stack.md: The languages, frameworks, and tools behind OPEN's backend, engine, web app, rating spec, and this site, with the reasons for the main choices.
+          - match-to-rating.md: How a match result is sent, checked, confirmed, and turned into a pilot rating, step by step, with the method's known limitations.
+          - match-rules.md: The exact rules for sending, checking, confirming, and disputing a match, with the unusual cases.
+          - security.md: How OPEN protects accounts, partner access, and personal data, the known gaps, and how to report a security problem.
+          - privacy.md: What data OPEN collects, who can see it, and what happens to it when a player deletes their account.
+          - operations.md: How OPEN's backend and web app are released, backed up, and monitored, and what happens when something breaks.
+          - decisions.md: Every architecture decision behind OPEN's backend, in one sentence each, with a link to the full record.
+          - network-health.md: "Where to see how OPEN is doing now: the status page, the rating status, and the network stats."
+          - contributing.md: How to make a first contribution to OPEN, which repository to choose, and how to set each one up.
+          - glossary.md: What OPEN's terms mean, one line each, for players, matches, ratings, and records.
+
 markdown_extensions:
   - admonition
   - attr_list

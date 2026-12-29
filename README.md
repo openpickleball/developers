@@ -2,7 +2,7 @@
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/openpickleball/developers/badge)](https://scorecard.dev/viewer/?uri=github.com/openpickleball/developers)
 
-The developer site for OPEN, the Open Pickleball Evaluation Network, served at [dev.openpb.org](https://dev.openpb.org). It explains how OPEN works for a technical audience: the architecture, the tech stack, and how a match becomes a rating.
+The developer site for OPEN, the Open Pickleball Evaluation Network, served at [dev.openpb.org](https://dev.openpb.org). It explains how OPEN works for a technical audience: the architecture, the tech stack, and how a match becomes a rating. For language models, it also publishes [llms.txt](https://dev.openpb.org/llms.txt), a list of its pages, and [llms-full.txt](https://dev.openpb.org/llms-full.txt), the text of every page in one file.
 
 > **Project status:** OPEN is in early development. No official OPEN rating is live. Pilot ratings are unofficial and can change. Confirmed matches recorded in the pilot carry over and count toward official ratings. The rating engine is the reference implementation of the OPEN rating method, and its outputs are not OPEN ratings.
 

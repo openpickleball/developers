@@ -1,3 +1,7 @@
+---
+description: The languages, frameworks, and tools behind OPEN's backend, engine, web app, rating spec, and this site, with the reasons for the main choices.
+---
+
 # Tech stack
 
 Each repository picks its own tools. This page lists them and gives the reason, with a link to the decision behind it.

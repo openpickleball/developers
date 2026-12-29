@@ -1,3 +1,7 @@
+---
+description: How OPEN's backend and web app are released, backed up, and monitored, and what happens when something breaks.
+---
+
 # Operations
 
 **In short:** Volunteers run OPEN. A new release of the backend goes live only after automated checks pass and a person approves the deploy. The database is backed up every day, and a restore from those backups has been tested. A second copy in a separate account is planned and not running yet. The public [status page](https://status.openpb.org) shows whether OPEN's main public services are up.
