@@ -60,7 +60,7 @@ Change only these. The end of each sentence is given, or the whole of it.
 - 0077: "Players can leave every ranking, club rankings under ADR 0175 included, or only the area rankings, and ADR 0103 retired the gender division rankings."
 - 0079: drop "and the record is still marked as proposed though its code is built".
 - 0097: add that a club's match list under ADR 0176 leaves some matches out.
-- 0107: "Adults can add a profile picture, ADR 0172 gives clubs one too, and since ADR 0174 no server setting holds pictures back."
+- 0107: "Adults can add a profile picture, ADR 0172 gives clubs one too, and since ADR 0174 no on/off setting holds pictures back."
 - 0145: add "ADR 0167 took a label out of it, and since ADR 0174 no server setting holds it back".
 - 0146, 0149, 0160: add "and since ADR 0174 no server setting holds it back", worded to fit.
 - 0147: add "and ADR 0177 uses the same rule for the club's match list".
