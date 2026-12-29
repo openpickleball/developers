@@ -25,16 +25,16 @@
   <text class="od-name" x="160" y="340" text-anchor="middle">append-only ledger</text>
   <text class="od-text" x="160" y="360" text-anchor="middle">(counted matches)</text>
   <line class="od-line" x1="67" y1="372" x2="67" y2="406" marker-end="url(#m2r-arrow)"/>
-  <line class="od-line" x1="228" y1="372" x2="228" y2="406" marker-end="url(#m2r-arrow)"/>
+  <line class="od-line" x1="226" y1="372" x2="226" y2="406" marker-end="url(#m2r-arrow)"/>
   <rect class="od-box" x="4" y="408" width="126" height="76" rx="8"/>
   <text class="od-name" x="67" y="433" text-anchor="middle">live update</text>
   <text class="od-text" x="67" y="453" text-anchor="middle">(until the next</text>
   <text class="od-text" x="67" y="471" text-anchor="middle">replay)</text>
-  <rect class="od-box" x="140" y="408" width="176" height="76" rx="8"/>
-  <text class="od-name" x="228" y="442" text-anchor="middle">replay with provenance</text>
-  <text class="od-text" x="228" y="462" text-anchor="middle">(authoritative)</text>
+  <rect class="od-box" x="136" y="408" width="180" height="76" rx="8"/>
+  <text class="od-name" x="226" y="442" text-anchor="middle">replay with provenance</text>
+  <text class="od-text" x="226" y="462" text-anchor="middle">(authoritative)</text>
   <line class="od-line" x1="67" y1="484" x2="67" y2="518" marker-end="url(#m2r-arrow)"/>
-  <line class="od-line" x1="228" y1="484" x2="228" y2="518" marker-end="url(#m2r-arrow)"/>
+  <line class="od-line" x1="226" y1="484" x2="226" y2="518" marker-end="url(#m2r-arrow)"/>
   <rect class="od-box" x="40" y="520" width="240" height="56" rx="8"/>
   <text class="od-name" x="160" y="544" text-anchor="middle">ratings</text>
   <text class="od-text" x="160" y="564" text-anchor="middle">(pilot ratings, not OPEN ratings)</text>
