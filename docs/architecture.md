@@ -1,6 +1,6 @@
 # Architecture
 
-OPEN is split into a few repositories, each with one job. The backend stores the match ledger and serves pilot ratings. The engine holds the rating math. The rating spec defines that math in words. The frontend is the public app.
+OPEN is several parts, each with one job. Players and organizers use the web app. Behind it, the backend checks every match, keeps the record, and gives out pilot ratings. The engine does the rating math, and the rating spec will define that math in words. Other platforms can connect to the backend too, once OPEN approves them. A separate status page shows whether everything is working.
 
 ## How the pieces fit together
 
@@ -19,7 +19,7 @@ Repository: [openpickleball/frontend](https://github.com/openpickleball/frontend
 
 Repository: [openpickleball/backend](https://github.com/openpickleball/backend).
 
-A Django project that holds every record and serves pilot ratings, which are not OPEN ratings.
+The backend is where OPEN's records live. It takes in matches, checks them, runs the engine to update ratings, and serves the results as pilot ratings, which are not OPEN ratings. It is a Django project. The details, with the decision behind each:
 
 - **One API** at `/api/v1/`, with an OpenAPI document and one error format ([ADR 0005](https://github.com/openpickleball/backend/blob/main/docs/adr/0005-api-versioning-and-error-format.md)). Records are named by OPEN Codes, never row ids ([ADR 0008](https://github.com/openpickleball/backend/blob/main/docs/adr/0008-public-identifiers.md)).
 - **Accounts** use headless sign-up, login, email verification, and password reset at `/_allauth/` ([ADR 0014](https://github.com/openpickleball/backend/blob/main/docs/adr/0014-headless-account-authentication.md)). Players must be 13 or older ([ADR 0017](https://github.com/openpickleball/backend/blob/main/docs/adr/0017-signup-age-screen.md)).

@@ -2,6 +2,40 @@
 
 OPEN, the Open Pickleball Evaluation Network, is a free, open-source, community-governed pickleball rating network. This site explains how it works for developers, researchers, and anyone who wants to contribute: how the pieces fit together, what they are built with, and how a match becomes a rating.
 
+## Start here
+
+Pick the path that fits you. The [glossary](glossary.md) explains the terms.
+
+### Contribute
+
+1. **Choose a repository.** [Architecture](architecture.md) says what each part does.
+2. **Set it up.** [Contributing](contributing.md) has the steps for each repository.
+3. **Find an issue.** Look through the [good first issues](https://github.com/search?q=org%3Aopenpickleball+label%3A%22good+first+issue%22+is%3Aopen+is%3Aissue&type=issues), or ask in [Discussions](https://github.com/openpickleball/.github/discussions).
+
+### Check the method
+
+1. [How a match becomes a rating](match-to-rating.md) explains the method, step by step.
+2. [Known limitations](match-to-rating.md#known-limitations) lists what the method does not catch.
+3. The [evaluation](https://github.com/openpickleball/evaluation) shows how the engine was tested, and on what data.
+4. The [rating spec](https://github.com/openpickleball/rating-spec) will define the official method. No official version exists yet.
+
+### Review OPEN for a platform
+
+1. [Security](security.md): how OPEN protects accounts, data, and ratings.
+2. [Privacy and data](privacy.md): what OPEN collects, and who can see it.
+3. [Operations](operations.md): how OPEN is run, backed up, and watched.
+4. [partner.openpb.org](https://partner.openpb.org): how to connect a platform. Try the [sandbox](https://partner.openpb.org/guides/sandbox/) on your own computer with made-up data, read the [API reference](https://api.openpb.org/api/v1/docs), or use the Python and TypeScript [client libraries](https://github.com/openpickleball/clients).
+
+OPEN does not ask to be your platform's only rating system.
+
+### Take part as an organizer, a volunteer, or a board member
+
+You do not need to write code.
+
+1. **What OPEN is.** The [mission charter](https://github.com/openpickleball/.github/blob/main/CHARTER.md) is one short page: free, transparent, and run by its community.
+2. **What the pilot means.** Read [The pilot](#the-pilot), just below.
+3. **How to take part.** Organizers: see [how leagues and partners join](https://github.com/openpickleball/.github/blob/main/PILOT.md#how-leagues-and-partners-join). Volunteers: see the [ways to help](https://github.com/openpickleball/.github/blob/main/CONTRIBUTING.md#ways-to-help). The governing board is not seated yet, and the governance document says [how its members are chosen](https://github.com/openpickleball/.github/blob/main/GOVERNANCE.md#selecting-and-removing-members).
+
 ## The pilot
 
 OPEN's pilot is a small first run, in which a few real leagues and partner platforms will send in real match results. It has not opened yet.
@@ -28,12 +62,6 @@ OPEN will use matches from the pilot to test and improve the engine. The [roadma
 ## Players never pay
 
 The [mission charter](https://github.com/openpickleball/.github/blob/main/CHARTER.md) rules out subscriptions, paid tiers, advertisements, and premium features, so no part of OPEN is for sale, including a rating reset or a stat. Under the [funding rules](https://github.com/openpickleball/.github/blob/main/GOVERNANCE.md#funds), every dollar in and out is published, and donors, grant makers, and sponsors get no say over ratings.
-
-## Who this site is for
-
-- **Developers** who want to contribute to the backend, engine, or frontend.
-- **Partners** (apps, league platforms, clubs, and tournaments) who want to know how OPEN takes results and serves pilot ratings. The integration docs are at [partner.openpb.org](https://partner.openpb.org).
-- **Researchers and rating enthusiasts** who want to review the methods.
 
 ## Pages
 

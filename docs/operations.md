@@ -1,5 +1,7 @@
 # Operations
 
+**In short:** Volunteers run OPEN. A change to the backend goes live only after automated checks pass and a person approves the deploy. The database is backed up every day, and a restore from those backups has been tested. A second copy in a separate account is planned and not running yet. If something breaks, the public [status page](https://status.openpb.org) shows it.
+
 This page says how OPEN's backend and web app are run: how a change reaches production, how data is backed up, and what happens when something breaks. It describes the process on `main`. The live service can be a release behind.
 
 ## How a change reaches production
