@@ -1,5 +1,7 @@
 # Privacy and data
 
+**In short:** OPEN collects only the data its features need. It never asks for payment details, a street address, or a full birthdate. Signed-in players can see each other's display names, confirmed matches, and pilot ratings, and [What OPEN collects](#what-open-collects) says who can see each detail. A player can get a copy of their data, or delete their account, in the app. Deleting an account removes the personal details on the player's profile. Any matches stay, with the player's ratings and OPEN Code, under the name "Deleted player", because other players' ratings depend on the record.
+
 The [Privacy Policy](https://openpb.org/privacy/) is what applies to players. This page explains the design behind it, for developers and partners. What it says about the policy matches version 31, which takes effect on January 30, 2027. It differs in two ways. Version 31 still describes a reset before the pilot, which was cancelled on December 28, 2026 ([backend#711](https://github.com/openpickleball/backend/issues/711#issuecomment-8168372685)). It also covers only a home club, and says that players aged 13 to 17 can show it. The version after it describes club members, club rankings, club match lists, and club pictures, and says that players that age cannot show their clubs.
 
 It describes the backend's `main`, and the live service can be a release behind. Where something is on `main` and in no release yet, the page says so.
