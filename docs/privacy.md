@@ -1,6 +1,6 @@
 # Privacy and data
 
-The [Privacy Policy](https://openpb.org/privacy/) is what applies to players. This page explains the design behind it, for developers and partners. What it says about the policy matches version 31, which takes effect on January 30, 2027. One thing differs: version 31 still describes a reset before the pilot, which was cancelled on December 28, 2026 ([backend#711](https://github.com/openpickleball/backend/issues/711)).
+The [Privacy Policy](https://openpb.org/privacy/) is what applies to players. This page explains the design behind it, for developers and partners. What it says about the policy matches version 31, which takes effect on January 30, 2027. One thing differs: version 31 still describes a reset before the pilot, which was cancelled on December 28, 2026 ([backend#711](https://github.com/openpickleball/backend/issues/711#issuecomment-8168372685)).
 
 It describes the backend's `main`, and the live service can be a release behind. Where something is on `main` and in no release yet, the page says so.
 

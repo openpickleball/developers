@@ -30,7 +30,11 @@ LINK_TARGET = re.compile(r"\]\([^)\n]*\)")
 PROVISIONAL = re.compile(r"\bprovisional", re.IGNORECASE)
 PILOT = re.compile(r"\bpilot", re.IGNORECASE)
 RESET = re.compile(
-    r"\b(?:eras(?:e[sd]?|ing|ure)|reset(?:s|ting)?|recreat(?:e[sd]?|ing))\b",
+    r"\b(?:eras(?:e[sd]?|ing|ure)|reset(?:s|ting)?|recreat(?:e[sd]?|ing)"
+    r"|wip(?:e[sd]?|ing))\b"
+    # Deleting the whole record. One player's account deletion is not a reset.
+    r"|\bdelet(?:e[sd]?|ing) (?:everything|all|accounts|matches)\b"
+    r"|\b(?:everything|all|accounts|matches)\b[^.,;]*\b(?:is|are|be|been) deleted\b",
     re.IGNORECASE,
 )
 OTHER_RESET = re.compile(
@@ -113,6 +117,12 @@ def test_file_follows_the_wording_rules(
             ),
         ),
         (pilot_resets, "The pilot opens soon. Records are erased first."),
+        (pilot_resets, "Before the pilot opens, OPEN will wipe the database."),
+        (
+            pilot_resets,
+            "Before the pilot opens, everything recorded so far is deleted.",
+        ),
+        (pilot_resets, "OPEN will delete all accounts before the pilot."),
         (pilot_resets, "The pilot fee was cancelled. A reset erases every match."),
     ],
 )
@@ -132,6 +142,8 @@ def test_rule_finds_planted_text(
         (pilot_resets, "The pilot sells nothing, including a rating reset."),
         (pilot_resets, "A reset before the pilot was cancelled."),
         (pilot_resets, "Pilot ratings count recreational matches."),
+        (pilot_resets, "A player in the pilot can delete their account."),
+        (pilot_resets, "In the pilot, a deleted account keeps its matches."),
         (pilot_resets, "[The pilot](https://example.org/pilot-reset.md) is small."),
     ],
 )

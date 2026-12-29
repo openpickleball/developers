@@ -11,7 +11,7 @@ Domain skills: none applicable. This is Markdown, one theme template block, one 
 3. Home and the glossary say together that confirmed matches carry over and that ratings can change. They say "confirmed", and that pilot ratings themselves do not carry over.
 4. Home says what an app shows a player: the rating, the label "Pilot rating", and its reliability.
 5. No page or diagram uses the word "provisional" except as the API field name, in code format, explained in plain words.
-6. No page says that a reset will erase records. Decisions says that the reset in ADR 0152 was cancelled on December 28, 2026, and links backend#711.
+6. No page says that a reset will erase records. Decisions says that the reset in ADR 0152 was cancelled on December 28, 2026, and links the comment on backend#711 that cancelled it, because the issue's title and body still describe the reset.
 7. The privacy page stays at policy version 31, because openpickleball/frontend#986 is still open, and says how that version differs.
 8. `CONTRIBUTING.md` states the same rules.
 9. A test fails if the reset or the old labeling rule comes back.
@@ -52,7 +52,7 @@ Line 4 becomes the notice in criterion 1, on one line.
 
 ### docs/match-to-rating.md
 
-- 139: replace the two sentences from "These live updates are provisional." to "an authoritative one." with: "The next replay works the rating out again, so it can still change. Until then, the API's `provisional` field is `true` for that rating, and `live_updates_since_recalculation` counts the live updates since the last replay. The field is for developers. An app does not show the word to players ([ADR 0167](https://github.com/openpickleball/backend/blob/main/docs/adr/0167-no-provisional-label-for-readers.md))."
+- 139: replace the two sentences from "These live updates are provisional." to "an authoritative one." with: "The next replay works the rating out again, so it can still change. The backend counts the live updates since the last replay, and the API's `provisional` field is `true` until a replay has taken them in. The field is for developers: do not show the word to players. OPEN's own rating card and rating change emails do not ([ADR 0167](https://github.com/openpickleball/backend/blob/main/docs/adr/0167-no-provisional-label-for-readers.md))."
 
 ### diagrams/match-to-rating.svg
 
@@ -61,12 +61,12 @@ Line 4 becomes the notice in criterion 1, on one line.
 
 ### docs/privacy.md
 
-- 3: add at the end: "One thing differs: version 31 still describes a reset before the pilot, which was cancelled on December 28, 2026 ([backend#711](https://github.com/openpickleball/backend/issues/711))." The version number stays 31.
+- 3: add at the end: "One thing differs: version 31 still describes a reset before the pilot, which was cancelled on December 28, 2026 ([backend#711](https://github.com/openpickleball/backend/issues/711#issuecomment-8168372685))." The version number stays 31.
 - 80: "Audit events are kept for good, except that one reset before the pilot opens erases everything recorded before it." becomes "Audit events are kept for good."
 
 ### docs/decisions.md
 
-- 199: the sentence becomes "This record planned to erase everything recorded before the pilot, but that reset was cancelled on December 28, 2026, so accounts and matches stay ([backend#711](https://github.com/openpickleball/backend/issues/711))." The line must still match `ADR_ENTRY` in `tests/test_public_pages.py`.
+- 199: the sentence becomes "This record planned to erase everything recorded before the pilot, but that reset was cancelled on December 28, 2026, so accounts and matches stay ([backend#711](https://github.com/openpickleball/backend/issues/711#issuecomment-8168372685))." The line must still match `ADR_ENTRY` in `tests/test_public_pages.py`.
 
 ### README.md
 
@@ -84,7 +84,7 @@ Carries the SPDX line. Follow the style of `tests/test_public_pages.py`: small t
 
 - The announce block's text equals the notice, and `README.md` contains it.
 - Label rule, on every public file and `README.md`: "provisional" in any case, outside code (inline or fenced) and link targets, is a problem. ADR 0167's file name holds the word, so targets are skipped. Planted: the old sentence from Home line 9.
-- Reset rule, on the same files: a line that speaks of the pilot and of erasing, or of a reset or recreating the database, is a problem unless the sentence that speaks of the reset says that it was cancelled. Link targets are skipped, because ADR 0152's file name holds "pilot-reset". Planted: the old sentences from privacy line 80 and decisions line 199. It must accept "reset a password", "a rating reset", and "recreational".
+- Reset rule, on the same files: a line that speaks of the pilot and of erasing or wiping, of a reset, of recreating the database, or of deleting everything, all, accounts, or matches, is a problem unless the sentence that speaks of the reset says that it was cancelled. Link targets are skipped, because ADR 0152's file name holds "pilot-reset". Planted: the old sentences from privacy line 80 and decisions line 199, and the same claim worded with "wipe" and "deleted". It must accept one player's account deletion, "reset a password", "a rating reset", and "recreational".
 - Home's pilot section comes before `## Current status`, links the pilot notice, says "carry over", "confirmed", and "can change", and names no year. The glossary's Pilot entry says all three too.
 
 ## Order of work
