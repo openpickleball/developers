@@ -36,6 +36,7 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Game Format**: how each game is scored: side-out or rally, points to win (11, 15, or 21), the margin to win by (1 or 2), and an optional score cap.
 - **Match Type**: where the result came from: tournament, league, verified rec play, or self-reported.
 - **Confirmation**: agreement that a reported score is correct. Only a confirmed Match can count.
+- **Trial**: a first period for a new Organizer, or for an application newly approved to send matches with no Event. The matches the Organizer's Events receive, or that the application sends with no Event, wait until a player on each team confirms them or a moderator releases them. An Organizer that is verified again, or an application that is approved again, starts a new trial.
 - **Dispute**: a participant's statement that a score is wrong. The Match stops counting until the players or the Event's Organizer settle it. A Partner Application that has finished its trial can also end a dispute on a Match it sent with no Event. If nobody settles it in time, the Match is voided.
 - **Void Dispute**: a participant's statement that a member of the Event's Organizer was wrong to void their Match. The Match stays voided, and only a new Match can bring the result back.
 - **Correction**: the new Match that replaces a wrong one. The wrong one is voided, never edited.
@@ -59,6 +60,8 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Seed**: a Player's starting Rating before any OPEN matches. It is the engine's default in singles and doubles: OPEN takes no rating from another system.
 - **Replay**: rebuilding all Ratings from Seeds and the full Ledger as of a date. It gives the authoritative Ratings.
 - **Replay Info**: the provenance stored with every Replay: as-of date, config version and config fingerprint, parameter set version and parameter fingerprint, and match counts.
+- **Parameter Set**: a published group of engine settings with a name, such as `v1`. Its values never change under that name.
+- **Net Rating**: all the rating that a Replay's matches added in one Rating Format, less all they removed. Every Replay reports it.
 - **Live Update**: a rating change applied when a Match arrives, between Replays. The next Replay can change it. The API's `provisional` field is true on a Rating until a Replay has taken in its latest changes.
 - **Clamped**: a player whose change was cut short by the rating floor or ceiling.
 

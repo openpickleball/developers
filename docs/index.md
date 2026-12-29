@@ -40,6 +40,7 @@ The [mission charter](https://github.com/openpickleball/.github/blob/main/CHARTE
 - [Architecture](architecture.md): the repositories and services, and how they fit together.
 - [Tech stack](stack.md): what each repository is built with, and why.
 - [How a match becomes a rating](match-to-rating.md): each step from submission to rating, marked as implemented, planned, or deferred.
+- [Exact match rules](match-rules.md): who may send a match, how it is checked and confirmed, and the unusual cases.
 - [Security](security.md): how OPEN protects accounts, data, and ratings, and how to report a problem.
 - [Privacy and data](privacy.md): what OPEN collects and why, who can see it, and how it is exported and deleted.
 - [Operations](operations.md): how a change reaches production, backups, monitoring, and incidents.

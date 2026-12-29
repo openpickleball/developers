@@ -1,5 +1,20 @@
 # How a match becomes a rating
 
+## In short
+
+1. **Someone sends in a result.** A player, an organizer, or an app sends the teams, the date, and the score of each game.
+2. **OPEN checks it.** The sender must be allowed to send it, the score must be possible, and OPEN must not already have the match.
+3. **The match is confirmed.** A result from a verified organizer's event is usually confirmed at once. A new organizer's results first go through a trial, when the players confirm them. A result that a player sends needs a player on each team to confirm it.
+4. **A wrong score can be disputed.** The match stops counting until the dispute is settled.
+5. **The rating moves.** OPEN compares the share of the points each team won with the share it expected from the players' ratings. A team that does better than expected goes up, even if it loses. A team that does worse goes down, even if it wins. A new player's rating moves faster than a settled one, and a tournament match counts more than one that players report themselves.
+6. **OPEN works every rating out again.** On a schedule, and when a counted match changes, it rebuilds all ratings from the full record of matches. So a rating can change when the player has not played.
+
+These are pilot ratings, not official OPEN ratings. They can change, and confirmed matches recorded in the pilot carry over and count toward official ratings. The [pilot notice](https://github.com/openpickleball/.github/blob/main/PILOT.md) says more.
+
+The method has limits, and you can challenge it: see [Known limitations](#known-limitations). The [exact match rules](match-rules.md) cover unusual matches, and the [glossary](glossary.md) explains the terms.
+
+## The steps
+
 A match passes through several steps before it can move a rating. Each step below is marked:
 
 - **Implemented**: the code is on `main` in the named repository. It may not be released yet, so the live API can lag `main`. The [live OpenAPI document](https://api.openpb.org/api/v1/openapi.json) shows what the API serves now.
@@ -16,104 +31,59 @@ The short version: the backend takes, checks, and confirms matches, and keeps th
 
 **Implemented** in the backend, for players, organizers, and partners.
 
-Every path that adds a match calls one service, `record_match()`, so every path gets the same checks:
-
-- **Players** send a match they played in to `POST /api/v1/matches/`.
-- **Organizers** enter one match or upload a CSV file of results for an Event ([ADR 0036](https://github.com/openpickleball/backend/blob/main/docs/adr/0036-csv-results-files.md)).
-- **Partners** with an approved application send one match to `/api/v1/partner/matches` ([ADR 0085](https://github.com/openpickleball/backend/blob/main/docs/adr/0085-partner-match-submission-and-reads.md)), or up to 100 to `/api/v1/partner/matches/bulk`. See the [partner docs](https://partner.openpb.org).
-
-Players are named by OPEN Code. An example body for a player's own match, with made-up codes:
-
-```json
-{
-  "format": "doubles",
-  "played_on": "2026-11-14",
-  "team_a": ["P-7K3M-QX9H", "P-4TNW-2R8N"],
-  "team_b": ["P-9HDQ-6MA2", "P-2ZC8-VJ5M"],
-  "games": [{"team_a": 11, "team_b": 7}, {"team_a": 9, "team_b": 11}, {"team_a": 11, "team_b": 8}]
-}
-```
+A player sends a match they played in. An organizer enters one match, or uploads a file of results for an event. An approved partner application sends one match, or many at once. Every path gets the same checks, and players are named by OPEN Code. See [How a match is sent](match-rules.md#how-a-match-is-sent).
 
 ## 2. Permission check
 
 **Implemented** in the backend.
 
-The submitter is checked before anything else, so a refused submitter learns nothing about other matches. A refusal is a 403. Who may submit depends on the match:
-
-- **A match with an Event** needs authority for that Event. That is a member of its verified Organizer, with two-factor authentication, or an approved Partner Application that the Organizer owns or granted. If the match or its Event names a Club, that Club must also have granted the Organizer.
-- **A match with no Event, from an application**, needs a separate approval by two moderators ([ADR 0128](https://github.com/openpickleball/backend/blob/main/docs/adr/0128-approved-apps-submit-matches-directly.md)). Such a match may name a Club, but only if that Club granted the application.
-- **Any other match with no Event** is a self-submission. Only a player in the match may send it.
-
-A role at a Club gives no right to submit. See [ADR 0012](https://github.com/openpickleball/backend/blob/main/docs/adr/0012-match-submission-permissions.md) and [ADR 0021](https://github.com/openpickleball/backend/blob/main/docs/adr/0021-organizers-are-the-trusted-submitters.md).
+OPEN checks the sender before anything else. A match in an event needs authority for that event. An application needs a separate approval to send matches with no event. Any other match with no event can be sent only by a player in it. A role at a club gives no right to submit. See [Who may send a match](match-rules.md#who-may-send-a-match).
 
 ## 3. Validation
 
 **Implemented** in the backend.
 
-One function, `validate_match()`, holds the match rules. In each game, the winner reaches the target and wins by 2 (past the target, by exactly 2), unless the match is set to win by 1 or has a score cap. Team size fits the format, and no player appears twice. A match is best of 1, 3, or 5, with games to 11, 15, or 21 and side-out or rally scoring, and its 1 to 5 games decide it. The date is not in the future or outside the Event's dates. The function reports every problem at once, as a 422 with one item per problem. A validation message never repeats the submitted value.
-
-A match played more than 30 days before OPEN receives it is also refused, with the code `too_old`. A correction may keep the old date ([ADR 0133](https://github.com/openpickleball/backend/blob/main/docs/adr/0133-matches-older-than-30-days-are-refused.md)).
+The score must be possible under the match's own format, the teams must fit it, and the date must make sense. A match played more than 30 days before OPEN receives it is refused, except that a correction may keep the old date. See [Validation rules](match-rules.md#validation-rules).
 
 ## 4. Duplicate detection
 
 **Implemented** in the backend.
 
-Each match gets a fingerprint of its teams, date, and scores. An exact duplicate of a match that is not voided is usually refused with a 409. A near duplicate (same teams and date, other scores) is usually saved with a flag that holds both matches from counting. The rules from ADR 0148 below say when a repeat is treated differently.
+OPEN compares each new match with the ones it already has.
 
-A partner's repeated external id is refused with a 409 too. An Event submission that repeats a player's pending match can confirm that match instead of being refused. An application's match never confirms a player's report (see [Confirmation and dispute](#5-confirmation-and-dispute)).
+- **An exact copy** has the same teams, date, and scores. It is usually refused.
+- **A near copy** has the same teams and date but other scores. It is usually saved and put on hold, and so is the match it resembles. Neither counts until the hold ends.
 
-A hold can end in these ways:
-
-- Both matches are vouched for. The Organizer vouches for an Event match. A player on each team vouches for a self-reported match, a match an application sent with no Event, or a match recorded during its Organizer's trial (see [Confirmation and dispute](#5-confirmation-and-dispute)). While an Organizer is in its trial, nobody can vouch for its other Event matches. An application that has finished its own trial also vouches for a match it sent with no Event, unless that match had to wait for its players.
-- Either match is voided.
-- The hold period ends, after 14 days by default, and the earlier match is confirmed. The newer match is then usually voided. If the earlier match is still pending or disputed, the hold continues.
-
-The rules above are the usual case. [ADR 0148](https://github.com/openpickleball/backend/blob/main/docs/adr/0148-repeat-matches-on-one-day.md) makes exceptions to them and adds to them:
-
-- One sender can say that two matches of the same teams on one day are two, and then both can count. An application sends two external ids. An organizer lists both in its results file, with a match number for each when the scores are the same. A player names the earlier report, but cannot name a match from an organizer or application.
-- A player's report that is not confirmed usually does not stop a match from an organizer or application. That match is recorded beside the report and counts. If the report is confirmed later with the same scores, only the recorded match counts. If it is confirmed with other scores, both are held.
-- Between a player's report and such a match with other scores, the hold period starts when the report is confirmed. A report with other scores that nobody has confirmed is not voided at the end of the hold period. Like any pending match, it is voided if nobody confirms it in time.
-- A hold can also end when one sender has sent both matches.
-
-None of this ends a hold with a disputed match.
-
-Moderators do not settle duplicates. See [ADR 0011](https://github.com/openpickleball/backend/blob/main/docs/adr/0011-duplicate-match-detection.md) and [ADR 0034](https://github.com/openpickleball/backend/blob/main/docs/adr/0034-lowest-level-resolution.md).
+Two teams can really play twice in one day. When one sender sent both matches, it can say so, and then both can count. Moderators do not settle duplicates. See [Duplicates](match-rules.md#duplicates) for how a hold ends, and for the exceptions.
 
 ## 5. Confirmation and dispute
 
-**Implemented** in the backend, including the player operations `POST /api/v1/matches/{code}/confirm` and `/dispute`.
+**Implemented** in the backend.
 
-A match has four statuses: pending, confirmed, disputed, and voided. How it is confirmed depends on who sent it:
+A match has one of four statuses:
 
-- **An Event match** is confirmed when it is created. The exception is a new Organizer's trial. Its matches then stay pending until a player on each team confirms them or a moderator releases them ([ADR 0064](https://github.com/openpickleball/backend/blob/main/docs/adr/0064-organizer-and-application-vetting.md)).
-- **A match an application sent with no Event** stays pending during the application's own trial, until a player on each team confirms it or a moderator releases it. After the trial, the match is confirmed when it is recorded. The exception is one that repeats an earlier trial match or disputed match, which waits for its players too ([ADR 0128](https://github.com/openpickleball/backend/blob/main/docs/adr/0128-approved-apps-submit-matches-directly.md)).
-- **A self-submission** stays pending until a player on each team confirms it. Sending it counts as the submitter's own confirmation. It is also confirmed when someone with authority over an Event, whose Organizer is not in its trial, submits the same match (same teams, date, and scores) as a single match, not in a CSV upload or a bulk request. No application can confirm one: its match is recorded as its own, beside the report. Of the matches that Organizers and applications send, only a single one that an Organizer's member adds confirms a report ([ADR 0148](https://github.com/openpickleball/backend/blob/main/docs/adr/0148-repeat-matches-on-one-day.md)). A report confirmed without a player on each team stays self-reported, and it moves no rating until a player on each team has confirmed it. A player can add that confirmation later, and OPEN then rates the match ([ADR 0024](https://github.com/openpickleball/backend/blob/main/docs/adr/0024-engine-match-type-confirmers-and-rating-format.md)).
+- **Pending**: it waits for its players to confirm it. It does not count yet.
+- **Confirmed**: the score is agreed, or it came from a trusted sender. It can count.
+- **Disputed**: a player says the score is wrong. It does not count until the dispute is settled.
+- **Voided**: it was wrong or a repeat, or nobody confirmed it or settled its dispute in time. It does not count, but OPEN keeps it.
 
-A player may dispute a match once, and may withdraw the dispute. A disputed match stops counting until the dispute is settled:
+A match from a verified organizer's event is confirmed when it is recorded, and so is a match from an application approved to send its own. A new organizer, and a newly approved application, first go through a **trial**: a first period when these matches wait until a player on each team confirms them, or a moderator releases them. A match that a player sends waits for a player on each team. The sender counts as one of them.
 
-- The players settle a self-reported match, by withdrawing the dispute or correcting the match.
-- The Organizer settles an Event match, unless one of the trial limits below applies.
-- A dispute ends only by withdrawal or expiry on a match recorded during its Organizer's trial, and on any Event match while its Organizer is in its trial.
-- The same is true of a match an application sent with no Event, during the application's own trial. After the trial, the application can also end the dispute by voiding or correcting the match, but never by confirming it.
-- A dispute nobody settles expires after 30 days by default, and the match is voided.
-
-A player can also dispute a void made by a member of the Event's Organizer, for 30 days after it, unless the void settled an earlier dispute. The voided match stays voided, whatever the outcome. The Organizer either upholds the void or brings the result back as a new match. If nobody settles the dispute, the void stands ([ADR 0131](https://github.com/openpickleball/backend/blob/main/docs/adr/0131-players-dispute-an-organizers-void.md)).
-
-Moderators do not settle disputes ([ADR 0034](https://github.com/openpickleball/backend/blob/main/docs/adr/0034-lowest-level-resolution.md)). A daily task voids a match that is still pending after 30 days by default, and no setting turns this off. See [ADR 0013](https://github.com/openpickleball/backend/blob/main/docs/adr/0013-match-confirmation-and-changes.md) and [ADR 0015](https://github.com/openpickleball/backend/blob/main/docs/adr/0015-first-party-match-endpoints.md).
+The players settle a dispute on a match they reported. The organizer usually settles one on an event match. Moderators do not settle disputes. See [Confirmation](match-rules.md#confirmation) and [Disputes](match-rules.md#disputes) for the exceptions, the trial limits, and the time limits.
 
 ## 6. The append-only ledger and corrections
 
 **Implemented** in the backend.
 
-The ledger is the ordered record of every counted match, and it is the source of truth for ratings. A match is never deleted, and only its status ever changes. A wrong match is voided, and a correction is a new match that points to it, so the ledger keeps both. A match counts when it is confirmed and no open duplicate flag holds it. The backend sends every counted match to the engine, but the engine does not rate one that its own rules reject, such as a self-reported match that a player on each team has not confirmed. Every status change writes an Audit Event to an append-only audit log ([ADR 0007](https://github.com/openpickleball/backend/blob/main/docs/adr/0007-append-only-audit-log.md)). Some changes send a signal inside their transaction, for other parts of the backend to use. Confirming a match sends `match_confirmed`, even when a duplicate flag still holds it, so a receiver checks whether the match counts. Voiding, correcting, or disputing a counting match, or holding it with a new flag, sends `match_changed`, and so does a held match counting again because the match holding it was voided or both matches were vouched for. A correction of a counting match sends `match_changed` instead of `match_confirmed`. The ratings app listens to both: the first asks for a live update, and the second asks for a replay.
+The ledger is the ordered record of every counted match, and it is the source of truth for ratings. A match is never deleted, and only its status ever changes. A wrong match is voided, and a correction is a new match that points to it, so the ledger keeps both. A match counts when it is confirmed and no open duplicate flag holds it. The backend sends every counted match to the engine, but the engine does not rate one that its own rules reject, such as a self-reported match that a player on each team has not confirmed. Every status change writes an Audit Event to an append-only audit log ([ADR 0007](https://github.com/openpickleball/backend/blob/main/docs/adr/0007-append-only-audit-log.md)).
 
-There are three more signals. `match_teams_confirmed` is sent when a player's confirmation completes both teams on a self-reported match that was already confirmed, and the ratings app then asks for a live update. `match_corrected` and `match_voided` are sent whether or not the match counted, and webhooks use them ([ADR 0135](https://github.com/openpickleball/backend/blob/main/docs/adr/0135-webhook-events-outbox.md)).
-
-An approved application can register webhook endpoints, and OPEN sends them signed events about rating and match changes. The backend's [webhooks guide](https://github.com/openpickleball/backend/blob/main/docs/partners/webhooks.md) has the details.
+Backend developers can read about the [signals and webhooks](match-rules.md#backend-signals-and-webhooks) that follow a status change.
 
 ## 7. Engine adapter
 
 **Implemented** in the backend.
+
+The engine reads its settings from a **config**. In code, `Config()` is the engine's default settings. A **parameter set** is a published group of settings with a name, such as `v1`, and the engine loads one by that name.
 
 The backend pins one exact engine version from PyPI ([ADR 0095](https://github.com/openpickleball/backend/blob/main/docs/adr/0095-install-the-engine-from-pypi.md)). It loads the engine's published parameter set `v1`, so the pilot ratings come from `v1`, not from the `Config()` defaults. One adapter module maps counted matches to the engine's input. See the backend's [engine guide](https://github.com/openpickleball/backend/blob/main/docs/engine.md). The match type comes from the Event's kind. For a match an approved application sent with no Event, it comes from the application's label: tournament, league, or recreational verified. A player's own submission is self-reported. The backend never computes ratings itself: the math lives in the engine.
 
@@ -121,14 +91,18 @@ The backend pins one exact engine version from PyPI ([ADR 0095](https://github.c
 
 **Implemented** in the engine.
 
+Three terms help here. In **side-out** scoring, only the serving team can score. **Held-out** matches are kept back while the settings are chosen, so they test the settings on play that had no part in the choice. **Calibration** adjusts a setting to fit real results. For win chances, it means that of the matches where a team is given a 70% chance, it should win about 70%.
+
 The engine is an open-source Python package, `openpickleball-engine`, under AGPL-3.0-or-later. Its [rating model](https://github.com/openpickleball/engine/blob/main/docs/model.md) states every equation it uses and the function that computes each one. In short:
 
 - **Expected result.** A team's rating is the mean of its players' ratings. The gap between the two teams gives each team an expected share of the points.
 - **Performance.** By default, a team's performance is its share of all points across the match's games. The rating moves by the difference between that share and the expected share. So a team can win and still lose rating, when it wins by less than expected, and a team that loses by about as much as expected barely moves. See [match performance](https://github.com/openpickleball/engine/blob/main/docs/behavior.md#match-performance).
-- **Uncertainty.** Each rating carries a rating deviation (RD). Each player moves by their own K, which grows with their RD, so a new or returning player moves faster than a settled one. RD shrinks with each counted match and grows with inactivity. Inactivity never moves the rating itself.
+- **Uncertainty.** Each rating carries a rating deviation (RD). Each player moves by their own K, which sets how far one match can move them, and which grows with their RD, so a new or returning player moves faster than a settled one. RD shrinks with each counted match and grows with inactivity. Inactivity never moves the rating itself.
 - **Weight.** The match type sets how much a match counts. Under the current defaults: tournament 1.00, league 0.90, recreational verified 0.75, and self-reported 0.40. The `v1` parameter set below uses the same weights. Longer games and more games add a little weight, up to a cap. These defaults are declared choices or uncalibrated placeholders, as the [parameter table](https://github.com/openpickleball/engine/blob/main/docs/model.md#parameters) marks each one.
 
 The engine also ships a published parameter set, `v1`, which a caller loads on purpose with `Config.published("v1")`. It is the first set fitted on match data. It declares a scale of 1.0 in place of the default 2.9, fits the side-out win calibration, and scales K by the fitted side-out scale (1.0 / 1.112). On held-out matches it showed no measurable gain over the defaults, so `Config()` is unchanged. The evaluation's simulations also found that `v1` moves ratings faster, so losing on purpose and colluding accounts move ratings further under it. The backend uses `v1`, so this applies to the pilot ratings. See [PARAMETERS.md](https://github.com/openpickleball/engine/blob/main/PARAMETERS.md).
+
+A **replay** works out every rating again from the start. It begins from each player's **seed**, their rating before any match.
 
 Every result reports the expected share, the actual share, the difference, the weight, and each player's change, so any rating change can be explained from the match that caused it. A replay of the same ledger, seeds, config, and date always gives the same ratings, so any change can also be reproduced (see [Replay with provenance](#10-replay-with-provenance)). The engine can also predict a match before it is played, as an expected point share and a win probability. The API can give a signed-in player a prediction for a match they would play in ([ADR 0146](https://github.com/openpickleball/backend/blob/main/docs/adr/0146-match-prediction.md)), and show how a score would move their own pilot rating ([ADR 0160](https://github.com/openpickleball/backend/blob/main/docs/adr/0160-simulating-how-a-score-moves-a-rating.md)).
 
@@ -141,6 +115,8 @@ When a match is confirmed between replays, the backend queues a live update, and
 ## 10. Replay with provenance
 
 **Implemented** in the engine and the backend.
+
+A config or parameter **fingerprint** is a short code worked out from the settings. Two replays with the same fingerprint used the same settings.
 
 Authoritative ratings come from a deterministic replay: the engine rebuilds every rating from the seeds and the full ledger as of a date. The same ledger, seeds, config, and date always give the same result. Each replay returns its provenance: the as-of date, the config version and config fingerprint, the parameter set version and parameter fingerprint, and match counts. The backend stores that provenance with every replay, with the engine and spec versions, so any rating can be reproduced. No OPEN rating is published yet. When one is, the engine version, the parameter set version, and the parameter fingerprint will identify it. See the engine's guide to [parameter identity](https://github.com/openpickleball/engine/blob/main/docs/parameters.md#identity).
 
@@ -174,6 +150,8 @@ Engine 1.1.0 also keeps the reliability number itself below 60 until a player ha
 
 **Implemented** in the engine: the tools. An initial evaluation is published. **Planned**: an evaluation on matches submitted through OPEN, and testing the engine on real matches in the pilot.
 
+A test is **pre-registered** when its plan is published and locked before the results exist, so nobody can fit the plan to the results.
+
 The engine predicts each match from ratings that have not seen it yet, then scores those predictions for error and calibration. It also fits the expectation scale and the win probability calibration, and says when the data do not pin a value down. See [evaluation and calibration](https://github.com/openpickleball/engine/blob/main/docs/model.md#evaluation-and-calibration). The [evaluation repository](https://github.com/openpickleball/evaluation) holds the methodology and results of an initial evaluation on one club's play. It was not pre-registered, so no result in it is confirmatory. A planned test on that club's later play was withdrawn before it was scored. The next evaluation will use matches submitted through OPEN, under a method published before any of them is scored. That [method](https://github.com/openpickleball/evaluation/blob/main/METHOD.md) is a draft. The initial evaluation compares the engine with standard rating algorithms run on the same matches. OPEN will also use matches from the pilot to test and improve the engine (see the [pilot notice](https://github.com/openpickleball/.github/blob/main/PILOT.md)). Publishing validation results is a step that the [roadmap](https://github.com/openpickleball/.github/blob/main/ROADMAP.md) requires before any rating goes live.
 
 ## Closed groups
@@ -188,7 +166,7 @@ So the engine reports network connectivity with every player summary: whether th
 
 Each guard below is marked like the steps above. None of them costs a player anything or needs a paid verification. The guards are not complete: see [Known limitations](#known-limitations) below.
 
-**Self-reported matches.** **Implemented** in the engine and the backend. A self-reported match moves a rating only when a player on each team confirms it (see [Confirmation and dispute](#5-confirmation-and-dispute)). It weighs 0.40 against a tournament match's 1.00. Under the defaults and `v1`, each earlier self-reported match between the same two teams in the last 90 days halves its weight, and a fifth one in that window is rejected. In engine 1.1.0, all doubles formats share one count. It also covers matches up to 90 days after a match's date, so sending matches in another order does not avoid the limit.
+**Self-reported matches.** **Implemented** in the engine and the backend. A self-reported match moves a rating only when a player on each team confirms it (see [Confirmation](match-rules.md#confirmation)). It weighs 0.40 against a tournament match's 1.00. Under the defaults and `v1`, each earlier self-reported match between the same two teams in the last 90 days halves its weight, and a fifth one in that window is rejected. In engine 1.1.0, all doubles formats share one count. It also covers matches up to 90 days after a match's date, so sending matches in another order does not avoid the limit.
 
 **Losing on purpose to enter a lower division.** Partly **implemented**, partly **deferred**, in the backend.
 
@@ -200,7 +178,7 @@ The engine does not cap how far one match can move a rating, beyond the 2.0 to 8
 **Multiple and colluding accounts.** Partly **implemented**, partly **deferred**.
 
 - Implemented: an established rating needs verified matches, from an Event an Organizer runs or from an application approved to submit directly. So accounts that only confirm each other's self-reported matches can never become established.
-- Implemented: every replay reports the net rating its matches added to or removed from each rating format, so rating created by repeated matches between the same accounts shows up.
+- Implemented: every replay reports the **net rating** of each rating format, which is all the rating its matches added, less all they removed. So rating created by repeated matches between the same accounts shows up.
 - Implemented: flag unusual submissions from trusted submitters, such as an Organizer's first matches or a large batch ([ADR 0049](https://github.com/openpickleball/backend/blob/main/docs/adr/0049-flag-unusual-submissions.md)).
 - Deferred: detect rings of accounts that confirm each other's matches, for example a set of players whose matches are almost all against each other, from data OPEN already holds ([backend#209](https://github.com/openpickleball/backend/issues/209)).
 - Deferred: show anomaly flags to organizers in a feed ([backend#213](https://github.com/openpickleball/backend/issues/213)).
@@ -209,11 +187,11 @@ The deferred work waits until ratings are used for something worth gaming. A pro
 
 Moderators see each Organizer's flag counts today. OPEN never applies an automatic penalty for them: an anomaly flag does not change a rating or stop a match counting. (A near duplicate flag is different: it holds a match, as [Duplicate detection](#4-duplicate-detection) says.)
 
-### Known limitations
+## Known limitations
 
 The guards above do not stop every way to game a rating. The engine README's [Known limitations](https://github.com/openpickleball/engine/blob/main/README.md#known-limitations) lists what the engine does not catch, found by simulating leagues of invented players. Reliability flags none of them.
 
 - **Regular partners end up with the same rating.** Two players who always play together get the same updates, so the engine cannot tell who carries whom.
 - **Losing on purpose is not detected.** A thrown match lowers the rating, and nothing in the rating's uncertainty or reliability shows it. Peak ratings limit what a player gains from it only where an organizer uses them, and they do not detect it.
-- **Made-up league matches between colluding accounts count without limit.** What stands in the way is Organizer verification or, for an application that submits directly, approval by two moderators and a trial. During the application's trial, a player on each team must confirm each such match, or a moderator may release it. After the trial, only a few matches still wait for their players (see [Confirmation and dispute](#5-confirmation-and-dispute)). For self-reported matches, the repeat rule shrinks the gain but does not remove it.
+- **Made-up league matches between colluding accounts count without limit.** What stands in the way is Organizer verification or, for an application that submits directly, approval by two moderators and a trial. During the application's trial, a player on each team must confirm each such match, or a moderator may release it. After the trial, only a few matches still wait for their players (see [Confirmation](match-rules.md#confirmation)). For self-reported matches, the repeat rule shrinks the gain but does not remove it.
 - **A closed group can be labeled established.** The connectivity cap meant for this is off in `Config()` and in `v1` (see [Closed groups](#closed-groups)).
