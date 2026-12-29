@@ -47,7 +47,10 @@ def page_numbers(page: Path) -> tuple[set[str], set[str]]:
     """Return the page's entries and the numbers it calls not in use."""
     if not page.is_file():
         raise CannotCompareError(f"{page} is not a file")
-    text = page.read_text(encoding="utf-8")
+    try:
+        text = page.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as error:
+        raise CannotCompareError(f"{page} cannot be read: {error}") from error
     entries = set(ENTRY.findall(text))
     if not entries:
         raise CannotCompareError(f"{page} has no entries")

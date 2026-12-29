@@ -10,7 +10,7 @@ Domain skills: none apply. There is no framework, UI, API, data, or authenticati
 
 1. `scripts/check_decisions.py --adr-dir <folder>` compares the record numbers in the folder's file names with the numbers of the entries in `docs/decisions.md`. It exits 0 when they match.
 2. It exits 1 when they differ, with one line for each: a record missing from the page, an entry with no record, and a number the page calls "not in use" that now has a record.
-3. It exits 2, never 0, when it cannot compare: the folder is missing or holds no records, a `.md` file in it other than `README.md` has no record number, or the page is missing or has no entries.
+3. It exits 2, never 0, when it cannot compare: the folder is missing or holds no records, a `.md` file in it other than `README.md` has no record number, or the page is missing, cannot be read, or has no entries.
 4. `.github/workflows/decisions.yml` runs it every day and by hand. It fails when the script fails or when the backend cannot be fetched. Actions are pinned by commit SHA with the version in a comment, permissions are `contents: read`, and no secret is used.
 5. The required `build` and `sign-off` jobs do not change, and neither runs the comparison with the real backend.
 6. The tests use made-up lists and no network.
