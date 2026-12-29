@@ -152,3 +152,12 @@ def test_diagram_figure_can_be_scrolled_by_keyboard() -> None:
         assert 'tabindex="0"' in tag, page.name
         label = re.search(r'aria-label="([^"]+)"', tag)
         assert label and label.group(1).strip(), page.name
+
+
+def test_replay_desc_says_a_lone_confirmation_does_not_rate_a_report() -> None:
+    # The match-statuses desc says an organizer can confirm a report alone.
+    root = ET.fromstring((DIAGRAMS / "live-and-replay.svg").read_text())
+    desc = root.findtext(f"{SVG_NS}desc", "")
+    report = next(s for s in desc.split(". ") if "player reported" in s)
+    assert "not rated until a player on each team" in report
+    assert "alone" in report
