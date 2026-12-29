@@ -32,9 +32,9 @@ PILOT = re.compile(r"\bpilot", re.IGNORECASE)
 RESET = re.compile(
     r"\b(?:eras(?:e[sd]?|ing|ure)|reset(?:s|ting)?|recreat(?:e[sd]?|ing)"
     r"|wip(?:e[sd]?|ing))\b"
-    # Deleting the whole record. One player's account deletion is not a reset.
-    r"|\bdelet(?:e[sd]?|ing) (?:everything|all|accounts|matches)\b"
-    r"|\b(?:everything|all|accounts|matches)\b[^.,;]*\b(?:is|are|be|been) deleted\b",
+    # Deleting accounts or matches is ambiguous, so review checks that wording.
+    r"|\bdelet(?:e[sd]?|ing) (?:everything|(?:the|its) database)\b"
+    r"|\b(?:everything|database)\b[^.,;]*\bdeleted\b",
     re.IGNORECASE,
 )
 OTHER_RESET = re.compile(
@@ -122,7 +122,7 @@ def test_file_follows_the_wording_rules(
             pilot_resets,
             "Before the pilot opens, everything recorded so far is deleted.",
         ),
-        (pilot_resets, "OPEN will delete all accounts before the pilot."),
+        (pilot_resets, "Before the pilot opens, OPEN will delete the database."),
         (pilot_resets, "The pilot fee was cancelled. A reset erases every match."),
     ],
 )
@@ -144,6 +144,17 @@ def test_rule_finds_planted_text(
         (pilot_resets, "Pilot ratings count recreational matches."),
         (pilot_resets, "A player in the pilot can delete their account."),
         (pilot_resets, "In the pilot, a deleted account keeps its matches."),
+        (
+            pilot_resets,
+            (
+                "Confirmed matches recorded in the pilot stay even after an account is "
+                "deleted."
+            ),
+        ),
+        (
+            pilot_resets,
+            "A player in the pilot can delete all their personal details.",
+        ),
         (pilot_resets, "[The pilot](https://example.org/pilot-reset.md) is small."),
     ],
 )
