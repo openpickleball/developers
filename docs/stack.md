@@ -50,4 +50,4 @@ Each repository picks its own tools. This page lists them and gives the reason, 
 
 ## This site
 
-[openpickleball/developers](https://github.com/openpickleball/developers). Zensical with its classic theme, pinned with uv. DigitalOcean App Platform builds and serves it from OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app). A change goes live with a deploy of that app, not on merge. It loads no fonts, scripts, or images from another host.
+[openpickleball/developers](https://github.com/openpickleball/developers). Zensical with its classic theme, pinned with uv. DigitalOcean App Platform builds and serves it from OPEN's [sites app](https://github.com/openpickleball/backend/blob/main/README.md#sites-app). The app currently deploys on every push to `main`, so a merge puts a change live. It loads no fonts, scripts, or images from another host.

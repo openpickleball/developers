@@ -22,6 +22,7 @@ Domain skills: none apply. There is no framework, UI, API, data, or authenticati
 - `tests/test_check_decisions.py`: new, in the style of `tests/test_check_docs.py` (runs the script as a command on temporary files).
 - `.github/workflows/decisions.yml`: new.
 - `.github/workflows/pages.yml`: the comment on lines 1 and 2 only.
+- `docs/stack.md`: one sentence that made the same out-of-date claim about deploys. Added after review found it.
 - `CONTRIBUTING.md`: the "Deploys" correction, and two sentences on the new check: what it means when it fails, and the command to run it against a local backend checkout.
 
 ## Order of work
