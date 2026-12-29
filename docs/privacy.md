@@ -1,6 +1,6 @@
 # Privacy and data
 
-The [Privacy Policy](https://openpb.org/privacy/) is what applies to players. This page explains the design behind it, for developers and partners. What it says about the policy matches version 31, which takes effect on January 30, 2027.
+The [Privacy Policy](https://openpb.org/privacy/) is what applies to players. This page explains the design behind it, for developers and partners. What it says about the policy matches version 31, which takes effect on January 30, 2027. One thing differs: version 31 still describes a reset before the pilot, which was cancelled on December 28, 2026 ([backend#711](https://github.com/openpickleball/backend/issues/711)).
 
 It describes the backend's `main`, and the live service can be a release behind. Where something is on `main` and in no release yet, the page says so.
 
@@ -77,7 +77,7 @@ OPEN keeps personal data while the account exists, and does not delete accounts 
 - A results file that an organizer uploads holds players' names and OPEN Codes. Nobody can open the raw file through OPEN. It is emptied when processing ends, or after about three days if processing never finishes.
 - Deleted data ages out of backups within 30 days.
 
-Audit events are kept for good, except that one reset before the pilot opens erases everything recorded before it. What OPEN writes in them never holds a player's name, email address, or age. A reason that a person typed, such as for voiding a match, stays as they typed it.
+Audit events are kept for good. What OPEN writes in them never holds a player's name, email address, or age. A reason that a person typed, such as for voiding a match, stays as they typed it.
 
 ## Getting a copy
 

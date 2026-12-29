@@ -42,8 +42,8 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 ## Ratings
 
 - **Rating**: a number on the 2.0 to 8.0 scale for one Player in one Rating Format.
-- **Pilot Rating**: a Rating that OPEN shows before any OPEN rating is live. It is not an OPEN rating, and it can change. The backend's records and API and the Privacy Policy call it a demonstration rating (API field `demonstration`).
-- **Pilot**: the small first run in which a few real leagues and partner platforms will send in real match results. It has not opened yet, though OPEN already shows Pilot Ratings. Ratings in the pilot will not be OPEN ratings. See the [pilot notice](https://github.com/openpickleball/.github/blob/main/PILOT.md).
+- **Pilot Rating**: a Rating that OPEN shows before any official OPEN rating is live. It is unofficial, it can change, and it does not carry over: official ratings will be calculated again from the whole Ledger. The backend's records and API and the Privacy Policy call it a demonstration rating (API field `demonstration`).
+- **Pilot**: the small first run in which a few real leagues and partner platforms will send in real match results. It has not opened yet, though OPEN already shows Pilot Ratings. Confirmed Matches recorded in the pilot carry over and count toward official ratings. Pilot Ratings are unofficial and can change. See the [pilot notice](https://github.com/openpickleball/.github/blob/main/PILOT.md).
 - **Rating Format**: singles, doubles, mixed doubles, men's doubles, or women's doubles. Singles and doubles are the official rating formats. The other three are category stats.
 - **RD (rating deviation)**: how uncertain a Rating is. It grows with inactivity and shrinks with play.
 - **Reliability**: a 0 to 100% score shown with every Rating, earned through OPEN matches.
@@ -55,7 +55,7 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Seed**: a Player's starting Rating before any OPEN matches. It is the engine's default in singles and doubles: OPEN takes no rating from another system.
 - **Replay**: rebuilding all Ratings from Seeds and the full Ledger as of a date. It gives the authoritative Ratings.
 - **Replay Info**: the provenance stored with every Replay: as-of date, config version and config fingerprint, parameter set version and parameter fingerprint, and match counts.
-- **Live Update**: a provisional rating change applied when a Match arrives, between Replays.
+- **Live Update**: a rating change applied when a Match arrives, between Replays. The next Replay can change it. The API's `provisional` field is true on a Rating until a Replay has taken in its latest changes.
 - **Clamped**: a player whose change was cut short by the rating floor or ceiling.
 
 ## Records and governance

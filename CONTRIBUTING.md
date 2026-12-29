@@ -27,7 +27,9 @@ The strict build fails on a link to a missing page or a missing anchor. The chec
 - Plain, short sentences. No emojis and no em dashes. Prefer "player", "match", and "organizer" over generic words like "user".
 - Link to each repository's decisions (ADRs, `CONTEXT.md`, the rating spec) instead of copying them. A one-sentence summary is fine.
 - Check every claim against the repository it describes, on `main`. Mark each step of how a match becomes a rating as implemented or planned.
-- Keep the status notice: no OPEN rating is live, the engine is the reference implementation of the OPEN rating method, and its outputs are not OPEN ratings.
+- Keep the status notice as it is in `overrides/main.html`, which is its one source. `README.md` quotes it word for word. The engine is the reference implementation of the OPEN rating method, and its outputs are not OPEN ratings.
+- Where a page explains the pilot, say together that confirmed matches carry over and that ratings can change. Say "confirmed": pending, disputed, and voided matches do not count. Link the [pilot notice](https://github.com/openpickleball/.github/blob/main/PILOT.md) for dates instead of copying them.
+- An app shows a player the rating, the label "Pilot rating", and its reliability. Use the word `provisional` only as the name of the API field.
 - Load nothing from another host: no web fonts, CDN scripts, Mermaid, or remote images. The site must load while every OPEN service is down.
 - Diagrams are SVG files in `diagrams/`, which a page pulls in with a `--8<-- "<name>.svg"` line inside a figure. Use the existing figures and SVGs as the model: they carry the attributes for screen readers and keyboard scrolling that the tests require. Take colors from the classes in `docs/stylesheets/diagrams.css`, never hard-coded, so they follow light and dark mode. Draw planned parts dashed and implemented parts solid, with a legend. Keep blank lines out of the figure and the SVG. `zensical serve` does not watch `diagrams/`: after editing an SVG, change the page that includes it to see the edit.
 
