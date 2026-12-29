@@ -8,7 +8,7 @@ Domain skills: `humanizer`, invoke on the new prose, without changing a fact, a 
 
 The maintainer approved this plan on 2026-12-29, with "Start here" above "The pilot" and in place of "Who this site is for". One sentence changed after that: the Operations summary names the backend, because the steps on that page do not cover the static sites.
 
-Review then found summary sentences that said more than their own pages do, so these were narrowed. The approach and the criteria are unchanged.
+Review then found summary sentences that said more than their own pages do, so these were narrowed. The maintainer then chose the final wording of the encryption sentence, on review's recommendation. The approach and the criteria are unchanged.
 
 ## Acceptance criteria
 
@@ -83,7 +83,7 @@ Remove the section `## Who this site is for`, its three bullets included. Start 
 
 The report paragraph stays first, because a reader with a problem to report needs it at once. Add after it:
 
-> **In short:** OPEN checks who is signing in, and requires a second proof from people whose actions affect others, such as staff, moderators, and anyone who acts for a verified organizer. Some personal details are stored encrypted, and [Encrypted fields](#encrypted-fields) says which are and which are not. Sensitive actions go in a log that the app can add to but not change. A partner's application reaches real data only after OPEN's moderators approve it. No system is perfect, so [Known gaps](#known-gaps) links the weaknesses we know about.
+> **In short:** OPEN checks who is signing in, and requires a second proof from people whose actions affect others, such as staff, moderators, and anyone who acts for a verified organizer. Some personal details are stored encrypted, and [Encrypted fields](#encrypted-fields) lists them. Sensitive actions go in a log that the app can add to but not change. A partner's application reaches real data only after OPEN's moderators approve it. No system is perfect, so [Known gaps](#known-gaps) links the weaknesses we know about.
 
 ### docs/privacy.md
 
