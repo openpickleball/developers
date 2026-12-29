@@ -5,9 +5,9 @@ Everyone is welcome. You don't need to write code: players, organizers, platform
 ## Your first contribution
 
 1. **Choose a repository.** The [table below](#choose-a-repository) says what each one is for and what skills help.
-2. **Set it up.** Follow that repository's section on this page, then its own guide. Run its tests once before you change anything, so you know that your setup works.
+2. **Set it up.** Fork the repository on GitHub and clone your fork. Then follow the repository's section on this page, and its own guide. Run its tests once before you change anything, so you know that your setup works.
 3. **Find an issue.** Pick one from the [`good first issue` search](https://github.com/search?q=org%3Aopenpickleball+label%3A%22good+first+issue%22+is%3Aopen+is%3Aissue&type=issues), which covers every OPEN repository. Skip an issue labeled `status:blocked`. Comment on the one you pick, so two people do not do the same work.
-4. **Open a pull request.** Work on a branch in your fork, sign off each commit with `git commit -s`, and link the issue in the description. The organization guide says [what happens next](https://github.com/openpickleball/.github/blob/main/CONTRIBUTING.md#what-happens-after-you-open-a-pull-request).
+4. **Open a pull request.** Work on a branch in your clone, sign off each commit with `git commit -s`, and push the branch to your fork. Link the issue in the pull request's description. The organization guide says [what happens next](https://github.com/openpickleball/.github/blob/main/CONTRIBUTING.md#what-happens-after-you-open-a-pull-request).
 
 Questions are welcome at any step. Ask in the issue, or in [Discussions](https://github.com/openpickleball/.github/discussions) when there is no issue yet.
 
@@ -136,7 +136,7 @@ uv run pytest
 uv run python -m builder
 ```
 
-The last command writes the site to `site/`. It downloads the API documents of published backend releases, so it needs a network connection. The pages describe the backend release that the site is pinned to, not unreleased changes.
+The last command writes the site to `site/`. It downloads the API documents of published backend releases, so it needs a network connection. The first build also downloads cosign, the tool that checks the documents' signatures, which is over 100 MB. The pages describe the backend release that the site is pinned to, not unreleased changes.
 
 ## Clients
 

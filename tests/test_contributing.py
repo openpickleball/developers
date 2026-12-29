@@ -42,6 +42,13 @@ def test_page_opens_with_the_path_in_order() -> None:
     assert STEP.findall(section("Your first contribution")) == STEPS
 
 
+def test_setup_step_starts_with_a_fork() -> None:
+    steps = section("Your first contribution").splitlines()
+    setup = [line for line in steps if "**Set it up.**" in line]
+    assert len(setup) == 1
+    assert "clone your fork" in setup[0]
+
+
 def test_table_links_each_repository_to_its_section() -> None:
     rows = ROW.findall(section("Choose a repository"))
     assert rows == [(name, name.lower().replace(" ", "-")) for name in REPOSITORIES]
@@ -82,4 +89,4 @@ def test_engine_shows_the_uv_route_first() -> None:
     before_uv, uv, after_uv = section("Engine").partition("uv sync")
     assert uv
     assert PIP_ROUTE.search(before_uv) is None
-    assert PIP_ROUTE.search(after_uv)
+    assert "python3-venv" in after_uv
