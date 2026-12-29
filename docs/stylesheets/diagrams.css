@@ -16,8 +16,8 @@
 .open-diagram svg {
   display: block;
   width: 100%;
-  min-width: 640px;
-  max-width: 760px;
+  min-width: 260px;
+  max-width: 400px;
   height: auto;
   margin: 0 auto;
   font-family: inherit;

@@ -12,7 +12,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DIAGRAMS = REPO_ROOT / "diagrams"
 DOCS = REPO_ROOT / "docs"
 SVG_NS = "{http://www.w3.org/2000/svg}"
-EXPECTED = ["architecture.svg", "match-to-rating.svg"]
+# Each diagram, and the prefix its ids carry so they stay unique in a page.
+PREFIXES = {
+    "architecture.svg": "arch-",
+    "match-to-rating.svg": "m2r-",
+}
+EXPECTED = list(PREFIXES)
+SVG_RULE = re.compile(r"^\.open-diagram svg \{(.*?)\}", re.DOTALL | re.MULTILINE)
 
 
 def diagram_files() -> list[Path]:
@@ -49,8 +55,7 @@ def test_diagram_has_title_and_desc_for_screen_readers(diagram: Path) -> None:
 
 def test_diagram_ids_are_prefixed_and_unique() -> None:
     seen: set[str] = set()
-    prefixes = {"architecture.svg": "arch-", "match-to-rating.svg": "m2r-"}
-    for name, prefix in prefixes.items():
+    for name, prefix in PREFIXES.items():
         root = ET.fromstring((DIAGRAMS / name).read_text())
         for element in root.iter():
             element_id = element.get("id")
@@ -59,6 +64,40 @@ def test_diagram_ids_are_prefixed_and_unique() -> None:
             assert element_id.startswith(prefix), f"{name}: id {element_id}"
             assert element_id not in seen, f"{name}: duplicate id {element_id}"
             seen.add(element_id)
+
+
+def drawn_texts(root: ET.Element, css_class: str) -> list[str]:
+    """Return the text of each element that carries the class."""
+    return [
+        " ".join("".join(element.itertext()).split())
+        for element in root.iter()
+        if css_class in (element.get("class") or "").split()
+    ]
+
+
+def test_diagram_is_one_column_that_fits_a_phone(diagram: Path) -> None:
+    root = ET.fromstring(diagram.read_text())
+    assert re.fullmatch(r"0 0 320 \d+", root.get("viewBox", ""))
+
+
+def test_stylesheet_lets_a_diagram_shrink_to_a_phone() -> None:
+    rule = SVG_RULE.search((DOCS / "stylesheets" / "diagrams.css").read_text())
+    assert rule is not None
+    assert "min-width: 260px;" in rule[1]
+    assert "max-width: 400px;" in rule[1]
+
+
+def test_diagram_has_a_legend(diagram: Path) -> None:
+    root = ET.fromstring(diagram.read_text())
+    assert drawn_texts(root, "od-label")[-2:] == ["implemented", "planned"]
+
+
+def test_diagram_desc_covers_every_name(diagram: Path) -> None:
+    root = ET.fromstring(diagram.read_text())
+    desc = root.findtext(f"{SVG_NS}desc", "")
+    names = drawn_texts(root, "od-name") + drawn_texts(root, "od-strong")
+    assert names
+    assert [name for name in names if name not in desc] == []
 
 
 def test_diagram_loads_nothing_from_another_host(diagram: Path) -> None:

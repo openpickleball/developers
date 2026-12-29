@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
+from test_diagrams import EXPECTED
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DIAGRAMS = REPO_ROOT / "diagrams"
@@ -105,7 +106,7 @@ def planned_boxes(root: ET.Element) -> list[Box]:
     ]
 
 
-@pytest.mark.parametrize("name", ["architecture.svg", "match-to-rating.svg"])
+@pytest.mark.parametrize("name", EXPECTED)
 def test_connection_touching_a_planned_box_is_planned(name: str) -> None:
     root = ET.fromstring((DIAGRAMS / name).read_text())
     boxes = planned_boxes(root)
@@ -115,3 +116,15 @@ def test_connection_touching_a_planned_box_is_planned(name: str) -> None:
         if not c.planned and any(b.touches(*end) for b in boxes for end in c.ends)
     ]
     assert solid == [], f"{name}: solid connection touches a planned box"
+
+
+def test_unpublished_rating_spec_is_planned() -> None:
+    root = ET.fromstring((DIAGRAMS / "architecture.svg").read_text())
+    label = next(t for t in root.iter(f"{SVG_NS}tspan") if t.text == "Rating spec")
+    text = next(t for t in root.iter(f"{SVG_NS}text") if label in t)
+    x, y = float(text.get("x", 0)), float(text.get("y", 0))
+    assert [
+        box
+        for box in planned_boxes(root)
+        if box.x <= x <= box.x + box.width and box.y <= y <= box.y + box.height
+    ]
