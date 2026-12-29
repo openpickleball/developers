@@ -5,6 +5,7 @@ import re
 import xml.etree.ElementTree as ET
 
 import pytest
+from check_docs import FRONT_MATTER
 from test_diagrams import DIAGRAMS, DOCS, EXPECTED, drawn_texts
 
 FIGURE = re.compile(r"<figure\b.*?</figure>", re.DOTALL)
@@ -30,7 +31,8 @@ def page_text(diagram: str) -> str:
     """Return the text of the page that shows the diagram, without its figures."""
     snippet = f'--8<-- "{diagram}"'
     page = next(p for p in DOCS.rglob("*.md") if snippet in p.read_text())
-    text = re.sub(r"[*`]", "", FIGURE.sub("", page.read_text()))
+    prose = FIGURE.sub("", FRONT_MATTER.sub("", page.read_text()))
+    text = re.sub(r"[*`]", "", prose)
     return " ".join(text.lower().split())
 
 

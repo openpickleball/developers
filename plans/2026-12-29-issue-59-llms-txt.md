@@ -46,10 +46,11 @@ What the plugin costs, and the answer:
   - Replaces each `<svg>...</svg>` with a paragraph `Diagram: <title>` in bold, and a paragraph with the `desc`, both HTML-escaped. It raises `ValueError` when a title or desc is missing or empty, or when any `<svg` is left. An error here stops the build.
   - Puts two paragraphs first: the text of the `announce` block in `overrides/main.html`, and `Page: <URL>`, the page's public address from `site_url` and `output` (`index.md` is the root, `stack/index.md` is `stack/`). It raises when the block is not found.
 - `docs/robots.txt` (new): `User-agent: *`, `Allow: /`, and the `Sitemap` line. Zensical copies it as it is.
-- `scripts/check_docs.py`: the checks in criterion 1, and that the `llmstxt` pages match `nav` and front matter. `Renderer.render` drops front matter before rendering, as Zensical does. The `llmstxt` check runs only when the config has that plugin, so the existing fixtures still pass. Update the docstring.
+- `scripts/check_docs.py`: the checks in criterion 1, and that the `llmstxt` pages match `nav` and front matter. `Renderer.render` drops front matter before rendering, as Zensical does. The description and `llmstxt` checks run only when the config has that plugin, so the existing fixtures, which have no front matter, still pass. Update the docstring.
 - `tests/test_check_docs.py`: a case for each new problem.
 - `tests/test_llms_text.py` (new): unit tests for `preprocess`, and tests on one real build (below).
-- `tests/test_match_pages.py`: `test_page_opens_with_the_summary` passes again once `Renderer` drops front matter. `test_exact_rules_have_a_status_label_before_the_first_section` reads the raw file, so it must skip front matter. The change only skips front matter: no assertion is changed or weakened.
+- `tests/test_match_pages.py`: no change. Both tests that front matter broke render the page with `Renderer`, so they pass once it drops front matter.
+- `tests/test_start_here.py`, `tests/test_diagram_page_text.py`: skip front matter when they read a page. Otherwise a description would count as the page's own text, and a page could lose its opening words with no test failing. No assertion changes.
 - `tests/test_public_pages.py`: `public_files` also returns `mkdocs.yml` when it exists, because its text is now published. That brings it under the rules for private data and pilot wording.
 - `CONTRIBUTING.md`: a new page needs a description in both places; what the check script now catches; the notice copy in `mkdocs.yml`.
 - `README.md`: one sentence saying the site publishes `llms.txt` and `llms-full.txt`.
@@ -62,7 +63,7 @@ One plain sentence each, under about 160 characters. The implementer checks each
 
 - index: What OPEN is, where to start as a contributor, reviewer, platform, or organizer, and the current status of the pilot and its ratings.
 - architecture: The parts of OPEN, what each one does, and how they connect: the web app, the backend, the engine, the rating spec, and the status page.
-- stack: The languages, frameworks, and tools each OPEN repository uses, and the reason for each choice.
+- stack: The languages, frameworks, and tools behind OPEN's backend, engine, web app, rating spec, and this site, with the reasons for the main choices. (The page covers five of the eleven repositories, and gives no reasons for the last two.)
 - match-to-rating: How a match result is sent, checked, confirmed, and turned into a pilot rating, step by step, with the method's known limitations.
 - match-rules: The exact rules for sending, checking, confirming, and disputing a match, with the unusual cases.
 - security: How OPEN protects accounts, partner access, and personal data, the known gaps, and how to report a security problem.
@@ -76,7 +77,7 @@ One plain sentence each, under about 160 characters. The implementer checks each
 ## Order of work
 
 1. Test, then change, `check_docs.py`: front matter, description checks, and the match with `llmstxt`.
-2. Front matter on the 12 pages, with the change to `test_match_pages.py`.
+2. Front matter on the 12 pages, with the change to the two tests that read a page's text.
 3. Test, then write, `scripts/llms_text.py`.
 4. `mkdocs.yml`, `docs/robots.txt`, the build tests, and the `test_public_pages.py` change.
 5. `CONTRIBUTING.md` and `README.md`.

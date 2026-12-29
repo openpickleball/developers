@@ -4,6 +4,7 @@
 import re
 
 import pytest
+from check_docs import FRONT_MATTER
 from test_public_pages import DOCS
 
 ORG = "https://github.com/openpickleball"
@@ -63,7 +64,8 @@ def start_here() -> str:
 
 
 def paragraphs_before_first_section(page: str) -> list[str]:
-    intro = re.split(r"^## ", (DOCS / page).read_text(), flags=re.MULTILINE)[0]
+    text = FRONT_MATTER.sub("", (DOCS / page).read_text())
+    intro = re.split(r"^## ", text, flags=re.MULTILINE)[0]
     return [part for part in intro.split("\n\n") if part and not part.startswith("#")]
 
 

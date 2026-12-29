@@ -1,3 +1,7 @@
+---
+description: What OPEN's terms mean, one line each, for players, matches, ratings, and records.
+---
+
 # Glossary
 
 One line per term. The source of truth is the backend's [`CONTEXT.md`](https://github.com/openpickleball/backend/blob/main/CONTEXT.md), which has the full definitions and the matching engine and backend names. Where they differ, `CONTEXT.md` is right.

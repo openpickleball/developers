@@ -1,3 +1,7 @@
+---
+description: How OPEN protects accounts, partner access, and personal data, the known gaps, and how to report a security problem.
+---
+
 # Security
 
 Found a security problem? Email <!--email_off-->[security@openpb.org](mailto:security@openpb.org)<!--/email_off-->, or open the Security tab of the affected repository on GitHub and choose "Report a vulnerability". Please do not open a public issue.

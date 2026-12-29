@@ -1,3 +1,7 @@
+---
+description: The exact rules for sending, checking, confirming, and disputing a match, with the unusual cases.
+---
+
 # Exact match rules
 
 This page holds the exact rules for sending, checking, confirming, and disputing a match, with the unusual cases. For the short version, read [How a match becomes a rating](match-to-rating.md) first. The [glossary](glossary.md) explains the terms.

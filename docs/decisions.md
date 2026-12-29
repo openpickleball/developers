@@ -1,3 +1,7 @@
+---
+description: Every architecture decision behind OPEN's backend, in one sentence each, with a link to the full record.
+---
+
 # Decisions
 
 **In short:** This page lists the choices behind OPEN's backend, the part that keeps matches and serves pilot ratings. Each has one sentence and a link to the reasons. It is for looking things up, not for reading from top to bottom: go to the heading that fits your question.

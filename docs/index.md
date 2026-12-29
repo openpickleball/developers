@@ -1,3 +1,7 @@
+---
+description: What OPEN is, where to start as a contributor, reviewer, platform, or organizer, and the current status of the pilot and its ratings.
+---
+
 # OPEN for developers
 
 OPEN, the Open Pickleball Evaluation Network, is a free, open-source, community-governed pickleball rating network. This site explains how it works for developers, researchers, and anyone who wants to contribute: how the pieces fit together, what they are built with, and how a match becomes a rating.
