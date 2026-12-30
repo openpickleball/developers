@@ -10,7 +10,7 @@ An architecture decision record (ADR) says what was decided, why, and what else 
 
 Each line below gives today's answer in one sentence. Where a later record changed an earlier one, the line names the later record. The linked file has the reasons, and its "Amended by" lines show what changed since. A record is a decision, so part of it may not be built or released yet.
 
-This list matched the backend's `main` on December 29, 2026. The backend's [own index](https://github.com/openpickleball/backend/blob/main/docs/adr/README.md) is the source, and it can be newer. Number 0122 is not in use.
+This list matched the backend's `main` on December 30, 2026. The backend's [own index](https://github.com/openpickleball/backend/blob/main/docs/adr/README.md) is the source, and it can be newer. Number 0122 is not in use.
 
 Many records still have the status "Proposed" although the choice is made and the code is written, [ADR 0001](https://github.com/openpickleball/backend/blob/main/docs/adr/0001-django.md) included. So "Proposed" in a record does not mean that it is not built. Where nothing in a record is built yet, its line below says so.
 
@@ -134,14 +134,15 @@ Many records still have the status "Proposed" although the choice is made and th
 - [ADR 0149](https://github.com/openpickleball/backend/blob/main/docs/adr/0149-rating-card-only-on-linked-apps.md): Browsers show the card of pilot ratings only on the registered sites of an app that the player linked and lets read ratings, players aged 13 to 17 included, and since ADR 0174 no server setting holds the card back.
 - [ADR 0156](https://github.com/openpickleball/backend/blob/main/docs/adr/0156-rating-change-on-a-players-match-list.md): A player's match list shows every signed-in player how most matches changed that player's pilot rating, which can let others work out the gender divisions in a doubles match.
 - [ADR 0160](https://github.com/openpickleball/backend/blob/main/docs/adr/0160-simulating-how-a-score-moves-a-rating.md): A player can ask how a score would change their own pilot rating, and since ADR 0174 no server setting holds it back.
-- [ADR 0161](https://github.com/openpickleball/backend/blob/main/docs/adr/0161-adopt-engine-1-1-0.md): The backend moves to engine 1.1.0, which keeps reliability below 60 until a player has enough verified matches.
+- [ADR 0161](https://github.com/openpickleball/backend/blob/main/docs/adr/0161-adopt-engine-1-1-0.md): The backend moves to engine 1.1.0, which keeps reliability below 60 until a player has enough verified matches, and since ADR 0170 the backend pins 1.2.0, which keeps that rule.
 - [ADR 0162](https://github.com/openpickleball/backend/blob/main/docs/adr/0162-store-what-the-engine-reports-for-each-match.md): The backend stores what the engine reports for each match, and a player can compare their own results with what the engine expected.
 - [ADR 0163](https://github.com/openpickleball/backend/blob/main/docs/adr/0163-reliability-path-with-every-rating.md): A current pilot rating outside rankings can say what would raise its reliability, in the engine's own estimates.
 - [ADR 0164](https://github.com/openpickleball/backend/blob/main/docs/adr/0164-live-prediction-results.md): Signed-in players can see how often the engine's predictions came true in OPEN's own matches, and how often the less likely team won, once there are enough matches.
 - [ADR 0166](https://github.com/openpickleball/backend/blob/main/docs/adr/0166-explain-a-rating-change-from-the-newest-calculation.md): A match page explains in words, where it can, why the match changed the player's own pilot rating, from the newest calculation.
 - [ADR 0167](https://github.com/openpickleball/backend/blob/main/docs/adr/0167-no-provisional-label-for-readers.md): The card of pilot ratings and the rating change email show the reliability level, and only the API and webhooks mark a rating that still waits for a replay, in the `provisional` field.
 - [ADR 0168](https://github.com/openpickleball/backend/blob/main/docs/adr/0168-where-a-player-stands-in-their-group.md): A player can see, for themselves only, whether their pilot rating is in the top quarter, in the top half, or around or below the middle of their age group or gender division, from charts that are already published.
-- [ADR 0170](https://github.com/openpickleball/backend/blob/main/docs/adr/0170-shown-ratings-never-below-2.md): No player will see a rating below 2.0 while OPEN keeps the engine's real one, which the maintainer approved on December 29, 2026, and nothing in it is built yet.
+- [ADR 0170](https://github.com/openpickleball/backend/blob/main/docs/adr/0170-shown-ratings-never-below-2.md): No player sees a rating below 2.0: OPEN keeps the engine's real rating and sends a shown one, which differs only below 2.5.
+- [ADR 0178](https://github.com/openpickleball/backend/blob/main/docs/adr/0178-load-parameter-set-v2.md): The backend loads parameter set `v2`, which changes the units and not the accuracy, and it never compares a `v1` rating with a `v2` one.
 
 ## Organizers and clubs
 
@@ -187,7 +188,7 @@ Many records still have the status "Proposed" although the choice is made and th
 ## Webhooks
 
 - [ADR 0134](https://github.com/openpickleball/backend/blob/main/docs/adr/0134-webhook-endpoint-registration.md): Partners register the addresses where they want to hear about changes, and OPEN checks each address and encrypts it and its signing secret.
-- [ADR 0135](https://github.com/openpickleball/backend/blob/main/docs/adr/0135-webhook-events-outbox.md): Each event is stored together with the change it reports, and never says more than the application could read through the API.
+- [ADR 0135](https://github.com/openpickleball/backend/blob/main/docs/adr/0135-webhook-events-outbox.md): Each event is stored together with the change it reports, and never says more than the application could read through the API, and under ADR 0178 a rating event leaves out the old rating when it comes from another parameter set.
 - [ADR 0136](https://github.com/openpickleball/backend/blob/main/docs/adr/0136-signed-webhook-delivery.md): OPEN signs every event, and tries again for a limited time when the partner's server does not answer.
 - [ADR 0137](https://github.com/openpickleball/backend/blob/main/docs/adr/0137-failing-webhook-endpoints-are-turned-off.md): OPEN turns off an endpoint that keeps failing and emails the application's owner, and the partner can turn it on again.
 - [ADR 0138](https://github.com/openpickleball/backend/blob/main/docs/adr/0138-webhook-test-events-in-the-sandbox.md): Partners can send themselves test events with made-up data, only in the sandbox.
@@ -200,7 +201,7 @@ Many records still have the status "Proposed" although the choice is made and th
 - [ADR 0075](https://github.com/openpickleball/backend/blob/main/docs/adr/0075-in-app-notifications-and-web-push.md): Match notices also appear in the app, and players can turn on push notifications.
 - [ADR 0104](https://github.com/openpickleball/backend/blob/main/docs/adr/0104-email-logo-kept-out-of-logs-and-optional-backend-url.md): OPEN's own logs record nothing about who loads the logo in an email.
 - [ADR 0127](https://github.com/openpickleball/backend/blob/main/docs/adr/0127-notice-digest-and-daily-email-budget.md): Match notices are grouped into a digest, and all email counts against a daily budget.
-- [ADR 0145](https://github.com/openpickleball/backend/blob/main/docs/adr/0145-rating-change-emails.md): A player can get at most one email a day about changes to their pilot ratings, ADR 0167 took a label out of it, and since ADR 0174 no server setting holds it back.
+- [ADR 0145](https://github.com/openpickleball/backend/blob/main/docs/adr/0145-rating-change-emails.md): A player can get at most one email a day about changes to their pilot ratings, ADR 0167 took a label out of it, since ADR 0174 no server setting holds it back, and under ADR 0178 it leaves out the old rating when that comes from another parameter set.
 
 ## Operations
 
