@@ -16,6 +16,7 @@ package = false
 
 [dependency-groups]
 dev = [
+    "openpickleball-engine==1.2.0",
     "pytest==9.2.0",
 ]
 

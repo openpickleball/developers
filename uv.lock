@@ -161,6 +161,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "openpickleball-engine" },
     { name = "pytest" },
 ]
 
@@ -173,7 +174,19 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = "==9.2.0" }]
+dev = [
+    { name = "openpickleball-engine", specifier = "==1.2.0" },
+    { name = "pytest", specifier = "==9.2.0" },
+]
+
+[[package]]
+name = "openpickleball-engine"
+version = "1.2.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f6/d5/9d83c95d093e8a84f9b1002ae61a1b5fffa39ee52eaead7cbc86664b12b4/openpickleball_engine-1.2.0.tar.gz", hash = "sha256:d20241fe083231629587f32a1bf1d55b9e178af38e89914e0fdfa47420a3609f", size = 540227, upload-time = "2026-12-29T19:59:46.428Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7f/97/e68a4638bb8e3f44d5030ca34411ed7199544efdca3eaa43ed005d6b8b28/openpickleball_engine-1.2.0-py3-none-any.whl", hash = "sha256:38e4f0bbd3512075ed24e017697968b3e3760eae27834d22f452664a7b542ff8", size = 135652, upload-time = "2026-12-29T19:59:45.359Z" },
+]
 
 [[package]]
 name = "packaging"
