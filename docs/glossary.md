@@ -50,7 +50,8 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 
 ## Ratings
 
-- **Rating**: a number on the 2.0 to 8.0 scale for one Player in one Rating Format.
+- **Rating**: a number for one Player in one Rating Format. OPEN shows it on a scale from 2.0 to 8.0, and a new Player starts at 3.0.
+- **Shown Rating**: the number OPEN sends for a Rating, never below 2.0. From 2.5 up it is the Rating itself. Below 2.5 it is compressed, and players keep their order.
 - **Pilot Rating**: a Rating that OPEN shows before any official OPEN rating is live. It is unofficial, it can change, and it does not carry over: official ratings will be calculated again from the whole Ledger. The backend's records and API and the Privacy Policy call it a demonstration rating (API field `demonstration`).
 - **Pilot**: the small first run in which a few real leagues and partner platforms will send in real match results. It has not opened yet, though OPEN already shows Pilot Ratings. Confirmed Matches recorded in the pilot carry over and count toward official ratings. Pilot Ratings are unofficial and can change. See the [pilot notice](https://github.com/openpickleball/.github/blob/main/PILOT.md).
 - **Rating Format**: singles, doubles, mixed doubles, men's doubles, or women's doubles. Singles and doubles are the official rating formats. The other three are category stats.
@@ -61,10 +62,10 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 - **Rating Card**: a small page that OPEN hosts and a Partner's website can frame, with one Player's pilot ratings. It shows them only while that Player has linked the Partner Application and lets it read ratings, and only on that application's Card Origins. The visitor needs no OPEN sign-in.
 - **Card Origin**: a website that a Partner Application lists as a place where its Rating Cards may show.
 - **Peak Rating**: a Player's highest pilot rating in one Rating Format right after a counted Match that left them with a reliability of 60 or more, from the last 12 months or from all time. Only a Replay sets it.
-- **Seed**: a Player's starting Rating before any OPEN matches. It is the engine's default in singles and doubles: OPEN takes no rating from another system.
+- **Seed**: a Player's starting Rating before any OPEN matches. It is 3.0 in singles and doubles, the default of the Parameter Set OPEN uses: OPEN takes no rating from another system.
 - **Replay**: rebuilding all Ratings from Seeds and the full Ledger as of a date. It gives the authoritative Ratings.
 - **Replay Info**: the provenance stored with every Replay: as-of date, config version and config fingerprint, parameter set version and parameter fingerprint, and match counts.
-- **Parameter Set**: a published group of engine settings with a name, such as `v1`. Its values never change under that name.
+- **Parameter Set**: a published group of engine settings with a name, such as `v2`, the one OPEN uses. Its values never change under that name. Ratings from sets in different units, such as `v1` and `v2`, are not comparable.
 - **Net Rating**: all the rating that a Replay's matches added in one Rating Format, less all they removed. Every Replay reports it.
 - **Live Update**: a rating change applied when a Match arrives, between Replays. The next Replay can change it. The API's `provisional` field is true on a Rating until a Replay has taken in its latest changes.
 - **Clamped**: a player whose change was cut short by the rating floor or ceiling.
