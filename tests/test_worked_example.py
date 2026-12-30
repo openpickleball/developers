@@ -109,6 +109,14 @@ def test_section_says_what_the_numbers_are_not(section: str) -> None:
     assert "They are not OPEN ratings." in section
 
 
+def test_section_says_that_the_engine_does_not_round(section: str) -> None:
+    # The table's 3.00 and 2.85 average to 2.93, but the team's rating is 2.92.
+    assert (
+        "The engine works with unrounded ratings, so a figure you work out from "
+        "the table can differ in the last digit."
+    ) in section
+
+
 def test_example_shows_what_the_steps_say(example: Example) -> None:
     ana, ben, cleo, dev = example.players
     assert example.score[0] < example.score[1]
