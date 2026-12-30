@@ -15,7 +15,26 @@ description: How a match result is sent, checked, confirmed, and turned into a p
 
 These are pilot ratings, not official OPEN ratings. They can change, and confirmed matches recorded in the pilot carry over and count toward official ratings. The [pilot notice](https://github.com/openpickleball/.github/blob/main/PILOT.md) says more.
 
-The method has limits, and you can challenge it: see [Known limitations](#known-limitations). The [exact match rules](match-rules.md) cover unusual matches, and the [glossary](glossary.md) explains the terms.
+The method has limits, and you can challenge it: see [Known limitations](#known-limitations). The [exact match rules](match-rules.md) cover unusual matches, and the [glossary](glossary.md) explains the terms. The [worked example](#a-worked-example) follows one match from the score to each player's change.
+
+## A worked example
+
+Ana, Ben, Cleo, and Dev are made up, and so are their matches. Ana is new and starts at 3.0. The others have each played 12 matches. In a tournament, Ana and Ben lose one game to Cleo and Dev, 9-11.
+
+1. **OPEN rates each team.** A team's rating is the average of its two players' ratings. Ana and Ben's is 2.92, and Cleo and Dev's is 3.55.
+2. **It works out what to expect.** From that gap, it expects Ana and Ben to win about 35% of the points. That is about 7 of the 20 points played.
+3. **It compares that with the score.** Ana and Ben won 9 of the 20 points, which is 45%.
+4. **The ratings move.** Ana and Ben did better than expected, so they go up, even though they lost. Cleo and Dev won by less than expected, so they go down.
+5. **Each player moves by their own amount.** Ana's rating moves about twice as far as the others', because OPEN knows less about a new player.
+
+| Player | OPEN Code | Rating before | Change | Rating after |
+| --- | --- | --- | --- | --- |
+| Ana | `P-7K3M-QX9H` | 3.00 | +0.13 | 3.13 |
+| Ben | `P-4TNW-2R8N` | 2.85 | +0.06 | 2.91 |
+| Cleo | `P-2ZC8-VJ5M` | 3.73 | -0.06 | 3.67 |
+| Dev | `P-9HDQ-6MA2` | 3.37 | -0.06 | 3.31 |
+
+These numbers come from OPEN's rating engine, version 1.2.0, with the parameter set `v2`, the published group of settings that OPEN uses. [One script](https://github.com/openpickleball/developers/blob/main/scripts/worked_example.py) holds every match and works the example out again. The numbers show how pilot ratings move. They are not OPEN ratings. [How the engine moves a rating](#8-how-the-engine-moves-a-rating) explains the method.
 
 ## The steps
 
