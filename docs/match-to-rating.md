@@ -34,7 +34,7 @@ Ana, Ben, Cleo, and Dev are made up, and so are their matches. Ana is new and st
 | Cleo | `P-2ZC8-VJ5M` | 3.73 | -0.06 | 3.67 |
 | Dev | `P-9HDQ-6MA2` | 3.37 | -0.06 | 3.31 |
 
-These numbers come from OPEN's rating engine, version 1.2.0, with the parameter set `v2`, the published group of settings that OPEN uses. [One script](https://github.com/openpickleball/developers/blob/main/scripts/worked_example.py) holds every match and works the example out again. The numbers show how pilot ratings move. They are not OPEN ratings. [How the engine moves a rating](#8-how-the-engine-moves-a-rating) explains the method.
+These numbers come from OPEN's rating engine, version 1.2.0, with the parameter set `v2`, the published group of settings that OPEN uses. [One script](https://github.com/openpickleball/developers/blob/main/scripts/worked_example.py) holds every match and works the example out again. The engine works with unrounded ratings, so a figure you work out from the table can differ in the last digit. The numbers show how pilot ratings move. They are not OPEN ratings. [How the engine moves a rating](#8-how-the-engine-moves-a-rating) explains the method.
 
 ## The steps
 
