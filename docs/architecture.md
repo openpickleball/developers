@@ -67,7 +67,7 @@ The reference rating engine, a Python package (`openpickleball-engine`, imported
 
 Repository: [openpickleball/rating-spec](https://github.com/openpickleball/rating-spec).
 
-The official definition of how an OPEN rating is calculated: the inputs, the math, the parameters, and how reliability is reported. Changes go through a public proposal (an RFC), and only the governing board changes the official version. Each published version records the config version and config fingerprint that implement it, so a published rating can be reproduced from the ledger. No version is published yet. A draft proposal for the first one, [RFC 0012](https://github.com/openpickleball/rating-spec/blob/main/rfcs/0012-spec-1-0-0.md), waits for the governing board, which is not seated.
+The official definition of how an OPEN rating is calculated: the inputs, the math, the parameters, and how reliability is reported. Changes go through a public proposal (an RFC), and only the governing board changes the official version. Each published version records the engine version, the parameter set version, and the parameter fingerprint that implement it, so a published rating can be reproduced from the ledger. No version is published yet. A draft proposal for the first one, [RFC 0012](https://github.com/openpickleball/rating-spec/blob/main/rfcs/0012-spec-1-0-0.md), waits for the governing board, which is not seated.
 
 ## Status page
 
