@@ -1,6 +1,6 @@
 # Plan: Match the privacy page to Privacy Policy version 32 (issue #49)
 
-Risk tier: Low. Two sentences of prose change, on two pages. No code, schema, or behavior changes, and a wrong claim is cheap to fix.
+Risk tier: Low. Four short passages of prose change, on two pages. No code, schema, or behavior changes, and a wrong claim is cheap to fix.
 
 Domain skills: none applicable. This is Markdown. The Django, django-ninja, allauth, Celery, FastAPI, React, React Native, Expo, Brevo, and frontend design skills do not apply.
 
@@ -18,11 +18,13 @@ This finishes the last open item of the issue. #64 and #65 did the rest. openpic
 
 - `docs/privacy.md`, second paragraph: replace everything from "What it says about the policy matches version 31" to the end of the paragraph with "What it says about the policy matches version 32, which takes effect on February 6, 2027."
 - `docs/glossary.md`, "Pilot Rating": "The backend's records and API and the Privacy Policy call it a demonstration rating" becomes "The backend's records and API call it a demonstration rating". The issue does not name this one. It has the same cause: version 32 says "pilot ratings" and never "demonstration".
+- `docs/privacy.md`, "Matches" row, "Who can see it" (found in review): "Every signed-in player, while a match is confirmed. Otherwise, its players, the people who can settle it, and staff and moderators whose role needs it." The old text left out staff and moderators, and "once a match is confirmed" was wrong for a match that is later disputed or voided. Version 32 contradicts both.
+- `docs/privacy.md`, the sentence on age groups (found in review): "The only age group is `50+`" becomes "The only age group it shows is `50+`", where "it" is the profile. A player can also see where their rating stands in other age groups (backend ADR 0168). `docs/glossary.md` keeps "the only age group", because it defines the backend's term as `CONTEXT.md` does.
 
 ## Order of work
 
 1. Edit both pages.
-2. Run the gate, then read both paragraphs in the built site.
+2. Run the gate, then read each changed passage in the built site.
 
 ## Risks
 

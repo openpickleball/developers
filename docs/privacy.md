@@ -24,7 +24,7 @@ OPEN collects a field only when a feature needs it ([ADR 0009](https://github.co
 | Gender division (men's or women's) | The doubles formats, and checking which events a player can enter | The player, staff through an audited reveal, signed-in players if the player's setting allows it, and an app the player allows ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)). |
 | City and region (optional) | Telling apart players with the same name, and finding players nearby | The player, staff, moderators, and signed-in players if the player's setting allows it |
 | Clubs the player joins, and a home club (optional) | Showing where a player plays | The player, and signed-in players if the player's setting allows it. See [Clubs](#clubs). |
-| Matches | The ledger that ratings come from | Every signed-in player, once a match is confirmed. Before that, its players and the people who can settle it. |
+| Matches | The ledger that ratings come from | Every signed-in player, while a match is confirmed. Otherwise, its players, the people who can settle it, and staff and moderators whose role needs it. |
 | Pilot ratings and their history | Showing how the rating method works | Every signed-in player, for singles and doubles |
 | Sign-in sessions, with IP address and browser | Letting a player see and end their sessions | The player |
 
@@ -52,7 +52,7 @@ The [personal data inventory](https://github.com/openpickleball/backend/blob/mai
 
 Players must be 13 or older ([ADR 0017](https://github.com/openpickleball/backend/blob/main/docs/adr/0017-signup-age-screen.md)). Players aged 13 to 17 start with tighter privacy settings, and some stay locked until they turn 18. For example, they cannot appear in player search, show their city, or show their clubs. Their confirmed matches and their singles and doubles ratings are visible to signed-in players, like everyone else's ([ADR 0097](https://github.com/openpickleball/backend/blob/main/docs/adr/0097-match-and-rating-history-visible-to-signed-in-players.md)).
 
-A profile shows a player's age in years once they turn 18, if their setting allows it. Nobody sees the age of a younger player there. The only age group is `50+` ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)).
+A profile shows a player's age in years once they turn 18, if their setting allows it. Nobody sees the age of a younger player there. The only age group it shows is `50+` ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)).
 
 ## Clubs
 
