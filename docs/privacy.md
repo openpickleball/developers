@@ -24,7 +24,7 @@ OPEN collects a field only when a feature needs it ([ADR 0009](https://github.co
 | Gender division (men's or women's) | The doubles formats, and checking which events a player can enter | The player, staff through an audited reveal, signed-in players if the player's setting allows it, and an app the player allows ([ADR 0132](https://github.com/openpickleball/backend/blob/main/docs/adr/0132-a-players-age-and-what-partners-see.md)). |
 | City and region (optional) | Telling apart players with the same name, and finding players nearby | The player, staff, moderators, and signed-in players if the player's setting allows it |
 | Clubs the player joins, and a home club (optional) | Showing where a player plays | The player, and signed-in players if the player's setting allows it. See [Clubs](#clubs). |
-| Matches | The ledger that ratings come from | Every signed-in player, while a match is confirmed. Otherwise, its players, the people who can settle it, and staff and moderators whose role needs it. |
+| Matches | The ledger that ratings come from | Every signed-in player, while a match is confirmed. Otherwise, its players, the people who act for its event's verified organizer, and staff and moderators whose role needs it. |
 | Pilot ratings and their history | Showing how the rating method works | Every signed-in player, for singles and doubles |
 | Sign-in sessions, with IP address and browser | Letting a player see and end their sessions | The player |
 
