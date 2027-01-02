@@ -52,7 +52,7 @@ One line per term. The source of truth is the backend's [`CONTEXT.md`](https://g
 
 - **Rating**: a number for one Player in one Rating Format. OPEN shows it on a scale from 2.0 to 8.0, and a new Player starts at 3.0.
 - **Shown Rating**: the number OPEN sends for a Rating, never below 2.0. From 2.5 up it is the Rating itself. Below 2.5 it is compressed, and players keep their order.
-- **Pilot Rating**: a Rating that OPEN shows before any official OPEN rating is live. It is unofficial, it can change, and it does not carry over: official ratings will be calculated again from the whole Ledger. The backend's records and API and the Privacy Policy call it a demonstration rating (API field `demonstration`).
+- **Pilot Rating**: a Rating that OPEN shows before any official OPEN rating is live. It is unofficial, it can change, and it does not carry over: official ratings will be calculated again from the whole Ledger. The backend's records and API call it a demonstration rating (API field `demonstration`).
 - **Pilot**: the small first run in which a few real leagues and partner platforms will send in real match results. It has not opened yet, though OPEN already shows Pilot Ratings. Confirmed Matches recorded in the pilot carry over and count toward official ratings. Pilot Ratings are unofficial and can change. See the [pilot notice](https://github.com/openpickleball/.github/blob/main/PILOT.md).
 - **Rating Format**: singles, doubles, mixed doubles, men's doubles, or women's doubles. Singles and doubles are the official rating formats. The other three are category stats.
 - **RD (rating deviation)**: how uncertain a Rating is. It grows with inactivity and shrinks with play.
